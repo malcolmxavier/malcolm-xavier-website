@@ -35,8 +35,15 @@
 export const SPOTIFY_USER_ID = process.env.SPOTIFY_USER_ID ?? "malcolmxevans";
 
 export const MANUAL_ORDER: readonly string[] = [
-  // Example — uncomment + replace with real IDs to pin:
-  // "7hV8FJ0uMRUCWmGFctZSu9",  // My 2026 Gov Ball Playlist
+  // Release order, newest first. Pinned because the last-added-at
+  // proxy ranks heavy fog older than millennial blueprints, the
+  // reverse of the order they were released in. While these pins
+  // stand, a newer release has to be added ABOVE them here, or it
+  // will sort beneath all four.
+  "4wvWrMpooBjI5RoMsiRCDz", // nuclear winter
+  "6R0z0cGnuXZyI8zRD7AWfa", // bombogenesis
+  "1suXjJZwU7QU4n5dmWip9C", // heavy fog
+  "6guTiWnhVQihc2gq2rGZX2", // millennial blueprints
 ];
 
 /**
@@ -66,6 +73,14 @@ export const APPLE_MUSIC_LINKS: Readonly<Record<string, string>> = {
   // Ordered roughly newest-first to match the curation worksheet.
   // To add a mapping, paste the Apple Music share URL keyed by the
   // Spotify playlist ID (find IDs in playlist-curation.md).
+  "4wvWrMpooBjI5RoMsiRCDz": // nuclear winter
+    "https://music.apple.com/us/playlist/nuclear-winter/pl.u-9N9LXMWTdoNqx",
+  "6R0z0cGnuXZyI8zRD7AWfa": // bombogenesis
+    "https://music.apple.com/us/playlist/bombogenesis/pl.u-DdANrRBt6grZa",
+  "1suXjJZwU7QU4n5dmWip9C": // heavy fog
+    "https://music.apple.com/us/playlist/heavy-fog/pl.u-38oWXa8tEqypP",
+  "6guTiWnhVQihc2gq2rGZX2": // millennial blueprints
+    "https://music.apple.com/us/playlist/millennial-blueprints/pl.u-e98lkKLileGDz",
   "66Z22IjXSVb7tdeH8zI8EN": // flare
     "https://music.apple.com/us/playlist/flare/pl.u-d2b0kXXCkdrvM",
   "4VQB216LwiDnBXmtXg4wkx": // sun daze

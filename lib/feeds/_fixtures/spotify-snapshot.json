@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-08-31T18:12:14.205Z",
+  "capturedAt": "2026-12-12T21:44:19.932Z",
   "ownedPlaylists": [
     {
       "id": "4VQB216LwiDnBXmtXg4wkx",
@@ -7,7 +7,7 @@
       "description": "YTW is back",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841e694e8403d218022b0b3399",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841e694e8403d218022b0b3399",
           "height": null,
           "width": null
         }
@@ -59,7 +59,7 @@
       "description": "(and daughters)",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84a1d9ef24d7799b59c64af42a",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84a1d9ef24d7799b59c64af42a",
           "height": null,
           "width": null
         }
@@ -85,7 +85,7 @@
       "description": "go ahead, gag the market",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fcd8c08fef2a0e67b33bce2e",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84fcd8c08fef2a0e67b33bce2e",
           "height": null,
           "width": null
         }
@@ -111,7 +111,7 @@
       "description": "release is at a premium in today&#x27;s markets",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8452ca202e1af8d70988c47cf2",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8452ca202e1af8d70988c47cf2",
           "height": null,
           "width": null
         }
@@ -137,7 +137,7 @@
       "description": "clanker core",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8433446f73d583af99787e0108",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8433446f73d583af99787e0108",
           "height": null,
           "width": null
         }
@@ -189,7 +189,7 @@
       "description": "simulate one of those nights",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84eab53d1baf27af4a1ae2f1b6",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84eab53d1baf27af4a1ae2f1b6",
           "height": null,
           "width": null
         }
@@ -371,7 +371,7 @@
       "description": "shots fired",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d8cfad15d71fa07d5dc4a4f0",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d8cfad15d71fa07d5dc4a4f0",
           "height": null,
           "width": null
         }
@@ -423,7 +423,7 @@
       "description": "smoke and sweat",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848da89eea4b8432d77efb15f2",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848da89eea4b8432d77efb15f2",
           "height": null,
           "width": null
         }
@@ -449,7 +449,7 @@
       "description": "mind your power",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84452aacf21010484e06cca6f1",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84452aacf21010484e06cca6f1",
           "height": null,
           "width": null
         }
@@ -467,6 +467,110 @@
       "items": {
         "href": "https://api.spotify.com/v1/playlists/66Z22IjXSVb7tdeH8zI8EN/items",
         "total": 20
+      }
+    },
+    {
+      "id": "1suXjJZwU7QU4n5dmWip9C",
+      "name": "heavy fog",
+      "description": "it&#x27;s hard to see clearly",
+      "images": [
+        {
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f8aa68faf792ebc5e401db86",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/1suXjJZwU7QU4n5dmWip9C"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAPdpjbDV6HpQ7YX5+C8KGy4XAxoF7",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/1suXjJZwU7QU4n5dmWip9C/items",
+        "total": 15
+      }
+    },
+    {
+      "id": "6guTiWnhVQihc2gq2rGZX2",
+      "name": "millennial blueprints",
+      "description": "do not cite the deep magic to me",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8402593d8c9afb209d68b0c3e8",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/6guTiWnhVQihc2gq2rGZX2"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAfLLmbIiZIIqbKXhcUoLMib4oGcVs",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/6guTiWnhVQihc2gq2rGZX2/items",
+        "total": 10
+      }
+    },
+    {
+      "id": "6R0z0cGnuXZyI8zRD7AWfa",
+      "name": "bombogenesis",
+      "description": "feel that?",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84268a793d55ebddf6c1f22599",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/6R0z0cGnuXZyI8zRD7AWfa"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAjn69I8CxGNIzx8RjyHd7h8vpfeKo",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/6R0z0cGnuXZyI8zRD7AWfa/items",
+        "total": 12
+      }
+    },
+    {
+      "id": "4wvWrMpooBjI5RoMsiRCDz",
+      "name": "nuclear winter",
+      "description": "who opened a window?",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84cd9721242b7eb84006e3d14c",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/4wvWrMpooBjI5RoMsiRCDz"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAbuoaSpFpDkLwk7e6VB4gkZs+LD9k",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/4wvWrMpooBjI5RoMsiRCDz/items",
+        "total": 15
       }
     },
     {
@@ -501,7 +605,7 @@
       "description": "",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f847826b39412d4a1b30bf7f",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f847826b39412d4a1b30bf7f",
           "height": null,
           "width": null
         }
@@ -661,17 +765,17 @@
       "description": "eat your heart out",
       "images": [
         {
-          "url": "https://mosaic.scdn.co/640/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/640/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 640,
           "width": 640
         },
         {
-          "url": "https://mosaic.scdn.co/300/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/300/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 300,
           "width": 300
         },
         {
-          "url": "https://mosaic.scdn.co/60/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/60/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 60,
           "width": 60
         }
@@ -769,7 +873,7 @@
       "description": "not always there when you call, but always on time",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841236dbfc9df89b6039cf27a6",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841236dbfc9df89b6039cf27a6",
           "height": null,
           "width": null
         }
@@ -847,7 +951,7 @@
       "description": "the title is redundant",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849657eb832c6bd512fc2935f6",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da849657eb832c6bd512fc2935f6",
           "height": null,
           "width": null
         }
@@ -925,7 +1029,7 @@
       "description": "",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843995a51d94e9643072ac4b19",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843995a51d94e9643072ac4b19",
           "height": null,
           "width": null
         }
@@ -977,7 +1081,7 @@
       "description": "foresight is 20 &#x2F; 20",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841a659e73a01535ce8d7638bf",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841a659e73a01535ce8d7638bf",
           "height": null,
           "width": null
         }
@@ -1029,7 +1133,7 @@
       "description": "you let it out, honey...put it in the playlist",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8499d137dc0720d6bdf625ddba",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8499d137dc0720d6bdf625ddba",
           "height": null,
           "width": null
         }
@@ -1055,7 +1159,7 @@
       "description": "🪞 it’s giving carly simon🪞 ",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d0a813cc5761b078e2e7f853",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d0a813cc5761b078e2e7f853",
           "height": null,
           "width": null
         }
@@ -1101,7 +1205,7 @@
       },
       "public": true,
       "collaborative": false,
-      "snapshot_id": "AAAAQit/XvKFMFK6KRGTtBSRxRVDLb3a",
+      "snapshot_id": "AAAARVW6x+TGiAg0jvef3Puzf0u3hnRa",
       "owner": {
         "id": "malcolmxevans",
         "display_name": "Malcolm Xavier"
@@ -1191,7 +1295,7 @@
       "description": "YTW is back",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841e694e8403d218022b0b3399",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841e694e8403d218022b0b3399",
           "height": null,
           "width": null
         }
@@ -2532,7 +2636,7 @@
       "description": "(and daughters)",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84a1d9ef24d7799b59c64af42a",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84a1d9ef24d7799b59c64af42a",
           "height": null,
           "width": null
         }
@@ -3087,7 +3191,7 @@
       "description": "go ahead, gag the market",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fcd8c08fef2a0e67b33bce2e",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84fcd8c08fef2a0e67b33bce2e",
           "height": null,
           "width": null
         }
@@ -4797,7 +4901,7 @@
       "description": "release is at a premium in today&#x27;s markets",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8452ca202e1af8d70988c47cf2",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8452ca202e1af8d70988c47cf2",
           "height": null,
           "width": null
         }
@@ -5254,7 +5358,7 @@
       "description": "clanker core",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8433446f73d583af99787e0108",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8433446f73d583af99787e0108",
           "height": null,
           "width": null
         }
@@ -6553,7 +6657,7 @@
       "description": "simulate one of those nights",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84eab53d1baf27af4a1ae2f1b6",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84eab53d1baf27af4a1ae2f1b6",
           "height": null,
           "width": null
         }
@@ -9913,7 +10017,7 @@
           "added_at": "2025-04-20T03:25:02Z",
           "track": {
             "id": "7F4TdWqvFNvvKhpfw0zAyA",
-            "name": "Deja Vu (feat. JAY-Z) - Freemasons Radio Mix",
+            "name": "Deja Vu (feat. JAŸ-Z) - Freemasons Radio Mix",
             "type": "track",
             "duration_ms": 195306,
             "artists": [
@@ -9948,7 +10052,7 @@
             ],
             "album": {
               "id": "5cMzlGMCalkgbde0Wyfh4z",
-              "name": "Deja Vu (feat. JAY-Z)",
+              "name": "Deja Vu (feat. JAŸ-Z)",
               "images": [
                 {
                   "url": "https://i.scdn.co/image/ab67616d0000b273d75872660683c4d537f378cb",
@@ -12073,10 +12177,10 @@
                 }
               },
               {
-                "id": "1oqC0QCUYf3c2pPB8h5EAj",
+                "id": "4hB4SmzreXMTGWYj7KQ7QN",
                 "name": "Rayvon",
                 "external_urls": {
-                  "spotify": "https://open.spotify.com/artist/1oqC0QCUYf3c2pPB8h5EAj"
+                  "spotify": "https://open.spotify.com/artist/4hB4SmzreXMTGWYj7KQ7QN"
                 }
               }
             ],
@@ -12164,10 +12268,10 @@
             "duration_ms": 346333,
             "artists": [
               {
-                "id": "2QsynagSdAqZj3U9HgDzjD",
-                "name": "Bob Marley & The Wailers",
+                "id": "6BH2lormtpjy3X9DyrGHVj",
+                "name": "Bob Marley",
                 "external_urls": {
-                  "spotify": "https://open.spotify.com/artist/2QsynagSdAqZj3U9HgDzjD"
+                  "spotify": "https://open.spotify.com/artist/6BH2lormtpjy3X9DyrGHVj"
                 }
               },
               {
@@ -12225,17 +12329,17 @@
               "name": "Many Moods Of Moses",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273eee626db75041baeb56abacb",
+                  "url": "https://i.scdn.co/image/ab67616d0000b273a37f912195e2d02045b79912",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02eee626db75041baeb56abacb",
+                  "url": "https://i.scdn.co/image/ab67616d00001e02a37f912195e2d02045b79912",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851eee626db75041baeb56abacb",
+                  "url": "https://i.scdn.co/image/ab67616d00004851a37f912195e2d02045b79912",
                   "height": 64,
                   "width": 64
                 }
@@ -12365,17 +12469,17 @@
               "name": "Mr Vegas: The Hits",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273b5280ecd8f0a6bf95e998e1f",
+                  "url": "https://i.scdn.co/image/ab67616d0000b2736d0ea2558cf0281d22619e52",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02b5280ecd8f0a6bf95e998e1f",
+                  "url": "https://i.scdn.co/image/ab67616d00001e026d0ea2558cf0281d22619e52",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851b5280ecd8f0a6bf95e998e1f",
+                  "url": "https://i.scdn.co/image/ab67616d000048516d0ea2558cf0281d22619e52",
                   "height": 64,
                   "width": 64
                 }
@@ -13057,7 +13161,7 @@
           "added_at": "2025-07-31T21:30:45Z",
           "track": {
             "id": "6jG2YzhxptolDzLHTGLt7S",
-            "name": "Drunk in Love (feat. JAY-Z)",
+            "name": "Drunk in Love (feat. JAŸ-Z)",
             "type": "track",
             "duration_ms": 323480,
             "artists": [
@@ -13371,7 +13475,7 @@
       "description": "shots fired",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d8cfad15d71fa07d5dc4a4f0",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d8cfad15d71fa07d5dc4a4f0",
           "height": null,
           "width": null
         }
@@ -15013,7 +15117,7 @@
       "description": "smoke and sweat",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848da89eea4b8432d77efb15f2",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848da89eea4b8432d77efb15f2",
           "height": null,
           "width": null
         }
@@ -15596,7 +15700,7 @@
       "description": "mind your power",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84452aacf21010484e06cca6f1",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84452aacf21010484e06cca6f1",
           "height": null,
           "width": null
         }
@@ -16495,6 +16599,2380 @@
       "total_duration_ms": 4608127,
       "last_added_at_ms": 1788103360000
     },
+    "1suXjJZwU7QU4n5dmWip9C": {
+      "id": "1suXjJZwU7QU4n5dmWip9C",
+      "name": "heavy fog",
+      "description": "it&#x27;s hard to see clearly",
+      "images": [
+        {
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f8aa68faf792ebc5e401db86",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/1suXjJZwU7QU4n5dmWip9C"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAPdpjbDV6HpQ7YX5+C8KGy4XAxoF7",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/1suXjJZwU7QU4n5dmWip9C/items",
+        "total": 15
+      },
+      "tracks": [
+        {
+          "added_at": "2026-09-17T04:14:18Z",
+          "track": {
+            "id": "0vSVDF2fHaxL2L9eEmRdAK",
+            "name": "Clubbed to Death - Kurayamino Variation",
+            "type": "track",
+            "duration_ms": 447426,
+            "artists": [
+              {
+                "id": "22xRIphSN7IkPVbErICu7s",
+                "name": "Rob Dougan",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/22xRIphSN7IkPVbErICu7s"
+                }
+              }
+            ],
+            "album": {
+              "id": "2aqLJYrn514iud3BpqbKVY",
+              "name": "Furious Angels",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27385afa59671e92203c933bddd",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0285afa59671e92203c933bddd",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485185afa59671e92203c933bddd",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0vSVDF2fHaxL2L9eEmRdAK"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:51:46Z",
+          "track": {
+            "id": "1U3BASc885MPCYOzYwOIpO",
+            "name": "When I'm Small",
+            "type": "track",
+            "duration_ms": 249066,
+            "artists": [
+              {
+                "id": "1l9d7B8W0IHy3LqWsxP2SH",
+                "name": "Phantogram",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1l9d7B8W0IHy3LqWsxP2SH"
+                }
+              }
+            ],
+            "album": {
+              "id": "6smJTxDxrnxi6fPfFWYSQV",
+              "name": "Eyelid Movies",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2735f192d3bcd5fed10b0884af9",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e025f192d3bcd5fed10b0884af9",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048515f192d3bcd5fed10b0884af9",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/1U3BASc885MPCYOzYwOIpO"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:43:12Z",
+          "track": {
+            "id": "47GsUibP7RiUL7SQ7YFfhu",
+            "name": "Hold On",
+            "type": "track",
+            "duration_ms": 206600,
+            "artists": [
+              {
+                "id": "1O10apSOoAPjOu6UhUNmeI",
+                "name": "SBTRKT",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1O10apSOoAPjOu6UhUNmeI"
+                }
+              },
+              {
+                "id": "2WoVwexZuODvclzULjPQtm",
+                "name": "Sampha",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/2WoVwexZuODvclzULjPQtm"
+                }
+              }
+            ],
+            "album": {
+              "id": "35xfQriUFj6M2AVq78OsEq",
+              "name": "SBTRKT (Deluxe Version)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273237c526972e6d34ece02d290",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02237c526972e6d34ece02d290",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851237c526972e6d34ece02d290",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/47GsUibP7RiUL7SQ7YFfhu"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:51:32Z",
+          "track": {
+            "id": "0OEe83mMZ5kaNw5uZQ7ilG",
+            "name": "DELRESTO (ECHOES) (feat. Beyoncé)",
+            "type": "track",
+            "duration_ms": 274137,
+            "artists": [
+              {
+                "id": "0Y5tJX1MQlPlqiwlOH1tJY",
+                "name": "Travis Scott",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/0Y5tJX1MQlPlqiwlOH1tJY"
+                }
+              },
+              {
+                "id": "6vWDO969PvNqNYHIOW5v0m",
+                "name": "Beyoncé",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6vWDO969PvNqNYHIOW5v0m"
+                }
+              }
+            ],
+            "album": {
+              "id": "18NOKLkZETa4sWwLMIm0UZ",
+              "name": "UTOPIA",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27304481c826dd292e5e4983b3f",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0204481c826dd292e5e4983b3f",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485104481c826dd292e5e4983b3f",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0OEe83mMZ5kaNw5uZQ7ilG"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:27:46Z",
+          "track": {
+            "id": "4zwq3QUKgMNk0NSLl7fpbP",
+            "name": "Why Why Why Why Why",
+            "type": "track",
+            "duration_ms": 238679,
+            "artists": [
+              {
+                "id": "1uRxRKC7d9zwYGSRflTKDR",
+                "name": "SAULT",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1uRxRKC7d9zwYGSRflTKDR"
+                }
+              }
+            ],
+            "album": {
+              "id": "57EkTny9UjqpLhFzMO4Hdb",
+              "name": "5",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2736a12b209185b576cf836efe3",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e026a12b209185b576cf836efe3",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048516a12b209185b576cf836efe3",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4zwq3QUKgMNk0NSLl7fpbP"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:25:29Z",
+          "track": {
+            "id": "0YsGMHid6sFq5PcToe3JZE",
+            "name": "Les",
+            "type": "track",
+            "duration_ms": 317293,
+            "artists": [
+              {
+                "id": "73sIBHcqh3Z3NyqHKZ7FOL",
+                "name": "Childish Gambino",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/73sIBHcqh3Z3NyqHKZ7FOL"
+                }
+              }
+            ],
+            "album": {
+              "id": "2nkHPk6e7TgemWh07yFHxh",
+              "name": "Camp",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273ddd59d8bd5982e6d250d9a22",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02ddd59d8bd5982e6d250d9a22",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851ddd59d8bd5982e6d250d9a22",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0YsGMHid6sFq5PcToe3JZE"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:26:32Z",
+          "track": {
+            "id": "4KDdXMNw0go2zAQICRI7fw",
+            "name": "Flickers",
+            "type": "track",
+            "duration_ms": 285357,
+            "artists": [
+              {
+                "id": "3Bd1cgCjtCI32PYvDC3ynO",
+                "name": "London Grammar",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3Bd1cgCjtCI32PYvDC3ynO"
+                }
+              }
+            ],
+            "album": {
+              "id": "28TeJBNF4TsUZAmJwcssHj",
+              "name": "If You Wait (Deluxe)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273431b1367e96dfbff02333cb3",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02431b1367e96dfbff02333cb3",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851431b1367e96dfbff02333cb3",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4KDdXMNw0go2zAQICRI7fw"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:31:22Z",
+          "track": {
+            "id": "3CT4U4jJEagjIHg5PPph8X",
+            "name": "Maria También",
+            "type": "track",
+            "duration_ms": 190999,
+            "artists": [
+              {
+                "id": "2mVVjNmdjXZZDvhgQWiakk",
+                "name": "Khruangbin",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/2mVVjNmdjXZZDvhgQWiakk"
+                }
+              }
+            ],
+            "album": {
+              "id": "7hTmy5ipq0ieK4DZZqaxml",
+              "name": "Con Todo El Mundo",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2730ca7bead7475b08329e7820e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e020ca7bead7475b08329e7820e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048510ca7bead7475b08329e7820e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/3CT4U4jJEagjIHg5PPph8X"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:37:15Z",
+          "track": {
+            "id": "4fs7NcK1o09ePAebaleyND",
+            "name": "RUNAWAY",
+            "type": "track",
+            "duration_ms": 255026,
+            "artists": [
+              {
+                "id": "1Dt1UKLtrJIW1xxRBejjos",
+                "name": "The Blaze",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1Dt1UKLtrJIW1xxRBejjos"
+                }
+              }
+            ],
+            "album": {
+              "id": "4Ekdf8v7lFV5c3zIdtpyjY",
+              "name": "DANCEHALL",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273b370254727e39b412ba8d767",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02b370254727e39b412ba8d767",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851b370254727e39b412ba8d767",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4fs7NcK1o09ePAebaleyND"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:47:17Z",
+          "track": {
+            "id": "0On1SxfkvTOfzvjVgFLK7V",
+            "name": "Obsolete",
+            "type": "track",
+            "duration_ms": 263640,
+            "artists": [
+              {
+                "id": "5INjqkS1o8h1imAzPqGZBb",
+                "name": "Tame Impala",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb"
+                }
+              }
+            ],
+            "album": {
+              "id": "5WulAOx9ilWy1h8UGZ1gkI",
+              "name": "Deadbeat",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273208500450dcd0fd294d7bd3b",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02208500450dcd0fd294d7bd3b",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851208500450dcd0fd294d7bd3b",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0On1SxfkvTOfzvjVgFLK7V"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:45:20Z",
+          "track": {
+            "id": "6Eiu7cflRNm6pCSSo1XeE1",
+            "name": "You - Ha Ha Ha",
+            "type": "track",
+            "duration_ms": 188360,
+            "artists": [
+              {
+                "id": "25uiPmTg16RbhZWAqwLBy5",
+                "name": "Charli xcx",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/25uiPmTg16RbhZWAqwLBy5"
+                }
+              }
+            ],
+            "album": {
+              "id": "4NUyHY8HwmpjGDdYGpiBtu",
+              "name": "True Romance",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27352be89583b62dfbc2908c87d",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0252be89583b62dfbc2908c87d",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485152be89583b62dfbc2908c87d",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6Eiu7cflRNm6pCSSo1XeE1"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:26:24Z",
+          "track": {
+            "id": "68e673a92s9HYTeZQD3sBX",
+            "name": "Don't Leave Me Lonely (feat. YEBBA)",
+            "type": "track",
+            "duration_ms": 216373,
+            "artists": [
+              {
+                "id": "3hv9jJF3adDNsBSIQDqcjp",
+                "name": "Mark Ronson",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3hv9jJF3adDNsBSIQDqcjp"
+                }
+              },
+              {
+                "id": "1ooV8YZC1KbpEcrmI8WH0F",
+                "name": "Yebba",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1ooV8YZC1KbpEcrmI8WH0F"
+                }
+              }
+            ],
+            "album": {
+              "id": "6vdLdzihSWxV8FgWU2GSvA",
+              "name": "Late Night Feelings",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273de087ae2924d2c1654f60d74",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02de087ae2924d2c1654f60d74",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851de087ae2924d2c1654f60d74",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/68e673a92s9HYTeZQD3sBX"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-26T04:56:31Z",
+          "track": {
+            "id": "1kdHE79HtKUGmJ1vDyp69j",
+            "name": "2SIDED",
+            "type": "track",
+            "duration_ms": 177473,
+            "artists": [
+              {
+                "id": "4kIwETcbpuFgRukE8o7Opx",
+                "name": "Arlo Parks",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4kIwETcbpuFgRukE8o7Opx"
+                }
+              }
+            ],
+            "album": {
+              "id": "7c96M3LIPAXq2J7I8dR8SL",
+              "name": "2SIDED",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2733ef8dd5947d904f88ea78d1c",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e023ef8dd5947d904f88ea78d1c",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048513ef8dd5947d904f88ea78d1c",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/1kdHE79HtKUGmJ1vDyp69j"
+            }
+          }
+        },
+        {
+          "added_at": "2026-05-28T20:53:13Z",
+          "track": {
+            "id": "0M15sFSsMfO5Js7FT7EjZg",
+            "name": "Remain Nameless",
+            "type": "track",
+            "duration_ms": 241106,
+            "artists": [
+              {
+                "id": "1moxjboGR7GNWYIMWsRjgG",
+                "name": "Florence + The Machine",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1moxjboGR7GNWYIMWsRjgG"
+                }
+              }
+            ],
+            "album": {
+              "id": "5SxudoALxEAVh9l83kSebx",
+              "name": "Ceremonials (Deluxe Edition)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273527d94ecf554774fc313bf48",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02527d94ecf554774fc313bf48",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851527d94ecf554774fc313bf48",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0M15sFSsMfO5Js7FT7EjZg"
+            }
+          }
+        },
+        {
+          "added_at": "2026-06-17T06:55:39Z",
+          "track": {
+            "id": "2KeaniyEzZlYZzR1qodSso",
+            "name": "FALLING RIZLAS",
+            "type": "track",
+            "duration_ms": 145946,
+            "artists": [
+              {
+                "id": "3bg5rmICvmA8dmYVAdKGYH",
+                "name": "Actress",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3bg5rmICvmA8dmYVAdKGYH"
+                }
+              }
+            ],
+            "album": {
+              "id": "7BgZb2snTbs5xpRHlQ8VYt",
+              "name": "AZD",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27349395a8c4c10c1c292b167fb",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0249395a8c4c10c1c292b167fb",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485149395a8c4c10c1c292b167fb",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/2KeaniyEzZlYZzR1qodSso"
+            }
+          }
+        }
+      ],
+      "total_duration_ms": 3697481,
+      "last_added_at_ms": 1789618458000
+    },
+    "6guTiWnhVQihc2gq2rGZX2": {
+      "id": "6guTiWnhVQihc2gq2rGZX2",
+      "name": "millennial blueprints",
+      "description": "do not cite the deep magic to me",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8402593d8c9afb209d68b0c3e8",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/6guTiWnhVQihc2gq2rGZX2"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAfLLmbIiZIIqbKXhcUoLMib4oGcVs",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/6guTiWnhVQihc2gq2rGZX2/items",
+        "total": 10
+      },
+      "tracks": [
+        {
+          "added_at": "2026-09-27T14:52:05Z",
+          "track": {
+            "id": "4gNeiiz86Y5wekGwfIybXW",
+            "name": "The Roof (Back In Time)",
+            "type": "track",
+            "duration_ms": 314040,
+            "artists": [
+              {
+                "id": "4iHNK0tOyZPYnBU7nGAgpQ",
+                "name": "Mariah Carey",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4iHNK0tOyZPYnBU7nGAgpQ"
+                }
+              }
+            ],
+            "album": {
+              "id": "7aDBFWp72Pz4NZEtVBANi9",
+              "name": "Butterfly",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27398ed501c6a838b2244ebaf75",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0298ed501c6a838b2244ebaf75",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485198ed501c6a838b2244ebaf75",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4gNeiiz86Y5wekGwfIybXW"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T21:00:18Z",
+          "track": {
+            "id": "6PQTUESsPMNcDAg2LEmxh7",
+            "name": "Angel in Disguise",
+            "type": "track",
+            "duration_ms": 288266,
+            "artists": [
+              {
+                "id": "05oH07COxkXKIMt6mIPRee",
+                "name": "Brandy",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/05oH07COxkXKIMt6mIPRee"
+                }
+              }
+            ],
+            "album": {
+              "id": "1Co6e9ag1gRKcWdG7xKcCi",
+              "name": "Never Say Never",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2730e51dd1d3dc50fc541942c7c",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e020e51dd1d3dc50fc541942c7c",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048510e51dd1d3dc50fc541942c7c",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6PQTUESsPMNcDAg2LEmxh7"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T21:27:21Z",
+          "track": {
+            "id": "0D3pd6D1UNzDFOZ1Wcbjuv",
+            "name": "Say My Name (feat. Static) - Timbaland Remix",
+            "type": "track",
+            "duration_ms": 301173,
+            "artists": [
+              {
+                "id": "1Y8cdNmUJH7yBTd9yOvr5i",
+                "name": "Destiny's Child",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1Y8cdNmUJH7yBTd9yOvr5i"
+                }
+              },
+              {
+                "id": "7fBqxLIxik3AahrUJhaHuP",
+                "name": "Static",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/7fBqxLIxik3AahrUJhaHuP"
+                }
+              }
+            ],
+            "album": {
+              "id": "3cIOWmXUoNHTUjz6ljxXG6",
+              "name": "Say My Name",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27306a7168dbe1115f6ca0b7621",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0206a7168dbe1115f6ca0b7621",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485106a7168dbe1115f6ca0b7621",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0D3pd6D1UNzDFOZ1Wcbjuv"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T19:54:35Z",
+          "track": {
+            "id": "5X8kkUaUlAyAUr9TYqDFTH",
+            "name": "All For You",
+            "type": "track",
+            "duration_ms": 329933,
+            "artists": [
+              {
+                "id": "4qwGe91Bz9K2T8jXTZ815W",
+                "name": "Janet Jackson",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4qwGe91Bz9K2T8jXTZ815W"
+                }
+              }
+            ],
+            "album": {
+              "id": "0IfJey7ibEDtWNxAQw2ub9",
+              "name": "All For You",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27312da16fd0dec009d45f7dca3",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0212da16fd0dec009d45f7dca3",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485112da16fd0dec009d45f7dca3",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/5X8kkUaUlAyAUr9TYqDFTH"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-27T15:43:13Z",
+          "track": {
+            "id": "0szij2qJqCH1PyrPfZcpi0",
+            "name": "Rock The Boat",
+            "type": "track",
+            "duration_ms": 274733,
+            "artists": [
+              {
+                "id": "0urTpYCsixqZwgNTkPJOJ4",
+                "name": "Aaliyah",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/0urTpYCsixqZwgNTkPJOJ4"
+                }
+              }
+            ],
+            "album": {
+              "id": "1ftUEfy0whqUibQrUY6wNT",
+              "name": "Aaliyah",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273565b709833e06f5bba4ca6b9",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02565b709833e06f5bba4ca6b9",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851565b709833e06f5bba4ca6b9",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0szij2qJqCH1PyrPfZcpi0"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T21:42:51Z",
+          "track": {
+            "id": "1GeECVH4Msg1zLm8DExkbH",
+            "name": "Wind It Up",
+            "type": "track",
+            "duration_ms": 189586,
+            "artists": [
+              {
+                "id": "4yiQZ8tQPux8cPriYMWUFP",
+                "name": "Gwen Stefani",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4yiQZ8tQPux8cPriYMWUFP"
+                }
+              }
+            ],
+            "album": {
+              "id": "7xnZ539lh8x6de9jzlpCJp",
+              "name": "The Sweet Escape",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2738dd53da15b55d402dfc3a20e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e028dd53da15b55d402dfc3a20e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048518dd53da15b55d402dfc3a20e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/1GeECVH4Msg1zLm8DExkbH"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-27T15:40:38Z",
+          "track": {
+            "id": "7huo2wvrCgRucUsjdSDLQV",
+            "name": "Ain't No Other Man",
+            "type": "track",
+            "duration_ms": 228906,
+            "artists": [
+              {
+                "id": "1l7ZsJRRS8wlW3WfJfPfNS",
+                "name": "Christina Aguilera",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/1l7ZsJRRS8wlW3WfJfPfNS"
+                }
+              }
+            ],
+            "album": {
+              "id": "0zRJsgzHZUUdk8Rjk6Segd",
+              "name": "Back To Basics",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273e86d1964047c965af2e4d35a",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02e86d1964047c965af2e4d35a",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851e86d1964047c965af2e4d35a",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/7huo2wvrCgRucUsjdSDLQV"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T21:36:58Z",
+          "track": {
+            "id": "01ACsk2knUnsfWeZp63nqa",
+            "name": "Do Somethin'",
+            "type": "track",
+            "duration_ms": 202720,
+            "artists": [
+              {
+                "id": "26dSoYclwsYLMAKD3tpOr4",
+                "name": "Britney Spears",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/26dSoYclwsYLMAKD3tpOr4"
+                }
+              }
+            ],
+            "album": {
+              "id": "574xhx2X0G9MkqACxqi4cg",
+              "name": "Greatest Hits: My Prerogative",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2735028c2ac460025bffa43057e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e025028c2ac460025bffa43057e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048515028c2ac460025bffa43057e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/01ACsk2knUnsfWeZp63nqa"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T21:44:41Z",
+          "track": {
+            "id": "6fvxos1qSHrIgOkKw4dhWS",
+            "name": "Waking Up In Vegas",
+            "type": "track",
+            "duration_ms": 199186,
+            "artists": [
+              {
+                "id": "6jJ0s89eD6GaHleKKya26X",
+                "name": "Katy Perry",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
+                }
+              }
+            ],
+            "album": {
+              "id": "0r2BUyPTmpbfuz4rR39mLl",
+              "name": "One Of The Boys",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273cd3978ebe35d93a07249b97f",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02cd3978ebe35d93a07249b97f",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851cd3978ebe35d93a07249b97f",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6fvxos1qSHrIgOkKw4dhWS"
+            }
+          }
+        },
+        {
+          "added_at": "2026-09-26T19:55:12Z",
+          "track": {
+            "id": "6rW8q1p2GCjGMRAlnxBeo7",
+            "name": "Hang With Me",
+            "type": "track",
+            "duration_ms": 259506,
+            "artists": [
+              {
+                "id": "6UE7nl9mha6s8z0wFQFIZ2",
+                "name": "Robyn",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6UE7nl9mha6s8z0wFQFIZ2"
+                }
+              }
+            ],
+            "album": {
+              "id": "0Rzg7fqyWE39G6wKipxrns",
+              "name": "Body Talk",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273b4375effb23372cc8cff5045",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02b4375effb23372cc8cff5045",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851b4375effb23372cc8cff5045",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6rW8q1p2GCjGMRAlnxBeo7"
+            }
+          }
+        }
+      ],
+      "total_duration_ms": 2588049,
+      "last_added_at_ms": 1790523793000
+    },
+    "6R0z0cGnuXZyI8zRD7AWfa": {
+      "id": "6R0z0cGnuXZyI8zRD7AWfa",
+      "name": "bombogenesis",
+      "description": "feel that?",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84268a793d55ebddf6c1f22599",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/6R0z0cGnuXZyI8zRD7AWfa"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAjn69I8CxGNIzx8RjyHd7h8vpfeKo",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/6R0z0cGnuXZyI8zRD7AWfa/items",
+        "total": 12
+      },
+      "tracks": [
+        {
+          "added_at": "2026-11-12T07:16:37Z",
+          "track": {
+            "id": "2881ojSSDVmfaSOwP7WDCs",
+            "name": "Samuel",
+            "type": "track",
+            "duration_ms": 267187,
+            "artists": [
+              {
+                "id": "6fFcUOFcbjeIuEomuUthkw",
+                "name": "Oklou",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6fFcUOFcbjeIuEomuUthkw"
+                }
+              }
+            ],
+            "album": {
+              "id": "4dXnPS7WviPV5Pdva2ybTm",
+              "name": "The Rite Of May",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273e25b20905f18fa939c4de5a1",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02e25b20905f18fa939c4de5a1",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851e25b20905f18fa939c4de5a1",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/2881ojSSDVmfaSOwP7WDCs"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-19T01:21:16Z",
+          "track": {
+            "id": "04aui8dzk93KhTYOhaQfVC",
+            "name": "Cabin Fever",
+            "type": "track",
+            "duration_ms": 209854,
+            "artists": [
+              {
+                "id": "3K2zB87GZv1krx031en5VA",
+                "name": "La Roux",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3K2zB87GZv1krx031en5VA"
+                }
+              }
+            ],
+            "album": {
+              "id": "074HfcJlCLJiYzm92nVqHe",
+              "name": "Old Flames",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273bfa76cc2e940b9dc9b3e95d6",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02bfa76cc2e940b9dc9b3e95d6",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851bfa76cc2e940b9dc9b3e95d6",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/04aui8dzk93KhTYOhaQfVC"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-19T06:21:46Z",
+          "track": {
+            "id": "4Idj648R5BLlKMl5KKqTvZ",
+            "name": "Amalfi Coast",
+            "type": "track",
+            "duration_ms": 179187,
+            "artists": [
+              {
+                "id": "6sFIWsNpZYqfjUpaCgueju",
+                "name": "Carly Rae Jepsen",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6sFIWsNpZYqfjUpaCgueju"
+                }
+              }
+            ],
+            "album": {
+              "id": "03tSsmV2nJieE0IwgP9vUk",
+              "name": "Day and Night",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273aaa989bd6b86ca853e03ecfa",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02aaa989bd6b86ca853e03ecfa",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851aaa989bd6b86ca853e03ecfa",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4Idj648R5BLlKMl5KKqTvZ"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-24T00:57:02Z",
+          "track": {
+            "id": "0xTfRaYHf5dedyIpsxB56N",
+            "name": "The Mirror",
+            "type": "track",
+            "duration_ms": 173120,
+            "artists": [
+              {
+                "id": "45yEuthJ9yq1rNXAOpBnqM",
+                "name": "Polo & Pan",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/45yEuthJ9yq1rNXAOpBnqM"
+                }
+              }
+            ],
+            "album": {
+              "id": "0tlHGgceJBa5z3PrHOatgO",
+              "name": "The Mirror",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27350c91a38684225eb04a4db9d",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0250c91a38684225eb04a4db9d",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485150c91a38684225eb04a4db9d",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0xTfRaYHf5dedyIpsxB56N"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-19T18:20:23Z",
+          "track": {
+            "id": "79YeJLv5RlIAryh2MkiGaY",
+            "name": "CRYBABY",
+            "type": "track",
+            "duration_ms": 312248,
+            "artists": [
+              {
+                "id": "3ZJxEmjYZd5VOqZ8o3aXiL",
+                "name": "ABRA",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3ZJxEmjYZd5VOqZ8o3aXiL"
+                }
+              }
+            ],
+            "album": {
+              "id": "7n7QlAD8PJQswHuWW8Xdm8",
+              "name": "PRINCESS",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273445210241a384e02742ad71e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02445210241a384e02742ad71e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851445210241a384e02742ad71e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/79YeJLv5RlIAryh2MkiGaY"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-21T01:30:56Z",
+          "track": {
+            "id": "6H1V8A3LEtogBwoCI2QIoO",
+            "name": "B4U",
+            "type": "track",
+            "duration_ms": 176640,
+            "artists": [
+              {
+                "id": "4HiLipaDjOwRkhJlk5s1uT",
+                "name": "Jae Stephens",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4HiLipaDjOwRkhJlk5s1uT"
+                }
+              }
+            ],
+            "album": {
+              "id": "03QBipeNRLRu3DRb48t6yi",
+              "name": "AUDACITY",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273072fb1519c99852c1e61c29a",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02072fb1519c99852c1e61c29a",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851072fb1519c99852c1e61c29a",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6H1V8A3LEtogBwoCI2QIoO"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-19T01:49:58Z",
+          "track": {
+            "id": "01G4VBeAzLxtnQrWdIk1GE",
+            "name": "Pillow Fight",
+            "type": "track",
+            "duration_ms": 141315,
+            "artists": [
+              {
+                "id": "0NIIxcxNHmOoyBx03SfTCD",
+                "name": "Tinashe",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/0NIIxcxNHmOoyBx03SfTCD"
+                }
+              }
+            ],
+            "album": {
+              "id": "06CjF89lLSSiVWXujVVtQs",
+              "name": "Popstar",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f8dc54881b35310061266cdf",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f8dc54881b35310061266cdf",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851f8dc54881b35310061266cdf",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/01G4VBeAzLxtnQrWdIk1GE"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-23T21:20:50Z",
+          "track": {
+            "id": "20jexfi4zz6EewsqNELN4J",
+            "name": "Love Triangle",
+            "type": "track",
+            "duration_ms": 224206,
+            "artists": [
+              {
+                "id": "3QVolfxko2UyCOtexhVTli",
+                "name": "Angèle",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3QVolfxko2UyCOtexhVTli"
+                }
+              },
+              {
+                "id": "4Ge8xMJNwt6EEXOzVXju9a",
+                "name": "Caroline Polachek",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4Ge8xMJNwt6EEXOzVXju9a"
+                }
+              },
+              {
+                "id": "5tOWIviwLM1EIqGAbF8VSU",
+                "name": "SebastiAn",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5tOWIviwLM1EIqGAbF8VSU"
+                }
+              }
+            ],
+            "album": {
+              "id": "2VmBZ9e83yVxu4CFMpMOjq",
+              "name": "Instinct",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27376bc7fba28c6824eaf828fd6",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0276bc7fba28c6824eaf828fd6",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485176bc7fba28c6824eaf828fd6",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/20jexfi4zz6EewsqNELN4J"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-21T01:40:55Z",
+          "track": {
+            "id": "4rN5JelPY9qa05kvG6TTzQ",
+            "name": "School",
+            "type": "track",
+            "duration_ms": 263363,
+            "artists": [
+              {
+                "id": "6tbjWDEIzxoDsBA1FuhfPW",
+                "name": "Madonna",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6tbjWDEIzxoDsBA1FuhfPW"
+                }
+              }
+            ],
+            "album": {
+              "id": "1CWY6mfnuLlF4BKRLFcUDQ",
+              "name": "CONFESSIONS II",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2732e45924aa55275c64280cada",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e022e45924aa55275c64280cada",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048512e45924aa55275c64280cada",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4rN5JelPY9qa05kvG6TTzQ"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-21T23:29:04Z",
+          "track": {
+            "id": "5fNv5SsTHoslI2nu3DPeXT",
+            "name": "Hot Wet Delirious",
+            "type": "track",
+            "duration_ms": 188575,
+            "artists": [
+              {
+                "id": "3Vl9fyKMIdLMswk8ai3mm9",
+                "name": "Rebecca Black",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3Vl9fyKMIdLMswk8ai3mm9"
+                }
+              }
+            ],
+            "album": {
+              "id": "3x8qThM7qP41LYoEhVerfm",
+              "name": "Age of the Exhibitionist",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2730de2fb7fcc6d57fb60f58b9a",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e020de2fb7fcc6d57fb60f58b9a",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048510de2fb7fcc6d57fb60f58b9a",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/5fNv5SsTHoslI2nu3DPeXT"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-24T04:28:44Z",
+          "track": {
+            "id": "2LZx0kkWq9wnxpFYBzhaIZ",
+            "name": "Club To Your Arms",
+            "type": "track",
+            "duration_ms": 191596,
+            "artists": [
+              {
+                "id": "5YYrWH3w4JYijU4JZrOXWA",
+                "name": "Rose Gray",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5YYrWH3w4JYijU4JZrOXWA"
+                }
+              }
+            ],
+            "album": {
+              "id": "4DQcEgRzMAtF4fvSFWGzda",
+              "name": "Club To Your Arms",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f8ffcf88dd3a12787697a7dc",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f8ffcf88dd3a12787697a7dc",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851f8ffcf88dd3a12787697a7dc",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/2LZx0kkWq9wnxpFYBzhaIZ"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-24T04:34:59Z",
+          "track": {
+            "id": "21NUXFOVhwprXlw50NXpdb",
+            "name": "Need It",
+            "type": "track",
+            "duration_ms": 228533,
+            "artists": [
+              {
+                "id": "4sv0K6oriSqkSI5O9bQbmd",
+                "name": "Cara Delevingne",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4sv0K6oriSqkSI5O9bQbmd"
+                }
+              }
+            ],
+            "album": {
+              "id": "5dulP5WwG87ui2VKeEQ60b",
+              "name": "Not Normal",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2732ce3c6dfea7d1d5cb43f3b0a",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e022ce3c6dfea7d1d5cb43f3b0a",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048512ce3c6dfea7d1d5cb43f3b0a",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/21NUXFOVhwprXlw50NXpdb"
+            }
+          }
+        }
+      ],
+      "total_duration_ms": 2555824,
+      "last_added_at_ms": 1795494899000
+    },
+    "4wvWrMpooBjI5RoMsiRCDz": {
+      "id": "4wvWrMpooBjI5RoMsiRCDz",
+      "name": "nuclear winter",
+      "description": "who opened a window?",
+      "images": [
+        {
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84cd9721242b7eb84006e3d14c",
+          "height": null,
+          "width": null
+        }
+      ],
+      "external_urls": {
+        "spotify": "https://open.spotify.com/playlist/4wvWrMpooBjI5RoMsiRCDz"
+      },
+      "public": true,
+      "collaborative": false,
+      "snapshot_id": "AAAAbuoaSpFpDkLwk7e6VB4gkZs+LD9k",
+      "owner": {
+        "id": "malcolmxevans",
+        "display_name": "Malcolm Xavier"
+      },
+      "items": {
+        "href": "https://api.spotify.com/v1/playlists/4wvWrMpooBjI5RoMsiRCDz/items",
+        "total": 15
+      },
+      "tracks": [
+        {
+          "added_at": "2026-12-04T17:42:47Z",
+          "track": {
+            "id": "52K4Nl7eVNqUpUeJeWJlwT",
+            "name": "Break the Ice",
+            "type": "track",
+            "duration_ms": 196043,
+            "artists": [
+              {
+                "id": "26dSoYclwsYLMAKD3tpOr4",
+                "name": "Britney Spears",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/26dSoYclwsYLMAKD3tpOr4"
+                }
+              }
+            ],
+            "album": {
+              "id": "1ePkYcH5ZQCb1b4tQeiEDj",
+              "name": "Blackout",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273d0a8bfe18f25429d76886b1e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02d0a8bfe18f25429d76886b1e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851d0a8bfe18f25429d76886b1e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/52K4Nl7eVNqUpUeJeWJlwT"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:53:30Z",
+          "track": {
+            "id": "6xRB2fycu6goQZWumt5zVv",
+            "name": "Really Real",
+            "type": "track",
+            "duration_ms": 214148,
+            "artists": [
+              {
+                "id": "6UE7nl9mha6s8z0wFQFIZ2",
+                "name": "Robyn",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6UE7nl9mha6s8z0wFQFIZ2"
+                }
+              }
+            ],
+            "album": {
+              "id": "6RYCig4T2bEZu2gnM0OxRL",
+              "name": "Sexistential",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27395462e3fa8aca9db0fdd8c19",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0295462e3fa8aca9db0fdd8c19",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485195462e3fa8aca9db0fdd8c19",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6xRB2fycu6goQZWumt5zVv"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:41:45Z",
+          "track": {
+            "id": "1YXIOzYdHojl0GRsIEhHsN",
+            "name": "Bit Of Rain",
+            "type": "track",
+            "duration_ms": 210066,
+            "artists": [
+              {
+                "id": "5QuBVnBPEzwYvFrgBbwpmU",
+                "name": "Empress Of",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5QuBVnBPEzwYvFrgBbwpmU"
+                }
+              }
+            ],
+            "album": {
+              "id": "08pGwlQDFQYZg1gX0ZYOKq",
+              "name": "I'm Your Empress Of",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27381c32ab35a4ac81538c7ef60",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0281c32ab35a4ac81538c7ef60",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485181c32ab35a4ac81538c7ef60",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/1YXIOzYdHojl0GRsIEhHsN"
+            }
+          }
+        },
+        {
+          "added_at": "2026-08-30T05:07:14Z",
+          "track": {
+            "id": "59edZBlolguuivWORanXkJ",
+            "name": "Motivation",
+            "type": "track",
+            "duration_ms": 233037,
+            "artists": [
+              {
+                "id": "6sFIWsNpZYqfjUpaCgueju",
+                "name": "Carly Rae Jepsen",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6sFIWsNpZYqfjUpaCgueju"
+                }
+              }
+            ],
+            "album": {
+              "id": "0UGWEKujXjDv8BKOgMrxQV",
+              "name": "Motivation",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273edacad6830a0df8f6665bf7d",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02edacad6830a0df8f6665bf7d",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851edacad6830a0df8f6665bf7d",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/59edZBlolguuivWORanXkJ"
+            }
+          }
+        },
+        {
+          "added_at": "2026-08-30T05:06:47Z",
+          "track": {
+            "id": "2UJmLI0lZioNeInhrz8waJ",
+            "name": "Synchronicity",
+            "type": "track",
+            "duration_ms": 216640,
+            "artists": [
+              {
+                "id": "5YYrWH3w4JYijU4JZrOXWA",
+                "name": "Rose Gray",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5YYrWH3w4JYijU4JZrOXWA"
+                }
+              }
+            ],
+            "album": {
+              "id": "26Srpckl9WsYrxkuw2FFM9",
+              "name": "Synchronicity",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273cabe725d81ff6966f099d590",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02cabe725d81ff6966f099d590",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851cabe725d81ff6966f099d590",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/2UJmLI0lZioNeInhrz8waJ"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:40:09Z",
+          "track": {
+            "id": "18rZ6reSIBiaJNSe8ZGOmy",
+            "name": "TTW - Kaytranada Remix",
+            "type": "track",
+            "duration_ms": 267293,
+            "artists": [
+              {
+                "id": "3MM3uKNdJbvefUael12dl3",
+                "name": "Rochelle Jordan",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3MM3uKNdJbvefUael12dl3"
+                }
+              },
+              {
+                "id": "6qgnBH6iDM91ipVXv28OMu",
+                "name": "KAYTRANADA",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6qgnBH6iDM91ipVXv28OMu"
+                }
+              }
+            ],
+            "album": {
+              "id": "1xAna72t1R4SFlsztBiGvr",
+              "name": "TTW (Kaytranada Remix)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2733b955eec9c0101bb6d854ba8",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e023b955eec9c0101bb6d854ba8",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048513b955eec9c0101bb6d854ba8",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/18rZ6reSIBiaJNSe8ZGOmy"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-12T07:16:25Z",
+          "track": {
+            "id": "43fNN3T3vnla558SpdqO8E",
+            "name": "dance 2",
+            "type": "track",
+            "duration_ms": 291172,
+            "artists": [
+              {
+                "id": "6fFcUOFcbjeIuEomuUthkw",
+                "name": "Oklou",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/6fFcUOFcbjeIuEomuUthkw"
+                }
+              }
+            ],
+            "album": {
+              "id": "22WA3mJvvVyoInXb8ruD34",
+              "name": "choke enough (Deluxe)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b27378202d213308b2b98bb501b2",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e0278202d213308b2b98bb501b2",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000485178202d213308b2b98bb501b2",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/43fNN3T3vnla558SpdqO8E"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-21T01:24:00Z",
+          "track": {
+            "id": "363vy5ekQwiC5ilmiMhqbA",
+            "name": "White Roses",
+            "type": "track",
+            "duration_ms": 213392,
+            "artists": [
+              {
+                "id": "25uiPmTg16RbhZWAqwLBy5",
+                "name": "Charli xcx",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/25uiPmTg16RbhZWAqwLBy5"
+                }
+              }
+            ],
+            "album": {
+              "id": "37rI2gAtakAmSFtbIE9THq",
+              "name": "Number 1 Angel",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2733107626c80c093c70f903206",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e023107626c80c093c70f903206",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048513107626c80c093c70f903206",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/363vy5ekQwiC5ilmiMhqbA"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:32:06Z",
+          "track": {
+            "id": "0LXwUjycZDcukbIY68GHuV",
+            "name": "Canada Dry",
+            "type": "track",
+            "duration_ms": 201542,
+            "artists": [
+              {
+                "id": "3WGpXCj9YhhfX11TToZcXP",
+                "name": "Troye Sivan",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3WGpXCj9YhhfX11TToZcXP"
+                }
+              }
+            ],
+            "album": {
+              "id": "4HLo8X3jcJpPXQpHpkvJak",
+              "name": "She’s the Best",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2734dae177fcfce289edd39bed2",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e024dae177fcfce289edd39bed2",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048514dae177fcfce289edd39bed2",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/0LXwUjycZDcukbIY68GHuV"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:34:55Z",
+          "track": {
+            "id": "3RZ6Fnxs6XdyOZcpJA4bGr",
+            "name": "Sugar Trap",
+            "type": "track",
+            "duration_ms": 189693,
+            "artists": [
+              {
+                "id": "4HiLipaDjOwRkhJlk5s1uT",
+                "name": "Jae Stephens",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4HiLipaDjOwRkhJlk5s1uT"
+                }
+              }
+            ],
+            "album": {
+              "id": "03QBipeNRLRu3DRb48t6yi",
+              "name": "AUDACITY",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273072fb1519c99852c1e61c29a",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02072fb1519c99852c1e61c29a",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851072fb1519c99852c1e61c29a",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/3RZ6Fnxs6XdyOZcpJA4bGr"
+            }
+          }
+        },
+        {
+          "added_at": "2026-12-04T18:03:48Z",
+          "track": {
+            "id": "4dUCnam5rLVdrQHYWEIx0e",
+            "name": "Lift You Up",
+            "type": "track",
+            "duration_ms": 227520,
+            "artists": [
+              {
+                "id": "5Mq7iqCWBzofK39FBqblNc",
+                "name": "Jessie Ware",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5Mq7iqCWBzofK39FBqblNc"
+                }
+              },
+              {
+                "id": "3X2DdnmoANw8Rg8luHyZQb",
+                "name": "Romy",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/3X2DdnmoANw8Rg8luHyZQb"
+                }
+              }
+            ],
+            "album": {
+              "id": "5BezUUsxmvHM0ousc2Tgya",
+              "name": "Lift You Up",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2735232766b8d49877130a91d2e",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e025232766b8d49877130a91d2e",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048515232766b8d49877130a91d2e",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4dUCnam5rLVdrQHYWEIx0e"
+            }
+          }
+        },
+        {
+          "added_at": "2026-12-10T03:47:35Z",
+          "track": {
+            "id": "4b93D55xv3YCH5mT4p6HPn",
+            "name": "Ocean Drive",
+            "type": "track",
+            "duration_ms": 206320,
+            "artists": [
+              {
+                "id": "61lyPtntblHJvA7FMMhi7E",
+                "name": "Duke Dumont",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/61lyPtntblHJvA7FMMhi7E"
+                }
+              }
+            ],
+            "album": {
+              "id": "6AlOjPdNpM41lMVSjjsrUM",
+              "name": "Duality",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2733ce84b2c05a3bac3d48c8217",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e023ce84b2c05a3bac3d48c8217",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048513ce84b2c05a3bac3d48c8217",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/4b93D55xv3YCH5mT4p6HPn"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T05:48:02Z",
+          "track": {
+            "id": "75kMrDKPJJpgEQaXVh7QMB",
+            "name": "Pray to God (feat. HAIM)",
+            "type": "track",
+            "duration_ms": 232226,
+            "artists": [
+              {
+                "id": "7CajNmpbOovFoOoasH2HaY",
+                "name": "Calvin Harris",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/7CajNmpbOovFoOoasH2HaY"
+                }
+              },
+              {
+                "id": "4Ui2kfOqGujY81UcPrb5KE",
+                "name": "HAIM",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/4Ui2kfOqGujY81UcPrb5KE"
+                }
+              }
+            ],
+            "album": {
+              "id": "48zisMeiXniWLzOQghbPqS",
+              "name": "Motion",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b2738fba5806a323efd272677c4d",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e028fba5806a323efd272677c4d",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d000048518fba5806a323efd272677c4d",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/75kMrDKPJJpgEQaXVh7QMB"
+            }
+          }
+        },
+        {
+          "added_at": "2026-12-05T02:06:13Z",
+          "track": {
+            "id": "6QdQS4aU6oOFKeHOo1OSIu",
+            "name": "XXX 88 (feat. Diplo)",
+            "type": "track",
+            "duration_ms": 221440,
+            "artists": [
+              {
+                "id": "0bdfiayQAKewqEvaU6rXCv",
+                "name": "MØ",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/0bdfiayQAKewqEvaU6rXCv"
+                }
+              },
+              {
+                "id": "5fMUXHkw8R8eOP2RNVYEZX",
+                "name": "Diplo",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/5fMUXHkw8R8eOP2RNVYEZX"
+                }
+              }
+            ],
+            "album": {
+              "id": "2oQlfHvkVFBPbtcVYgSKyM",
+              "name": "No Mythologies to Follow (10th Anniversary)",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f15a87667f4c637204cddee4",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f15a87667f4c637204cddee4",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851f15a87667f4c637204cddee4",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/6QdQS4aU6oOFKeHOo1OSIu"
+            }
+          }
+        },
+        {
+          "added_at": "2026-11-28T04:59:57Z",
+          "track": {
+            "id": "53CV4cXgvGsThfPwnDrQmB",
+            "name": "Twentyfive Eight",
+            "type": "track",
+            "duration_ms": 188958,
+            "artists": [
+              {
+                "id": "0NIIxcxNHmOoyBx03SfTCD",
+                "name": "Tinashe",
+                "external_urls": {
+                  "spotify": "https://open.spotify.com/artist/0NIIxcxNHmOoyBx03SfTCD"
+                }
+              }
+            ],
+            "album": {
+              "id": "06CjF89lLSSiVWXujVVtQs",
+              "name": "Popstar",
+              "images": [
+                {
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f8dc54881b35310061266cdf",
+                  "height": 640,
+                  "width": 640
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f8dc54881b35310061266cdf",
+                  "height": 300,
+                  "width": 300
+                },
+                {
+                  "url": "https://i.scdn.co/image/ab67616d00004851f8dc54881b35310061266cdf",
+                  "height": 64,
+                  "width": 64
+                }
+              ]
+            },
+            "external_urls": {
+              "spotify": "https://open.spotify.com/track/53CV4cXgvGsThfPwnDrQmB"
+            }
+          }
+        }
+      ],
+      "total_duration_ms": 3309490,
+      "last_added_at_ms": 1796874455000
+    },
     "5UbK2OZWkE2hIjoDx1RyFk": {
       "id": "5UbK2OZWkE2hIjoDx1RyFk",
       "name": "moonroof",
@@ -17063,7 +19541,7 @@
       "description": "",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f847826b39412d4a1b30bf7f",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f847826b39412d4a1b30bf7f",
           "height": null,
           "width": null
         }
@@ -17104,17 +19582,17 @@
               "name": "Sin Miedo (del Amor y Otros Demonios) ∞",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273044a5466dac00f7b3c570b99",
+                  "url": "https://i.scdn.co/image/ab67616d0000b2736cf3b757ee6d986fdca8162a",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02044a5466dac00f7b3c570b99",
+                  "url": "https://i.scdn.co/image/ab67616d00001e026cf3b757ee6d986fdca8162a",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851044a5466dac00f7b3c570b99",
+                  "url": "https://i.scdn.co/image/ab67616d000048516cf3b757ee6d986fdca8162a",
                   "height": 64,
                   "width": 64
                 }
@@ -21076,17 +23554,17 @@
               "name": "Throat Baby (Go Baby) (with DaBaby & City Girls) [Remix]",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273e0411706937b154259b9e90d",
+                  "url": "https://i.scdn.co/image/ab67616d0000b273a6569d41058bbe7ff0556d48",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02e0411706937b154259b9e90d",
+                  "url": "https://i.scdn.co/image/ab67616d00001e02a6569d41058bbe7ff0556d48",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851e0411706937b154259b9e90d",
+                  "url": "https://i.scdn.co/image/ab67616d00004851a6569d41058bbe7ff0556d48",
                   "height": 64,
                   "width": 64
                 }
@@ -21717,7 +24195,7 @@
           "added_at": "2021-06-13T03:06:31Z",
           "track": {
             "id": "0jsANwwkkHyyeNyuTFq2XO",
-            "name": "Heartbreaker (feat. JAY-Z)",
+            "name": "Heartbreaker (feat. JAŸ-Z)",
             "type": "track",
             "duration_ms": 285462,
             "artists": [
@@ -21772,17 +24250,17 @@
       "description": "eat your heart out",
       "images": [
         {
-          "url": "https://mosaic.scdn.co/640/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/640/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 640,
           "width": 640
         },
         {
-          "url": "https://mosaic.scdn.co/300/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/300/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 300,
           "width": 300
         },
         {
-          "url": "https://mosaic.scdn.co/60/ab67616d00001e02037fdf3967f20c4191ed0a39ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02d6bb9dda881700d6cc2e1255",
+          "url": "https://mosaic.scdn.co/60/ab67616d00001e0286e0c14e73360150326f1730ab67616d00001e02adefab4c77e8a845234eeee4ab67616d00001e02be5d79c73e718926afd14d70ab67616d00001e02f1c8faf4395ceae5f5365bd8",
           "height": 60,
           "width": 60
         }
@@ -21956,17 +24434,17 @@
               "name": "Street Dreams (Bonus Track)",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273037fdf3967f20c4191ed0a39",
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f1c8faf4395ceae5f5365bd8",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02037fdf3967f20c4191ed0a39",
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f1c8faf4395ceae5f5365bd8",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851037fdf3967f20c4191ed0a39",
+                  "url": "https://i.scdn.co/image/ab67616d00004851f1c8faf4395ceae5f5365bd8",
                   "height": 64,
                   "width": 64
                 }
@@ -25231,7 +27709,7 @@
       "description": "not always there when you call, but always on time",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841236dbfc9df89b6039cf27a6",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841236dbfc9df89b6039cf27a6",
           "height": null,
           "width": null
         }
@@ -27533,7 +30011,7 @@
       "description": "the title is redundant",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849657eb832c6bd512fc2935f6",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da849657eb832c6bd512fc2935f6",
           "height": null,
           "width": null
         }
@@ -29423,7 +31901,7 @@
           "added_at": "2024-06-09T19:41:42Z",
           "track": {
             "id": "3IvPx3BOjQdrwzMQtVtLaR",
-            "name": "Lady - Acoustic Version",
+            "name": "Lady - (Acoustic Version)",
             "type": "track",
             "duration_ms": 195558,
             "artists": [
@@ -29440,17 +31918,17 @@
               "name": "Modjo (Remastered)",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b27354c5c304064df85d61253ac7",
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f74c5a565d9496f12b2a9a3c",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e0254c5c304064df85d61253ac7",
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f74c5a565d9496f12b2a9a3c",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000485154c5c304064df85d61253ac7",
+                  "url": "https://i.scdn.co/image/ab67616d00004851f74c5a565d9496f12b2a9a3c",
                   "height": 64,
                   "width": 64
                 }
@@ -29471,7 +31949,7 @@
       "description": "",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843995a51d94e9643072ac4b19",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843995a51d94e9643072ac4b19",
           "height": null,
           "width": null
         }
@@ -31659,7 +34137,7 @@
       "description": "foresight is 20 &#x2F; 20",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da841a659e73a01535ce8d7638bf",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841a659e73a01535ce8d7638bf",
           "height": null,
           "width": null
         }
@@ -32790,7 +35268,7 @@
       "description": "you let it out, honey...put it in the playlist",
       "images": [
         {
-          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8499d137dc0720d6bdf625ddba",
+          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8499d137dc0720d6bdf625ddba",
           "height": null,
           "width": null
         }
@@ -34063,17 +36541,17 @@
               "name": "Young Hearts Run Free (US Internet Release)",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273ea04468e11c67890666d2b34",
+                  "url": "https://i.scdn.co/image/ab67616d0000b2739e18a7b375dd2d9c8c8a3d67",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02ea04468e11c67890666d2b34",
+                  "url": "https://i.scdn.co/image/ab67616d00001e029e18a7b375dd2d9c8c8a3d67",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851ea04468e11c67890666d2b34",
+                  "url": "https://i.scdn.co/image/ab67616d000048519e18a7b375dd2d9c8c8a3d67",
                   "height": 64,
                   "width": 64
                 }
@@ -34094,7 +36572,7 @@
             "artists": [
               {
                 "id": "5JZ7CnR6gTvEMKX4g70Amv",
-                "name": "LAUV",
+                "name": "Lauv",
                 "external_urls": {
                   "spotify": "https://open.spotify.com/artist/5JZ7CnR6gTvEMKX4g70Amv"
                 }
@@ -35144,7 +37622,7 @@
       "description": "🪞 it’s giving carly simon🪞 ",
       "images": [
         {
-          "url": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d0a813cc5761b078e2e7f853",
+          "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84d0a813cc5761b078e2e7f853",
           "height": null,
           "width": null
         }
@@ -36881,7 +39359,7 @@
       },
       "public": true,
       "collaborative": false,
-      "snapshot_id": "AAAAQit/XvKFMFK6KRGTtBSRxRVDLb3a",
+      "snapshot_id": "AAAARVW6x+TGiAg0jvef3Puzf0u3hnRa",
       "owner": {
         "id": "malcolmxevans",
         "display_name": "Malcolm Xavier"
@@ -37185,17 +39663,17 @@
               "name": "Harlem World",
               "images": [
                 {
-                  "url": "https://i.scdn.co/image/ab67616d0000b273b950e2fa6cd0f5c0767b6650",
+                  "url": "https://i.scdn.co/image/ab67616d0000b273f1fded9d9960898bd8e604a7",
                   "height": 640,
                   "width": 640
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00001e02b950e2fa6cd0f5c0767b6650",
+                  "url": "https://i.scdn.co/image/ab67616d00001e02f1fded9d9960898bd8e604a7",
                   "height": 300,
                   "width": 300
                 },
                 {
-                  "url": "https://i.scdn.co/image/ab67616d00004851b950e2fa6cd0f5c0767b6650",
+                  "url": "https://i.scdn.co/image/ab67616d00004851f1fded9d9960898bd8e604a7",
                   "height": 64,
                   "width": 64
                 }
@@ -37261,13 +39739,6 @@
                 "name": "The Roots",
                 "external_urls": {
                   "spotify": "https://open.spotify.com/artist/78xUyw6FkVZrRAtziFdtdu"
-                }
-              },
-              {
-                "id": "7i3os1iEWOn5UpaylRiMw5",
-                "name": "Tariq Trotter",
-                "external_urls": {
-                  "spotify": "https://open.spotify.com/artist/7i3os1iEWOn5UpaylRiMw5"
                 }
               },
               {
@@ -37403,7 +39874,7 @@
           }
         },
         {
-          "added_at": "2020-12-06T04:05:42Z",
+          "added_at": "2026-11-26T08:30:06Z",
           "track": {
             "id": "4vAfVTBWBZ2AP8avoLV0n1",
             "name": "Boy (I Need You)",
@@ -38328,7 +40799,7 @@
         }
       ],
       "total_duration_ms": 8355068,
-      "last_added_at_ms": 1644892945000
+      "last_added_at_ms": 1795681806000
     },
     "6S37tua16jPWKdjXRZPMFc": {
       "id": "6S37tua16jPWKdjXRZPMFc",
