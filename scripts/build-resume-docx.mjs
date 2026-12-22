@@ -489,6 +489,9 @@ const BASE_CASE_STUDIES = [
 //                      a whole block, replaced outright, exactly as before.
 //                      A cut that is genuinely a different document (the
 //                      one-page hospitality cut) keeps working this way.
+//   PAGE_HEADER        false leaves out the running header on pages 2+
+//                      (name, headline, and contact repeated). Absent,
+//                      the header prints as before.
 //   SUMMARY_HEADING    a label to print as a section header above the
 //                      summary (e.g. "Professional Summary"). Absent, the
 //                      summary runs straight under the contact block.
@@ -537,6 +540,7 @@ const LAYER_EXPORTS = new Set([
   "OUT_PATH",
   "DOC_DESCRIPTION",
   "PAGE_SIZE",
+  "PAGE_HEADER",
   "SUMMARY_HEADING",
 ]);
 // Whole blocks a layer replaces outright. ROLES and EDUCATION are handled
@@ -548,6 +552,7 @@ const WHOLE_BLOCKS = [
   "OUT_PATH",
   "DOC_DESCRIPTION",
   "PAGE_SIZE",
+  "PAGE_HEADER",
   "SUMMARY_HEADING",
 ];
 // Role fields a ROLE_EDITS entry may set directly.
@@ -1909,9 +1914,10 @@ const doc = new Document({
           },
         },
       },
-      headers: {
-        default: pageHeader,
-      },
+      // A cut can set PAGE_HEADER = false to drop the running header
+      // on pages 2+, for a reader who wants the second page to be all
+      // content. Page 1 never has one either way.
+      ...(cut.PAGE_HEADER === false ? {} : { headers: { default: pageHeader } }),
       children,
     },
   ],
