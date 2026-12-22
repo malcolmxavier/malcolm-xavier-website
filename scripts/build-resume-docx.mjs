@@ -89,8 +89,10 @@ const RoleSchema = z.object({
   // Some roles (Freelance, Independent Consulting) intentionally
   // omit location since it doesn't read meaningfully on those.
   location: z.string().min(1).optional(),
-  title: z.string().min(1),
-  dates: z.string().min(1),
+  // Title and dates are required on every role except a compact `line`
+  // entry, which carries its own text instead (see the refine below).
+  title: z.string().min(1).optional(),
+  dates: z.string().min(1).optional(),
   context: z.string().optional(),
   contextSegments: z.array(ContextSegmentSchema).optional(),
   // Optional subsection header printed above this role. See the
@@ -105,6 +107,12 @@ const RoleSchema = z.object({
   caseStudy: z
     .object({ title: z.string().min(1), url: z.string().url() })
     .optional(),
+  // A one-line reference instead of a full entry; see the EXPERIENCE
+  // section. With `line`, the entry prints as "<company> <line>".
+  compact: z.boolean().optional(),
+  line: z.string().min(1).optional(),
+}).refine((role) => role.line || (role.title && role.dates), {
+  message: "a role needs a title and dates unless it is a compact line",
 });
 
 const EducationSchema = z.object({
@@ -115,6 +123,9 @@ const EducationSchema = z.object({
   location: z.string().min(1),
   dates: z.string().min(1),
   context: z.string().optional(),
+  // One line instead of two: "<institution> — <credential> — <dates>",
+  // location left off. For a cut with no room to spare.
+  compact: z.boolean().optional(),
 });
 
 const CaseStudySchema = z.object({
@@ -478,6 +489,9 @@ const BASE_CASE_STUDIES = [
 //                      a whole block, replaced outright, exactly as before.
 //                      A cut that is genuinely a different document (the
 //                      one-page hospitality cut) keeps working this way.
+//   SUMMARY_HEADING    a label to print as a section header above the
+//                      summary (e.g. "Professional Summary"). Absent, the
+//                      summary runs straight under the contact block.
 //
 // The list verbs, for a role's bullets or for the education list:
 //
@@ -523,6 +537,7 @@ const LAYER_EXPORTS = new Set([
   "OUT_PATH",
   "DOC_DESCRIPTION",
   "PAGE_SIZE",
+  "SUMMARY_HEADING",
 ]);
 // Whole blocks a layer replaces outright. ROLES and EDUCATION are handled
 // separately, because the rest of the assembly works on their ids.
@@ -533,6 +548,7 @@ const WHOLE_BLOCKS = [
   "OUT_PATH",
   "DOC_DESCRIPTION",
   "PAGE_SIZE",
+  "SUMMARY_HEADING",
 ];
 // Role fields a ROLE_EDITS entry may set directly.
 const ROLE_FIELDS = new Set([
@@ -545,6 +561,8 @@ const ROLE_FIELDS = new Set([
   "contextSegments",
   "sectionBreak",
   "caseStudy",
+  "compact",
+  "line",
 ]);
 // The list verbs other than the complete-list form, which is named after
 // the list it replaces (bullets, entries).
@@ -1364,7 +1382,13 @@ if (profileLinks.length) {
   );
 }
 
-// — Summary paragraph (no SUMMARY label, per Malcolm)
+// — Summary paragraph. No label by default, per Malcolm; a cut can name
+//   one with SUMMARY_HEADING, which prints in the same style as every
+//   other section header. The function is hoisted, so it is safe to call
+//   here although it is defined just below.
+if (cut.SUMMARY_HEADING) {
+  children.push(sectionHeader(cut.SUMMARY_HEADING, { keepNext: true }));
+}
 children.push(
   paragraph({
     spacing: { before: 0, after: 240 },
@@ -1445,6 +1469,29 @@ ROLES.forEach((role, idx) => {
   // flush spacing the first entry gets, not the gap between two entries.
   const beforeRole = idx === 0 || role.sectionBreak ? 0 : 200;
   const entryParas = [];
+
+  // A compact role is a one-line reference: company, title, and dates on
+  // a single line, no location and no bullets. It exists to account for
+  // the years on a cut that has no room to argue them (the hospitality
+  // page), so a reader checking dates finds no gap. With `line` set, the
+  // entry is free text instead: `company` prints as a bold label and
+  // `line` follows it, which lets several short roles share one line.
+  if (role.compact) {
+    entryParas.push({
+      spacing: { before: beforeRole, after: 0 },
+      children: role.line
+        ? [
+            run(`${role.company} `, { size: SIZE.titleLine, bold: true }),
+            run(role.line, { size: SIZE.titleLine }),
+          ]
+        : [
+            run(role.company, { size: SIZE.companyHeader, bold: true }),
+            run(` — ${role.title} — ${role.dates}`, { size: SIZE.titleLine }),
+          ],
+    });
+    pushKeptTogether(children, entryParas);
+    return;
+  }
 
   // Company line
   entryParas.push({
@@ -1534,6 +1581,19 @@ if (EDUCATION.length) {
 EDUCATION.forEach((entry, idx) => {
   const beforeEntry = idx === 0 ? 0 : 200;
   const entryParas = [];
+
+  // A compact entry is the whole thing on one line, and nothing else.
+  if (entry.compact) {
+    entryParas.push({
+      spacing: { before: beforeEntry, after: 0 },
+      children: [
+        run(entry.institution, { size: SIZE.companyHeader, bold: true }),
+        run(` — ${entry.credential} — ${entry.dates}`, { size: SIZE.titleLine }),
+      ],
+    });
+    pushKeptTogether(children, entryParas);
+    return;
+  }
 
   entryParas.push({
     spacing: { before: beforeEntry, after: 0 },
