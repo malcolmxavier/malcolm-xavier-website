@@ -20,7 +20,7 @@ export const SITE_NAME = "Malcolm Xavier";
  *  place: the OG image route, the JSON-LD ImageObject captions on all six
  *  case studies, /music, /research, and the work-case-study template. */
 export const SOCIAL_CARD_ALT =
-  "Malcolm Xavier—Senior product manager. Growth, marketing, and data platforms.";
+  "Malcolm Xavier—Product manager who leads growth and MarTech platform work.";
 
 /** Canonical LinkedIn profile. Used as the OG `article:author` target on
  *  case studies (so a LinkedIn unfurl can attribute the byline back to the

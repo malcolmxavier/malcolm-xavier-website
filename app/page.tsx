@@ -496,13 +496,21 @@ export default function Home() {
                   privacy law", which asserts the degree came first and
                   caused the rest; that ordering has not been verified and
                   is not the point anyway. */}
+              {/* 2026-12-23 rewrite, worked line by line with Malcolm.
+                  The lede now claims leadership rather than support: the
+                  old second sentence ("I help teams…") cast him as a
+                  helper, and "senior" came out because it undercut
+                  "leads". A third sentence about how he works was cut
+                  for brevity and held for the resume and LinkedIn. The
+                  notes above describe earlier passes and are kept as
+                  history; the law point of view they mention is no
+                  longer in the lede. */}
               <Stack gap="700">
                 <Lede>
-                  I’m a senior product manager who builds AI‑native
-                  growth, marketing, and data platforms. I help teams
-                  strengthen their relationships with users through
-                  lifecycle marketing and the operational systems behind
-                  it.
+                  I’m a product manager who leads growth and MarTech
+                  platform work. I use technical depth and data fluency
+                  to find where workflows and systems have the most room
+                  to grow.
                 </Lede>
 
                 <Lede>

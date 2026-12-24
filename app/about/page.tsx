@@ -77,8 +77,8 @@ import { SITE_URL } from "@/lib/site-config";
 // the page's own positioning. (2026-04-29 /full-review,
 // a-per-page-og-twitter.)
 const ABOUT_DESCRIPTION =
-  "Senior PM building growth, marketing, and data platforms—AI-native, theater and law degrees. Creative by trade, a child of the Internet.";
-const ABOUT_OG_TITLE = "About Malcolm Xavier · Senior PM, Growth and MarTech";
+  "Malcolm Xavier is a product manager in Los Angeles who leads growth and MarTech platform work, open to full-time, contract, and fractional roles.";
+const ABOUT_OG_TITLE = "About Malcolm Xavier · Product Manager, Growth and MarTech";
 
 export const metadata: Metadata = {
   // Title surfaces the role + domain keywords recruiters Google
@@ -86,7 +86,10 @@ export const metadata: Metadata = {
   // `%s—Malcolm Xavier` template appends the brand name once; not
   // duplicating it here. Closes h-titles-underdeveloped from the
   // 2026-04-29 /full-review.
-  title: "About · Senior PM, Growth and MarTech",
+  // 2026-12-23: "Senior PM" came out to match the landing, where
+  // "senior" undercut "leads". Recruiters do not reach the site by
+  // searching this phrase, so the keyword cost is small.
+  title: "About · Product Manager, Growth and MarTech",
   description: ABOUT_DESCRIPTION,
   // Explicit canonical override — without it, /about inherits the
   // root layout's canonical-of-"/" and Googlebot treats it as a
@@ -217,10 +220,10 @@ export default function AboutPage() {
               </Stack>
 
               <Lede>
-                I’m a senior product manager, a creative by trade, and a child
-                of the Internet era. I figure out how a complex system works,
-                find the gaps, and make it better for the people around me and
-                after me.
+                I’m a product manager, a creative at heart, and a child of the
+                Internet era. I figure out how a complex system works, find
+                where it has room to grow, and leave it better for the people
+                around me and after me.
               </Lede>
             </Stack>
 
@@ -264,11 +267,6 @@ export default function AboutPage() {
                   the only cell available. One column at the reading
                   measure Body already enforces. */}
             <Stack gap="500">
-              <Body>
-                I’ve lived all across the US. I’m currently located in Los
-                Angeles, but I bring an East Coast sensibility to all that I do.
-              </Body>
-
               {/* The closing sentence is worded so the destination can be
                   swapped without touching the rest of the paragraph: when
                   the separate publishing property launches, "on this site"
@@ -283,10 +281,15 @@ export default function AboutPage() {
 
               <Body>
                 I’m currently interviewing and open to full-time, contract, and
-                fractional product work—AI‑native growth, marketing, and data
-                platforms, ideally somewhere that takes the growth side and the
-                editorial side equally seriously.
+                fractional product work, ideally somewhere that takes the growth
+                side and the editorial side equally seriously.
               </Body>
+
+              {/* Moved to the end 2026-12-23. The page reads as the formal
+                  one ahead of the publishing property's spinoff, so where
+                  he is based is a plain fact rather than a line carrying
+                  personality. */}
+              <Body>I’m based in Los Angeles.</Body>
             </Stack>
           </div>
         </Section>

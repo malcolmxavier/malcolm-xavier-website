@@ -42,6 +42,6 @@ export default function OpenGraphImage() {
     eyebrow: "PORTFOLIO",
     titleLines: ["Malcolm Xavier"],
     titleSize: 140,
-    subtitle: "Senior product manager—growth, marketing, and data platforms.",
+    subtitle: "Product manager who leads growth and MarTech platform work.",
   });
 }
