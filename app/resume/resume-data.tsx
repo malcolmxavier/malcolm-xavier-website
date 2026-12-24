@@ -163,25 +163,29 @@ export const CONTACT: ResumeContact = {
 // open to product, growth, and data work generally. "Senior IC" is what
 // replaced it: the level survives intact, so there is no downlevel room, and
 // the widening moves onto function instead of being bought by giving up rank.
+//
+// Since 2026-12-24 it states the same availability as the landing and About
+// pages (full-time, contract, and fractional), so the three pages describe one
+// search. Level is carried by HEADLINE on the very next line instead. The
+// hyphen in “full‑time” is U+2011, so the eyebrow never breaks it at 375px.
 export const STATUS =
-  "Currently interviewing · Open to senior IC roles in product, growth, and data";
+  "Currently interviewing · Open to full‑time, contract, and fractional product roles";
 
 // ─── Positioning ───────────────────────────────────────────────────
 
-// Non-breaking hyphen (U+2011) inside "AI‑Native" so the term wraps
-// as a single word on narrow viewports — without it, the line breaks
-// at the regular hyphen and "Native" orphans on its own line at
-// iPhone-class widths. Sitewide convention: hyphenated proper terms
-// get U+2011 so the orphan-prevention rule we apply to arrows extends
-// to whole hyphenated phrases. The DOCX export at scripts/build-
-// resume-docx.mjs intentionally retains the regular hyphen — Word
-// hyphenation rules are different from CSS line-breaking, and the
-// resume-data file ships site-only per the project rule.
+// Three parts: the title with its level, what Malcolm builds, and the one
+// credential no other line above the education section carries. The third
+// part read "AI‑Native Operations" until 2026-12-24. It named a function
+// rather than a judgment, and the AI work now lives in SUMMARY instead, twice.
+// The MS in Law moved here from the summary at the same time.
 export const HEADLINE =
-  "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI‑Native Operations";
+  "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy";
 
+// Rewritten 2026-12-24 in Malcolm's own words: what he has led, what he has
+// done with AI, and how he works, with no metrics. The receipts live in the
+// roles below, which is where a reader checks them.
 export const SUMMARY =
-  "Senior Product Manager with 8+ years scaling growth, marketing, and data platforms in media, publishing, and B2B SaaS. Built and operated MarTech infrastructure for 22M+ users across 40+ brands, driving 33% YoY email revenue growth. Applied an MS in Law (focused on data privacy and IP) to data governance and compliance-related roadmap tradeoffs. Architects AI-native discovery and delivery loops—roadmapping, outcome measurement, and documentation—with three years of hands-on LLM and agent training and evaluation.";
+  "8+ years leading growth and MarTech platform work in media, publishing, and B2B SaaS. 3+ years of hands-on LLM and agent training and evaluation. Find where workflows and systems have the most room to grow by architecting the data flow, designing human-in-the-loop workflows, and listening to the people using them. Build with Claude Code and Cursor.";
 
 // ─── Work experience (most recent first) ───────────────────────────
 

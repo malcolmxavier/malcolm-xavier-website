@@ -62,7 +62,15 @@ const FIELDS = [
     label: "Headline",
     value:
       "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI-Native Operations",
-    in: ["site", "resumeDocx", "bulletBank", "coverLetter"],
+    in: ["resumeDocx", "bulletBank", "coverLetter"],
+  },
+  {
+    // The site moved first, on 2026-12-24, as the canonical surface of the
+    // résumé rework; the three docx surfaces follow in the propagation step,
+    // and when they do this and the entry above collapse back into one.
+    label: "Headline (site)",
+    value: "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
+    in: ["site"],
   },
 
   {
@@ -79,7 +87,7 @@ const FIELDS = [
     // against each other.
     label: "Summary (site)",
     value:
-      "Senior Product Manager with 8+ years scaling growth, marketing, and data platforms in media, publishing, and B2B SaaS. Built and operated MarTech infrastructure for 22M+ users across 40+ brands, driving 33% YoY email revenue growth. Applied an MS in Law (focused on data privacy and IP) to data governance and compliance-related roadmap tradeoffs. Architects AI-native discovery and delivery loops—roadmapping, outcome measurement, and documentation—with three years of hands-on LLM and agent training and evaluation.",
+      "8+ years leading growth and MarTech platform work in media, publishing, and B2B SaaS. 3+ years of hands-on LLM and agent training and evaluation. Find where workflows and systems have the most room to grow by architecting the data flow, designing human-in-the-loop workflows, and listening to the people using them. Build with Claude Code and Cursor.",
     in: ["site"],
   },
   {
