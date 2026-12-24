@@ -1,40 +1,56 @@
 # Malcolm Xavier—malxavi.com
 
-> Malcolm Xavier is a senior-level product manager who leads growth and MarTech platform work—customer data platforms, lifecycle programs, and experimentation—in media, publishing, and B2B SaaS. Builds with AI, with three years of hands-on LLM and agent training and evaluation. Holds an MS in Law from Northwestern, focused on data privacy and IP. Based in Los Angeles. This site is Malcolm’s portfolio and the home of an independent consulting practice.
+> Malcolm Xavier is a senior-level product manager who leads growth and MarTech platform work—customer data platforms, lifecycle programs, and experimentation—in media, publishing, and B2B SaaS. Builds with AI, with three years of hands-on LLM and agent training and evaluation. Holds an MS in Law from Northwestern, focused on data privacy and IP. Based in Los Angeles. This site is Malcolm’s portfolio and the home of an independent consulting practice. It also hosts Malcolm’s film and television reviews, monthly playlists, and the stats behind them.
 
-## Key pages
+Background: technical depth in React, Node, TypeScript, SQL, BigQuery, Python, and ETL, and a BA in Theater & Dance from Trinity College. Most recent full-time role: People Inc. (Dotdash Meredith), leading the growth program and MarTech platform for 22M+ users across 40+ brands. Earlier work at Muck Rack, User Interviews, and Fullstack Academy.
+
+Availability: currently interviewing, and open to full-time, contract, and fractional product roles at the senior level in growth and MarTech platform work. Taking a small number of consulting engagements at a time (see Consulting below).
+
+## Work
 
 - [Resume](https://malxavi.com/resume): work history, skills, education, downloadable PDF.
-- [About](https://malxavi.com/about): longer-form bio, interests, "what I'm into."
-- [Contact](https://malxavi.com/about#contact): Calendly booking widget, email, and LinkedIn, in a section of the About page.
-- [Consulting](https://malxavi.com/consulting): the services page for Malcolm's consulting practice, with published prices. Three tiers — Checkups (fixed price, fixed scope, two weeks or less: an AEO/GEO and lifecycle audit at $3,500, a data and analytics audit at $2,500), Implementation (project scope quoted after a call: website and content platform from $6,000, email program design from $6,000, MarTech and data architecture from $8,000), and Ongoing Support (monthly retainer, three-month minimum: AI-native operations from $2,500, fractional product partner from $1,500 a month). Advisory work outside the menu is $150 an hour, and reduced rates apply for arts and nonprofit organizations.
-- [The Booth](https://malxavi.com/booth): the control room for your operations. It merges every workstream into one prioritized day, sized against the hours you actually have, and writes every decision back into the system that owns the record. Built by Malcolm on Claude Code. The page is public; the live demo behind it is password-gated, with access on request.
-- [Case studies index](https://malxavi.com/case-studies): long-form articles on Growth PM methodology, AI-native product development, and Claude Code workflows.
-- [Music](https://malxavi.com/music): monthly Spotify playlists, curated by mood and moment.
-- [Films](https://malxavi.com/films): full Letterboxd journal with prose reviews. Every film Malcolm has logged (741 entries) is reviewable per-page at /films/{letterboxd-slug}-{year}, with TMDB metadata (poster, genre, runtime, director) and a 0.5–5★ rating. Faceted landing pages group the corpus for long-tail discovery: /films/genre/{slug}, /films/director/{slug}, /films/actor/{slug}, /films/writer/{slug}, /films/studio/{slug}, /films/language/{slug}, /films/country/{slug}, and /films/decade/{slug}. Curated collections live at /films/collections and ranked lists at /films/lists/{slug}.
-- [Film stats dashboard](https://malxavi.com/films/stats): visualizes the film corpus (genres, world cinema, studios, franchises, ratings, watching cadence); every tile deep-links into the matching filtered reviews.
-- [Television](https://malxavi.com/television): full Serializd journal across three review levels — Show, Season, and Episode. Every reviewed show (152 entries, 717 reviews total) is detailed per-page at /television/{show-slug}-{premiere-year} with the full season-by-season hierarchy, TMDB metadata, and a 0.5–5★ rating. Currently-watching seasons live at /television/watching. Faceted landing pages group the corpus for long-tail discovery: /television/genre/{slug}, /television/creator/{slug}, /television/actor/{slug}, /television/network/{slug}, /television/type/{slug}, /television/language/{slug}, /television/country/{slug}, and /television/decade/{slug}. Curated collections live at /television/collections and ranked lists at /television/lists/{slug}.
-- [Television stats dashboard](https://malxavi.com/television/stats): visualizes the TV corpus (per-level ratings, genres, networks, creators, world cinema, watching cadence).
-- [Film × Television](https://malxavi.com/stats/connected): a cross-cluster dashboard comparing the film and television corpora — head-to-head averages, crossover actors, genre film-vs-TV rating splits, shared world-cinema lean, and one watching year across both.
+- [About](https://malxavi.com/about): short bio, availability, and contact.
+- [Consulting](https://malxavi.com/consulting): the services page for Malcolm’s consulting practice, with published prices. Three tiers—Checkups (fixed price, fixed scope, two weeks or less: an AEO/GEO and lifecycle audit at $3,500, a data and analytics audit at $2,500), Implementation (project scope quoted after a call: website and content platform from $6,000, email program design from $6,000, MarTech and data architecture from $8,000), and Ongoing Support (monthly retainer, three-month minimum: AI-native operations from $2,500, fractional product partner from $1,500 a month). Advisory work outside the menu is $150 an hour, and reduced rates apply for arts and nonprofit organizations.
+- [The Booth](https://malxavi.com/booth): a control room for operations, built by Malcolm on Claude Code. It merges every workstream into one prioritized day, sized against the hours actually available, and writes every decision back into the system that owns the record. The page is public; the live demo behind it is password-gated, with access on request.
 
 ## Case studies
 
-- [Basecamp Coffee](https://malxavi.com/case-studies/basecamp-coffee): Growth PM artifact — diagnosing a collapsing loyalty program with Claude Code, shipping a working prototype.
-- [Building this site](https://malxavi.com/case-studies/building-this-site): meta case study on shipping this portfolio in seven days with Claude Code as a build partner.
-- [Architecture under contract](https://malxavi.com/case-studies/architecture-under-contract): sequel to "Building this site" — the same rendering contract tested against three completely different upstreams (Spotify OAuth, Letterboxd CSV + RSS, Serializd polite-client), with TMDB as the supplementary enrichment layer.
-- [User Interviews](https://malxavi.com/case-studies/user-interviews): occupational targeting on a two-sided UXR marketplace lifted Early Qualification Rate 15%; a separate UX-writing fix lifted re-recruitment 135%. Skills: two-sided marketplace mechanics, leading-indicator selection (EQR), funnel pre-qualification design, A/B experimentation cadence, re-recruitment from existing user base, occupational targeting.
-- [Muck Rack](https://malxavi.com/case-studies/muck-rack): decomposing the content ingestion monolith into per-content-type and per-source microservices lifted average daily ingestion 350% YoY. Reframes the volume goal as a quality problem (timeliness, accuracy, connectivity). Companion to Malcolm's LinkedIn article on the six dimensions of data quality. Skills: microservices decomposition, content ingestion pipelines, data quality measurement, defending scope against constant injection, technical PM in B2B SaaS, reframing leadership metrics (volume → quality).
+- [Case studies index](https://malxavi.com/case-studies): long-form articles on Growth PM methodology, AI-native product development, and Claude Code workflows.
 - [People Inc.](https://malxavi.com/case-studies/people-inc): reshaping a newsletter-migration mandate into a multi-year identity, registration, and onboarding roadmap across a 40+ brand network. Co-shipped surfaces, capabilities, and growth programs on a pilot-to-network rollout cadence; 33% YoY email revenue lift network-wide, with Follow This Topic (topical newsletters) as the flagship launch. Argues that personalization at network scale is an infrastructure problem. Tools: Digioh, Iterable, Hightouch, Customer Data Platform. Skills: pilot-to-network rollout, identity and onboarding infrastructure, data-flow re-architecture, stakeholder influence without authority.
+- [Muck Rack](https://malxavi.com/case-studies/muck-rack): decomposing the content ingestion monolith into per-content-type and per-source microservices lifted average daily ingestion 350% YoY. Reframes the volume goal as a quality problem (timeliness, accuracy, connectivity). Companion to Malcolm’s LinkedIn article on the six dimensions of data quality. Skills: microservices decomposition, content ingestion pipelines, data quality measurement, defending scope against constant injection, technical PM in B2B SaaS, reframing leadership metrics (volume → quality).
+- [User Interviews](https://malxavi.com/case-studies/user-interviews): occupational targeting on a two-sided UXR marketplace lifted Early Qualification Rate 15%; a separate UX-writing fix lifted re-recruitment 135%. Skills: two-sided marketplace mechanics, leading-indicator selection (EQR), funnel pre-qualification design, A/B experimentation cadence, re-recruitment from existing user base, occupational targeting.
+- [Basecamp Coffee](https://malxavi.com/case-studies/basecamp-coffee): Growth PM artifact—diagnosing a collapsing loyalty program with Claude Code, shipping a working prototype.
+- [Building this site](https://malxavi.com/case-studies/building-this-site): meta case study on shipping this portfolio in seven days with Claude Code as a build partner.
+- [Architecture under contract](https://malxavi.com/case-studies/architecture-under-contract): sequel to “Building this site”—the same rendering contract tested against three completely different upstreams (Spotify OAuth, Letterboxd CSV + RSS, Serializd polite-client), with TMDB as the supplementary enrichment layer.
+
+## Essays
+
+- [Essays index](https://malxavi.com/essays): shorter writing on growth, AI, media, and the craft of product management.
+- [Context Rules Everything](https://malxavi.com/essays/ai/context-rules-everything): context has always ruled everything; AI made it easier to see and gave it a through-line to the P&L.
+- [Growth, Personalization, AI, and Data (A Primer)](https://malxavi.com/essays/growth/growth-personalization-ai-data-primer): six data trade-offs teams make when scaling AI—completeness, accuracy, relevance, connectivity, legibility, and privacy—and what each one costs.
+- [Personalization isn’t a feature, it’s a platform](https://malxavi.com/essays/media/personalization-is-a-platform): why a “Because you watched” row isn’t personalization, and the four layers that are.
+- [What an MS in Law taught me about data governance](https://malxavi.com/essays/craft/ms-in-law-data-governance): three lessons from a privacy-compliance rebuild at People Inc., where compliant and trustworthy weren’t the same decision.
+- [Technically Speaking…](https://malxavi.com/essays/craft/technically-speaking): technical with a capital T versus a lowercase t, and why every PM now needs the second.
+- [A Roadmap to Making Better Choices](https://malxavi.com/essays/craft/roadmap-to-making-better-choices): curiosity, discernment, and agency, the three skills mentorship conversations tend to resolve to.
+
+## Research
+
+- [Research index](https://malxavi.com/research): research papers on privacy, platform ethics, and data.
+- [When You Hear Some Feedback, Keep Going Take It Higher](https://malxavi.com/research/ethics-video-sharing-apps): ethics in the product management of video-sharing apps, and how copyright law, the DMCA, parent companies, and recommendation algorithms shape what creators make.
+- [The Revolution Will Not Be Live Streamed](https://malxavi.com/research/privacy-law-social-media-era): how social media trades privacy for publicity, with outsized harm to Black people, and what individuals, technologists, corporations, and governments can do to reclaim it.
 
 ## Contact
 
 - [Email](mailto:malcolm@malxavi.com): malcolm@malxavi.com
-- [LinkedIn](https://www.linkedin.com/in/malxavi/): professional profile and posts.
-- [GitHub](https://github.com/malcolmxavier): code and this site's source.
 - [Calendly](https://calendly.com/malcolmxavier/product-chat-30): book a 30-minute chat.
+- [LinkedIn](https://www.linkedin.com/in/malxavi/): professional profile and posts.
+- [GitHub](https://github.com/malcolmxavier): code and this site’s source.
 
-## Content notes
+## Film, television, and music
 
-Malcolm is a senior-level product manager with technical depth (React, Node, TypeScript, SQL, BigQuery, Python, ETL) plus an MS in Law from Northwestern, focused on data privacy and IP, and a BA in Theater & Dance. Most recent role: People Inc. (Dotdash Meredith), building MarTech infrastructure for 22M+ users across 40+ brands. Earlier work at Muck Rack, User Interviews, and Fullstack Academy.
-
-Case studies are long-form articles covering Growth PM methodology, AI-native product development, and Claude Code workflows. Currently interviewing. Open to full-time, contract, and fractional product roles at the senior level, in growth and MarTech platform work, and taking a small number of consulting engagements at a time.
+- [Films](https://malxavi.com/films): full Letterboxd journal with prose reviews. Every logged film has its own page at /films/{letterboxd-slug}-{year}, with TMDB metadata (poster, genre, runtime, director) and a 0.5–5★ rating. Faceted landing pages group the corpus for long-tail discovery: /films/genre/{slug}, /films/director/{slug}, /films/actor/{slug}, /films/writer/{slug}, /films/studio/{slug}, /films/language/{slug}, /films/country/{slug}, and /films/decade/{slug}. Curated collections live at /films/collections and ranked lists at /films/lists/{slug}.
+- [Film stats dashboard](https://malxavi.com/films/stats): visualizes the film corpus (genres, world cinema, studios, franchises, ratings, watching cadence); every tile deep-links into the matching filtered reviews.
+- [Television](https://malxavi.com/television): full Serializd journal across three review levels—Show, Season, and Episode. Every reviewed show has its own page at /television/{show-slug}-{premiere-year} with the full season-by-season hierarchy, TMDB metadata, and a 0.5–5★ rating. Currently-watching seasons live at /television/watching. Faceted landing pages group the corpus for long-tail discovery: /television/genre/{slug}, /television/creator/{slug}, /television/actor/{slug}, /television/network/{slug}, /television/type/{slug}, /television/language/{slug}, /television/country/{slug}, and /television/decade/{slug}. Curated collections live at /television/collections and ranked lists at /television/lists/{slug}.
+- [Television stats dashboard](https://malxavi.com/television/stats): visualizes the TV corpus (per-level ratings, genres, networks, creators, world cinema, watching cadence).
+- [Film × Television](https://malxavi.com/stats/connected): a cross-cluster dashboard comparing the film and television corpora—head-to-head averages, crossover actors, genre film-vs-TV rating splits, shared world-cinema lean, and one watching year across both.
+- [Music](https://malxavi.com/music): monthly Spotify playlists, curated by mood and moment.
