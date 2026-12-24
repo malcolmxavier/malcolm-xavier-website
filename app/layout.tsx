@@ -243,14 +243,28 @@ const fontVariables = [
 //      Spotify). Drives Google's "people also search for" knowledge
 //      panels and gives AI-search retrievers (Perplexity, ChatGPT
 //      search, Gemini) a structured entity to extract from when
-//      someone asks "who is Malcolm Xavier" or "senior PM media
-//      streaming." Per the 2026-04-29 /full-review (a-no-jsonld) —
+//      someone asks "who is Malcolm Xavier" or what level of PM
+//      Malcolm is (see the jobTitle / hasOccupation split below). Per the 2026-04-29 /full-review (a-no-jsonld) —
 //      single biggest discoverability lever before launch.
 //
 // `sameAs` URLs mirror the live `CONTACT` and `ELSEWHERE` constants
 // in `app/resume/resume-data.tsx` and `components/chrome/Footer.tsx`.
 // If those move, update here too.
 // ─────────────────────────────────────────────────────────────────
+// The two schools, defined once because alumniOf and hasCredential both
+// name them. Still anonymous nested objects with no @id, per
+// STRUCTURED-DATA.md.
+const NORTHWESTERN_LAW = {
+  "@type": "CollegeOrUniversity",
+  name: "Northwestern University Pritzker School of Law",
+  url: "https://www.law.northwestern.edu/",
+};
+const TRINITY_COLLEGE = {
+  "@type": "CollegeOrUniversity",
+  name: "Trinity College",
+  url: "https://www.trincoll.edu/",
+};
+
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
@@ -267,10 +281,25 @@ const STRUCTURED_DATA = {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: SITE_NAME,
-      jobTitle: "Senior Product Manager",
+      // Function and level are separate fields on purpose (2026-12-23).
+      // The human-facing copy says "product manager" and leaves level
+      // out; machines still get the level, in hasOccupation below.
+      // schema.org has no seniority property, so naming the Occupation
+      // is the standard workaround, and the two strings agree because
+      // one contains the other.
+      jobTitle: "Product Manager",
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Senior Product Manager",
+        description:
+          "Senior-level product management in growth, marketing technology, and data platforms.",
+        occupationalCategory: "Product Management",
+      },
       url: SITE_URL,
-      description:
-        "Malcolm Xavier is a product manager who leads growth and MarTech platform work, builds with AI, and holds an MS in Law.",
+      // Points at the constant so the Person and WebSite descriptions
+      // can never drift apart again.
+      description: SITE_DESCRIPTION,
+      homeLocation: { "@type": "Place", name: "Los Angeles, CA" },
       sameAs: [
         "https://www.linkedin.com/in/malxavi/",
         "https://github.com/malcolmxavier",
@@ -288,6 +317,8 @@ const STRUCTURED_DATA = {
         "Experimentation",
         "Personalization",
         "Data Privacy",
+        "Privacy Law",
+        "Intellectual Property",
         "Artificial Intelligence",
         "Large Language Models",
         "AI Evaluation",
@@ -295,14 +326,20 @@ const STRUCTURED_DATA = {
         "Publishing",
         "Streaming",
       ],
-      alumniOf: [
+      alumniOf: [NORTHWESTERN_LAW, TRINITY_COLLEGE],
+      // Degree names match app/resume/resume-data.tsx.
+      hasCredential: [
         {
-          "@type": "EducationalOrganization",
-          name: "Northwestern University Pritzker School of Law",
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: "Master of Science in Law",
+          recognizedBy: NORTHWESTERN_LAW,
         },
         {
-          "@type": "EducationalOrganization",
-          name: "Trinity College",
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: "Bachelor of Arts in Theater & Dance",
+          recognizedBy: TRINITY_COLLEGE,
         },
       ],
     },

@@ -1,6 +1,6 @@
-# Malcolm Xavier — malxavi.com
+# Malcolm Xavier—malxavi.com
 
-> Senior product manager working on growth, marketing, and data platforms—MarTech infrastructure, customer data platforms, and lifecycle programs—in media, publishing, and B2B SaaS. AI-native builder with three years of hands-on LLM and agent training and evaluation. Based in Los Angeles, originally from New York. This site is a portfolio supporting a Senior PM job search, and the home of an independent consulting practice.
+> Malcolm Xavier is a senior-level product manager who leads growth and MarTech platform work—customer data platforms, lifecycle programs, and experimentation—in media, publishing, and B2B SaaS. Builds with AI, with three years of hands-on LLM and agent training and evaluation. Holds an MS in Law from Northwestern, focused on data privacy and IP. Based in Los Angeles. This site is Malcolm’s portfolio and the home of an independent consulting practice.
 
 ## Key pages
 
@@ -35,6 +35,6 @@
 
 ## Content notes
 
-Malcolm is a Senior PM with technical depth (React, Node, TypeScript, SQL, BigQuery, Python, ETL) plus an MS in Law from Northwestern, focused on data privacy and IP, and a BA in Theatre and Dance. Most recent role: People Inc. (Dotdash Meredith), building MarTech infrastructure for 22M+ users across 40+ brands. Earlier work at Muck Rack, User Interviews, and Fullstack Academy.
+Malcolm is a senior-level product manager with technical depth (React, Node, TypeScript, SQL, BigQuery, Python, ETL) plus an MS in Law from Northwestern, focused on data privacy and IP, and a BA in Theater & Dance. Most recent role: People Inc. (Dotdash Meredith), building MarTech infrastructure for 22M+ users across 40+ brands. Earlier work at Muck Rack, User Interviews, and Fullstack Academy.
 
-Case studies are long-form articles covering Growth PM methodology, AI-native product development, and Claude Code workflows. Currently interviewing. Open to senior PM roles in growth, marketing, and data platforms, and taking a small number of consulting engagements at a time.
+Case studies are long-form articles covering Growth PM methodology, AI-native product development, and Claude Code workflows. Currently interviewing. Open to full-time, contract, and fractional product roles at the senior level, in growth and MarTech platform work, and taking a small number of consulting engagements at a time.

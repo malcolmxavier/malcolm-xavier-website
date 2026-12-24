@@ -18,7 +18,17 @@ Structured data lives at two tiers, and they connect by `@id`, not by nesting.
 - `WebSite`—`@id` `${SITE_URL}/#website`, carrying `publisher: { "@id": "…/#person" }`.
 - `Person`—`@id` `${SITE_URL}/#person`, the canonical Malcolm entity, with
   `sameAs` (LinkedIn, GitHub, Letterboxd, Serializd, Spotify), `knowsAbout`,
-  `jobTitle`, and `alumniOf`.
+  `jobTitle`, `hasOccupation`, `alumniOf`, `hasCredential`, and
+  `homeLocation`.
+
+  **Function and level are separate fields** (2026-12-23). `jobTitle` is the
+  function ("Product Manager"); the level lives in a nested `hasOccupation`
+  Occupation named "Senior Product Manager". The human-facing copy leaves the
+  level out on purpose, and schema.org has no seniority property, so naming
+  the Occupation is how machines still get it. No occupation code
+  (O*NET/SOC): product management has none that fits, and the nearest ones
+  misfile the role. `description` references `SITE_DESCRIPTION` rather than
+  repeating it.
 
 These two `@id`s are the anchors the whole graph hangs off. `SITE_URL` and
 `SITE_NAME` come from `lib/site-config.ts`—the single source for the `@id`
@@ -44,8 +54,9 @@ a page.
 
 So `/resume` ships **two** ld+json blocks in total: the sitewide `@graph`
 (WebSite + Person) plus ProfilePage. The two schools are *not* standalone
-nodes—they are anonymous, `@id`-less `EducationalOrganization` objects nested
-inside `Person.alumniOf` in the sitewide graph (`app/layout.tsx`), so they ride
+nodes—they are anonymous, `@id`-less `CollegeOrUniversity` objects (defined
+once as constants, since `alumniOf` and each `hasCredential.recognizedBy` both
+name them) nested inside `Person` in the sitewide graph (`app/layout.tsx`), so they ride
 on *every* page, not just `/resume`.
 
 ## The connectivity rule
