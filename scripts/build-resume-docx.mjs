@@ -932,6 +932,9 @@ const MARK_HIGHLIGHT = "yellow";
 // Trailing whitespace rides on the preceding atom so re-joining the atoms
 // reproduces the original string exactly.
 function atomize(value) {
+  // A compact role has no title or dates, so a missing value is an empty
+  // unit rather than an error.
+  if (value === null || value === undefined) return [];
   const segments = typeof value === "string" ? [{ text: value }] : value;
   const atoms = [];
   let pending = "";
