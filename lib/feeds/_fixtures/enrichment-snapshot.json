@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-10-27T03:45:36.247Z",
+  "capturedAt": "2026-12-29T23:45:36.235Z",
   "meta": {
     "films": 852,
-    "shows": 174,
+    "shows": 175,
     "collections": 82
   },
   "films": {
@@ -95301,6 +95301,151 @@
         {
           "id": 964037,
           "name": "Issa López"
+        }
+      ]
+    },
+    "56296": {
+      "ratings": {
+        "imdb": 8.2,
+        "metacritic": 76,
+        "metacriticUser": 8.4,
+        "tomatoes": 93,
+        "rtAudience": 92,
+        "letterboxd": null,
+        "trakt": 82
+      },
+      "country": "US",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 0
+        },
+        {
+          "n": 1
+        },
+        {
+          "n": 2
+        },
+        {
+          "n": 3
+        },
+        {
+          "n": 4
+        },
+        {
+          "n": 5
+        }
+      ],
+      "cast": [
+        {
+          "id": 61134,
+          "name": "Tatiana Maslany",
+          "eps": 50
+        },
+        {
+          "id": 142206,
+          "name": "Dylan Bruce",
+          "eps": 32
+        },
+        {
+          "id": 222143,
+          "name": "Jordan Gavaris",
+          "eps": 50
+        },
+        {
+          "id": 1556338,
+          "name": "Josh Vokey",
+          "eps": 39
+        },
+        {
+          "id": 33394,
+          "name": "Maria Doyle Kennedy",
+          "eps": 50
+        },
+        {
+          "id": 829372,
+          "name": "Michael Mando",
+          "eps": 20
+        },
+        {
+          "id": 1359997,
+          "name": "Ari Millen",
+          "eps": 38
+        },
+        {
+          "id": 1260782,
+          "name": "Kevin Hanchard",
+          "eps": 50
+        },
+        {
+          "id": 1309774,
+          "name": "Kristian Bruun",
+          "eps": 45
+        },
+        {
+          "id": 461309,
+          "name": "Evelyne Brochu",
+          "eps": 33
+        },
+        {
+          "id": 40009,
+          "name": "Matt Frewer",
+          "eps": 11
+        },
+        {
+          "id": 1102607,
+          "name": "Skyler Wexler",
+          "eps": 39
+        },
+        {
+          "id": 1212964,
+          "name": "Melanie Nicholls-King",
+          "eps": 2
+        },
+        {
+          "id": 44248,
+          "name": "Ron Lea",
+          "eps": 11
+        },
+        {
+          "id": 10210,
+          "name": "Daniel Kash",
+          "eps": 5
+        },
+        {
+          "id": 1228319,
+          "name": "Natalie Lisinska",
+          "eps": 7
+        },
+        {
+          "id": 33337,
+          "name": "Eric Johnson",
+          "eps": 3
+        },
+        {
+          "id": 91520,
+          "name": "Michiel Huisman",
+          "eps": 6
+        },
+        {
+          "id": 77210,
+          "name": "Matthew Bennett",
+          "eps": 6
+        },
+        {
+          "id": 36814,
+          "name": "Diana Salvatore",
+          "eps": 5
+        }
+      ],
+      "creators": [
+        {
+          "id": 5883,
+          "name": "Graeme Manson"
+        },
+        {
+          "id": 43,
+          "name": "John Fawcett"
         }
       ]
     },
