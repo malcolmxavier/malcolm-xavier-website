@@ -1,18 +1,18 @@
 {
-  "capturedAt": "2026-11-03T05:31:14.769Z",
+  "capturedAt": "2026-12-29T22:31:24.817Z",
   "summary": {
     "totalShows": 174,
     "totalShowReviews": 46,
-    "totalSeasonReviews": 287,
-    "totalEpisodeReviews": 1208,
+    "totalSeasonReviews": 288,
+    "totalEpisodeReviews": 1218,
     "ratingDistribution": {
       "1": 4,
       "2": 51,
-      "3": 414,
+      "3": 418,
       "4": 299,
       "5": 25,
-      "3.5": 457,
-      "2.5": 149,
+      "3.5": 462,
+      "2.5": 151,
       "4.5": 90,
       "1.5": 13,
       "0.5": 1
@@ -34,8 +34,8 @@
         "3": 66,
         "4": 57,
         "5": 9,
-        "3.5": 80,
         "2.5": 27,
+        "3.5": 81,
         "1.5": 6,
         "4.5": 15,
         "0.5": 1
@@ -43,22 +43,22 @@
       "episode": {
         "1": 1,
         "2": 28,
-        "3": 345,
+        "3": 349,
         "4": 240,
         "5": 15,
-        "3.5": 375,
-        "2.5": 121,
+        "3.5": 379,
+        "2.5": 123,
         "4.5": 75,
         "1.5": 7
       }
     },
     "genreDistribution": {
+      "Reality": 33,
+      "Comedy": 58,
       "Crime": 34,
       "Mystery": 36,
-      "Comedy": 58,
       "Drama": 104,
       "Talk": 1,
-      "Reality": 33,
       "Action & Adventure": 18,
       "Documentary": 15,
       "Sci-Fi & Fantasy": 25,
@@ -74,107 +74,123 @@
       "1970s": 1,
       "1990s": 1
     },
-    "showsInProgressCount": 16,
+    "showsInProgressCount": 15,
     "totalWatchedShows": 360,
     "totalWatchedOnlyShows": 186
   },
   "shows": [
     {
-      "id": "tmdb-tv-302074",
-      "serializdShowId": 302074,
-      "slug": "r-j-decker-2026",
-      "name": "R.J. Decker",
-      "premiereYear": 2026,
-      "premiereDate": "2026-03-03",
-      "serializdUrl": "https://serializd.com/show/302074",
+      "id": "tmdb-tv-215943",
+      "serializdShowId": 215943,
+      "slug": "the-traitors-2023",
+      "name": "The Traitors",
+      "premiereYear": 2023,
+      "premiereDate": "2023-01-12",
+      "serializdUrl": "https://serializd.com/show/215943",
       "tmdb": {
-        "id": 302074,
-        "name": "R.J. Decker",
-        "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-        "backdropPath": "/uahJs4jteV8pfVXPlBgBzjmoqFa.jpg",
+        "id": 215943,
+        "name": "The Traitors",
+        "posterPath": "/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
+        "backdropPath": "/sCn3qAUCbDOcPJcNvjdq7z06Eg2.jpg",
         "genres": [
-          "Crime",
-          "Mystery"
+          "Reality"
         ],
-        "type": "Scripted",
+        "type": "Reality",
         "status": "Returning Series",
         "networks": [
-          "ABC"
+          "NBC",
+          "Peacock"
         ],
-        "numberOfSeasons": 2,
-        "numberOfEpisodes": 16
+        "numberOfSeasons": 6,
+        "numberOfEpisodes": 71
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
       "seasons": [
         {
-          "serializdId": 478070,
-          "showId": 302074,
+          "serializdId": 319332,
+          "showId": 215943,
           "seasonNumber": 1,
           "name": "Season 1",
-          "posterPath": "/bkMdvmjj1zEnVqZTPskBREDzTuS.jpg",
-          "episodeCount": 9
+          "posterPath": "/qQpioYqYhhMBqErCawYmbgzpAig.jpg",
+          "episodeCount": 11
         },
         {
-          "serializdId": 532868,
-          "showId": 302074,
+          "serializdId": 368900,
+          "showId": 215943,
           "seasonNumber": 2,
           "name": "Season 2",
-          "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-          "episodeCount": 7
+          "posterPath": "/nGE7GJy2Uxu9l612LpuVjcy50ka.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 397412,
+          "showId": 215943,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/9Yhs5qPYa1cbWsmD3ysrPpltRBU.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 460608,
+          "showId": 215943,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/xWK9tLH2UGgzuAI6P3cHeTKopfj.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 544799,
+          "showId": 215943,
+          "seasonNumber": 5,
+          "name": "New Blood",
+          "posterPath": "/1iEhpzcHwuvPcqtt9tkUAX1hxqx.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 544970,
+          "showId": 215943,
+          "seasonNumber": 6,
+          "name": "Season 6",
+          "posterPath": null,
+          "episodeCount": 12
         }
       ],
       "reviews": [
         {
-          "id": 95856507,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Some of those guys were very hot…",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-11-02T12:00:00Z",
-          "reviewDate": "2026-11-03T05:23:42Z",
-          "seasonId": 532868,
-          "episodeNumber": 2,
-          "episodeName": "Manos: Hands of Fate",
-          "tags": []
-        },
-        {
-          "id": 95075877,
+          "id": 103275433,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "Masterful procedural, but procedural (meaning obvious) nonetheless.",
+          "reviewText": "",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-10-28T12:00:00Z",
-          "reviewDate": "2026-10-28T16:58:59Z",
-          "seasonId": 532868,
-          "episodeNumber": 1,
-          "episodeName": "The Point of Us Breaking",
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:29:21Z",
+          "seasonId": 544799,
+          "episodeNumber": 12,
+          "episodeName": "Who Do You Truly Trust?",
           "tags": []
         },
         {
-          "id": 64131562,
-          "level": "season",
-          "rating": 3,
+          "id": 103275409,
+          "level": "episode",
+          "rating": 3.5,
           "liked": false,
-          "reviewText": "They lost me in the back half, but a decent mid-season premiere.",
+          "reviewText": "",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-30T01:35:05Z",
-          "reviewDate": "2026-04-30T01:35:41Z",
-          "seasonId": 478070,
-          "episodeNumber": null,
-          "episodeName": null,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:29:11Z",
+          "seasonId": 544799,
+          "episodeNumber": 11,
+          "episodeName": "I'm Fighting Till the End",
           "tags": []
         },
         {
-          "id": 64131500,
+          "id": 103275333,
           "level": "episode",
           "rating": 2.5,
           "liked": false,
@@ -182,15 +198,31 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-30T01:34:47Z",
-          "reviewDate": "2026-04-30T01:34:51Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:28:34Z",
+          "seasonId": 544799,
+          "episodeNumber": 10,
+          "episodeName": "The Sun, the Moon and the Truth",
+          "tags": []
+        },
+        {
+          "id": 103275309,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-29T22:28:25Z",
+          "seasonId": 544799,
           "episodeNumber": 9,
-          "episodeName": "Even Walls Fall Down",
+          "episodeName": "Playing Chess",
           "tags": []
         },
         {
-          "id": 64131486,
+          "id": 95839778,
           "level": "episode",
           "rating": 3,
           "liked": false,
@@ -198,15 +230,15 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-23T01:34:00Z",
-          "reviewDate": "2026-04-30T01:34:39Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-31T12:00:00Z",
+          "reviewDate": "2026-11-03T02:36:44Z",
+          "seasonId": 544799,
           "episodeNumber": 8,
-          "episodeName": "Burn the Boats",
+          "episodeName": "A Bad Apple Spoils the Whole Bunch",
           "tags": []
         },
         {
-          "id": 62440785,
+          "id": 94398460,
           "level": "episode",
           "rating": 3,
           "liked": false,
@@ -214,130 +246,393 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-15T06:10:14Z",
-          "reviewDate": "2026-04-15T06:10:18Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-23T12:00:00Z",
+          "reviewDate": "2026-10-23T23:57:43Z",
+          "seasonId": 544799,
           "episodeNumber": 7,
-          "episodeName": "You've Got Bale",
+          "episodeName": "It's Like Fighting Two Pigs Under a Blanket",
           "tags": []
         },
         {
-          "id": 61640365,
+          "id": 93459630,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "",
+          "reviewText": "Fruitgate in more ways than one.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-07T15:37:00Z",
-          "reviewDate": "2026-04-08T15:37:30Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-17T12:00:00Z",
+          "reviewDate": "2026-10-17T20:44:05Z",
+          "seasonId": 544799,
           "episodeNumber": 6,
-          "episodeName": "Brenner's Back",
+          "episodeName": "A Murder of Necessity",
           "tags": []
         },
         {
-          "id": 61640339,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-04-07T15:37:00Z",
-          "reviewDate": "2026-04-08T15:37:09Z",
-          "seasonId": 478070,
-          "episodeNumber": 5,
-          "episodeName": "Burn Notice",
-          "tags": []
-        },
-        {
-          "id": 61588545,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-04-08T03:14:37Z",
-          "reviewDate": "2026-04-08T03:14:40Z",
-          "seasonId": 478070,
-          "episodeNumber": 4,
-          "episodeName": "In Vanity Veritas",
-          "tags": []
-        },
-        {
-          "id": 61583123,
+          "id": 92351819,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "Do I like South Florida aesthetics or do I need a vacation?",
+          "reviewText": "So far, I just think everyone in here is extra bad at this…",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T02:11:51Z",
-          "reviewDate": "2026-04-08T02:12:17Z",
-          "seasonId": 478070,
-          "episodeNumber": 3,
-          "episodeName": "The Needle and the Damage Done",
+          "watchedDate": "2026-10-08T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:56Z",
+          "seasonId": 544799,
+          "episodeNumber": 5,
+          "episodeName": "Wake of the Living Dead",
           "tags": []
         },
         {
-          "id": 61579091,
+          "id": 92351759,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:17Z",
+          "seasonId": 544799,
+          "episodeNumber": 4,
+          "episodeName": "The Death Parade",
+          "tags": []
+        },
+        {
+          "id": 92351746,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:12Z",
+          "seasonId": 544799,
+          "episodeNumber": 3,
+          "episodeName": "The Traitors Are Watching",
+          "tags": []
+        },
+        {
+          "id": 92351710,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:51:56Z",
+          "seasonId": 544799,
+          "episodeNumber": 2,
+          "episodeName": "I'm a Sweaty Boy",
+          "tags": []
+        },
+        {
+          "id": 92351664,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-09-17T12:00:00Z",
+          "reviewDate": "2026-10-11T02:51:34Z",
+          "seasonId": 544799,
+          "episodeNumber": 1,
+          "episodeName": "A New Dawn Is Rising",
+          "tags": []
+        },
+        {
+          "id": 57443845,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "A slight improvement from last season, but still a fall off. It’s hard to not observe the sociopolitical underpinning of this show, even at the level of celebrity. It’s not satisfying to watch reality where white men win. And that’s just the facts.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:31:38Z",
+          "reviewDate": "2026-02-28T00:33:09Z",
+          "seasonId": 460608,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 57443726,
+          "level": "episode",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "It’s still fuck Rob and Colton. Weird production choices and structure.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:30:44Z",
+          "reviewDate": "2026-02-28T00:31:22Z",
+          "seasonId": 460608,
+          "episodeNumber": 12,
+          "episodeName": "Reunion",
+          "tags": []
+        },
+        {
+          "id": 57443671,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Really gave American Presidential election in the end.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:30:00Z",
+          "reviewDate": "2026-02-28T00:30:35Z",
+          "seasonId": 460608,
+          "episodeNumber": 11,
+          "episodeName": "Leap of Faith",
+          "tags": []
+        },
+        {
+          "id": 56596351,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Minus points because I’m tired of seeing isms and phobias edited to look like run-of-the-mill weaponized incompetence.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-20T04:05:38Z",
+          "reviewDate": "2026-02-20T04:06:47Z",
+          "seasonId": 460608,
+          "episodeNumber": 10,
+          "episodeName": "Do You Know the Enemy?",
+          "tags": []
+        },
+        {
+          "id": 55869674,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Everything about Eric is frying me.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-13T04:15:44Z",
+          "reviewDate": "2026-02-13T04:15:44Z",
+          "seasonId": 460608,
+          "episodeNumber": 9,
+          "episodeName": "Think Outside the Box",
+          "tags": []
+        },
+        {
+          "id": 55171804,
           "level": "episode",
           "rating": 4,
           "liked": false,
-          "reviewText": "Obsessed with how dialled in Kevin Rankin and costume design are on who his character is. I just feel like I’m observing a level of collaboration there I don’t usually in network. Also, hey Pej Vahdat!",
+          "reviewText": "We’re really normalizing misogynoir and I hate it.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T01:19:07Z",
-          "reviewDate": "2026-04-08T01:20:31Z",
-          "seasonId": 478070,
-          "episodeNumber": 2,
-          "episodeName": "Twenty Pounds of Clem in a Ten-Pound Bag",
+          "watchedDate": "2026-02-06T06:24:11Z",
+          "reviewDate": "2026-02-06T06:24:45Z",
+          "seasonId": 460608,
+          "episodeNumber": 8,
+          "episodeName": "A Queen Never Comes Off Her Throne",
           "tags": []
         },
         {
-          "id": 61575634,
+          "id": 54374776,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "I’m biting.",
+          "reviewText": "That was a mess. I can’t stand a traitorous traitor.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T00:35:15Z",
-          "reviewDate": "2026-04-08T00:35:24Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-01-30T04:41:27Z",
+          "reviewDate": "2026-01-30T04:41:50Z",
+          "seasonId": 460608,
+          "episodeNumber": 7,
+          "episodeName": "The Black Banquet",
+          "tags": []
+        },
+        {
+          "id": 53538039,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "Colton must go!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-23T04:55:33Z",
+          "reviewDate": "2026-01-23T04:55:45Z",
+          "seasonId": 460608,
+          "episodeNumber": 6,
+          "episodeName": "Planning a Coup",
+          "tags": []
+        },
+        {
+          "id": 52721692,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-16T05:47:46Z",
+          "reviewDate": "2026-01-16T05:47:46Z",
+          "seasonId": 460608,
+          "episodeNumber": 5,
+          "episodeName": "If You're Gonna Come for Me, I'll Finish You",
+          "tags": []
+        },
+        {
+          "id": 52719174,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-16T05:11:22Z",
+          "reviewDate": "2026-01-16T05:11:26Z",
+          "seasonId": 460608,
+          "episodeNumber": 4,
+          "episodeName": "Cut the Head Off the Snake",
+          "tags": []
+        },
+        {
+          "id": 51967218,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "Fresh new element of the show already gone…I hate it here.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-09T19:33:19Z",
+          "reviewDate": "2026-01-09T19:33:53Z",
+          "seasonId": 460608,
+          "episodeNumber": 3,
+          "episodeName": "Show Me Your Faces",
+          "tags": []
+        },
+        {
+          "id": 51957650,
+          "level": "episode",
+          "rating": null,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-09T17:58:38Z",
+          "reviewDate": "2026-01-09T17:58:41Z",
+          "seasonId": 460608,
+          "episodeNumber": 2,
+          "episodeName": "The Death Conga",
+          "tags": []
+        },
+        {
+          "id": 51944775,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "They better not play in Dorinda’s face.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-08T15:31:00Z",
+          "reviewDate": "2026-01-09T15:31:41Z",
+          "seasonId": 460608,
           "episodeNumber": 1,
-          "episodeName": "Pilot",
+          "episodeName": "Let the Cards Fall As They Will",
+          "tags": []
+        },
+        {
+          "id": 29392158,
+          "level": "season",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "A consistently meh season that only served to articulate how racialized and gendered the gameplay really is. And to be honest, the gameplay only became worse because of the racism, misogyny, and homophobia at hand.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-03-07T23:28:00Z",
+          "reviewDate": "2025-03-10T22:28:26Z",
+          "seasonId": 397412,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 13621678,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "This season actually pissed me off. Because why would they frame racists as Faithfuls?",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-03-07T23:15:00Z",
+          "reviewDate": "2024-03-11T22:15:44Z",
+          "seasonId": 368900,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 12398086,
+          "level": "season",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "I get why Alan won an Emmy! Cirie ate that!!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-01-30T23:14:15Z",
+          "reviewDate": "2024-01-30T23:14:47Z",
+          "seasonId": 319332,
+          "episodeNumber": null,
+          "episodeName": null,
           "tags": []
         }
       ],
       "ratingSet": [
+        2,
         2.5,
         3,
         3.5,
-        4
+        4,
+        4.5
       ],
       "watchedYearSet": [
+        2024,
+        2025,
         2026
       ],
       "reviewedSeasonNumbers": [
-        1
+        1,
+        2,
+        3,
+        4
       ],
       "inProgressSeasonNumbers": [
-        2
+        5
       ],
       "watchedUnreviewedSeasonNumbers": [],
       "hasShowReview": false,
       "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T05:23:42Z",
-      "primaryRating": 3,
+      "latestActivityDate": "2026-12-29T22:29:21Z",
+      "primaryRating": 3.5,
       "liked": false
     },
     {
@@ -417,6 +712,22 @@
         }
       ],
       "reviews": [
+        {
+          "id": 103275167,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:27:25Z",
+          "seasonId": 532873,
+          "episodeNumber": 5,
+          "episodeName": "Courtney",
+          "tags": []
+        },
         {
           "id": 95840124,
           "level": "episode",
@@ -811,7 +1122,363 @@
       ],
       "hasShowReview": false,
       "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T02:39:55Z",
+      "latestActivityDate": "2026-12-29T22:27:25Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-302074",
+      "serializdShowId": 302074,
+      "slug": "r-j-decker-2026",
+      "name": "R.J. Decker",
+      "premiereYear": 2026,
+      "premiereDate": "2026-03-03",
+      "serializdUrl": "https://serializd.com/show/302074",
+      "tmdb": {
+        "id": 302074,
+        "name": "R.J. Decker",
+        "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+        "backdropPath": "/uahJs4jteV8pfVXPlBgBzjmoqFa.jpg",
+        "genres": [
+          "Crime",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "ABC"
+        ],
+        "numberOfSeasons": 2,
+        "numberOfEpisodes": 16
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "seasons": [
+        {
+          "serializdId": 478070,
+          "showId": 302074,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/bkMdvmjj1zEnVqZTPskBREDzTuS.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 532868,
+          "showId": 302074,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+          "episodeCount": 7
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103275000,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "It’s giving surprise series finale. Not sure what happened there…justice for Scott Speedman.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:26:23Z",
+          "seasonId": 532868,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103274884,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:25:35Z",
+          "seasonId": 532868,
+          "episodeNumber": 7,
+          "episodeName": "Before You Accuse Me",
+          "tags": []
+        },
+        {
+          "id": 103274794,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:57Z",
+          "seasonId": 532868,
+          "episodeNumber": 6,
+          "episodeName": "Blame It on the Rain",
+          "tags": []
+        },
+        {
+          "id": 103274759,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:44Z",
+          "seasonId": 532868,
+          "episodeNumber": 5,
+          "episodeName": "Better Luck Tomorrow",
+          "tags": []
+        },
+        {
+          "id": 103274694,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I’m not down for a fishy father, sorry.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:17Z",
+          "seasonId": 532868,
+          "episodeNumber": 4,
+          "episodeName": "The Angler",
+          "tags": []
+        },
+        {
+          "id": 103274538,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-03T12:00:00Z",
+          "reviewDate": "2026-12-29T22:23:23Z",
+          "seasonId": 532868,
+          "episodeNumber": 3,
+          "episodeName": "Arms and Armadillos",
+          "tags": []
+        },
+        {
+          "id": 95856507,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Some of those guys were very hot…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-02T12:00:00Z",
+          "reviewDate": "2026-11-03T05:23:42Z",
+          "seasonId": 532868,
+          "episodeNumber": 2,
+          "episodeName": "Manos: Hands of Fate",
+          "tags": []
+        },
+        {
+          "id": 95075877,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Masterful procedural, but procedural (meaning obvious) nonetheless.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-28T12:00:00Z",
+          "reviewDate": "2026-10-28T16:58:59Z",
+          "seasonId": 532868,
+          "episodeNumber": 1,
+          "episodeName": "The Point of Us Breaking",
+          "tags": []
+        },
+        {
+          "id": 64131562,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "They lost me in the back half, but a decent mid-season premiere.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-30T01:35:05Z",
+          "reviewDate": "2026-04-30T01:35:41Z",
+          "seasonId": 478070,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 64131500,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-30T01:34:47Z",
+          "reviewDate": "2026-04-30T01:34:51Z",
+          "seasonId": 478070,
+          "episodeNumber": 9,
+          "episodeName": "Even Walls Fall Down",
+          "tags": []
+        },
+        {
+          "id": 64131486,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-23T01:34:00Z",
+          "reviewDate": "2026-04-30T01:34:39Z",
+          "seasonId": 478070,
+          "episodeNumber": 8,
+          "episodeName": "Burn the Boats",
+          "tags": []
+        },
+        {
+          "id": 62440785,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-15T06:10:14Z",
+          "reviewDate": "2026-04-15T06:10:18Z",
+          "seasonId": 478070,
+          "episodeNumber": 7,
+          "episodeName": "You've Got Bale",
+          "tags": []
+        },
+        {
+          "id": 61640365,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-07T15:37:00Z",
+          "reviewDate": "2026-04-08T15:37:30Z",
+          "seasonId": 478070,
+          "episodeNumber": 6,
+          "episodeName": "Brenner's Back",
+          "tags": []
+        },
+        {
+          "id": 61640339,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-07T15:37:00Z",
+          "reviewDate": "2026-04-08T15:37:09Z",
+          "seasonId": 478070,
+          "episodeNumber": 5,
+          "episodeName": "Burn Notice",
+          "tags": []
+        },
+        {
+          "id": 61588545,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T03:14:37Z",
+          "reviewDate": "2026-04-08T03:14:40Z",
+          "seasonId": 478070,
+          "episodeNumber": 4,
+          "episodeName": "In Vanity Veritas",
+          "tags": []
+        },
+        {
+          "id": 61583123,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Do I like South Florida aesthetics or do I need a vacation?",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T02:11:51Z",
+          "reviewDate": "2026-04-08T02:12:17Z",
+          "seasonId": 478070,
+          "episodeNumber": 3,
+          "episodeName": "The Needle and the Damage Done",
+          "tags": []
+        },
+        {
+          "id": 61579091,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Obsessed with how dialled in Kevin Rankin and costume design are on who his character is. I just feel like I’m observing a level of collaboration there I don’t usually in network. Also, hey Pej Vahdat!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T01:19:07Z",
+          "reviewDate": "2026-04-08T01:20:31Z",
+          "seasonId": 478070,
+          "episodeNumber": 2,
+          "episodeName": "Twenty Pounds of Clem in a Ten-Pound Bag",
+          "tags": []
+        },
+        {
+          "id": 61575634,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "I’m biting.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T00:35:15Z",
+          "reviewDate": "2026-04-08T00:35:24Z",
+          "seasonId": 478070,
+          "episodeNumber": 1,
+          "episodeName": "Pilot",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-29T22:26:23Z",
       "primaryRating": 3.5,
       "liked": false
     },
@@ -1039,8 +1706,8 @@
         "networks": [
           "Bravo"
         ],
-        "numberOfSeasons": 23,
-        "numberOfEpisodes": 3234
+        "numberOfSeasons": 24,
+        "numberOfEpisodes": 3267
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
@@ -1235,7 +1902,15 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/wG4e3leA8pSx745WxvlZD432gZ2.jpg",
-          "episodeCount": 181
+          "episodeCount": 208
+        },
+        {
+          "serializdId": 556817,
+          "showId": 22980,
+          "seasonNumber": 24,
+          "name": "Season 24",
+          "posterPath": "/3UCjM1nppg4xh0ZQYCPJfch3z9R.jpg",
+          "episodeCount": 1
         }
       ],
       "reviews": [
@@ -2556,7 +3231,7 @@
       "tmdb": {
         "id": 65300,
         "name": "The Real Housewives of Potomac",
-        "posterPath": "/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
+        "posterPath": "/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
         "backdropPath": "/8PkQKCE8rTFTUmGrP47FgaXLTNQ.jpg",
         "genres": [
           "Reality"
@@ -2567,10 +3242,10 @@
           "Bravo"
         ],
         "numberOfSeasons": 11,
-        "numberOfEpisodes": 203
+        "numberOfEpisodes": 208
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
       "seasons": [
         {
           "serializdId": 200799,
@@ -2649,7 +3324,7 @@
           "showId": 65300,
           "seasonNumber": 9,
           "name": "Season 9",
-          "posterPath": "/saT0VG1iscCyCZRaH1m7GGubCZI.jpg",
+          "posterPath": "/zH0joQYIaiB8sjQMjsR5Kz4F2vL.jpg",
           "episodeCount": 20
         },
         {
@@ -2666,7 +3341,7 @@
           "seasonNumber": 11,
           "name": "Season 11",
           "posterPath": "/gbCD1OVAtf7DgBXbDf7XvBFrybN.jpg",
-          "episodeCount": 10
+          "episodeCount": 15
         }
       ],
       "reviews": [
@@ -5985,498 +6660,6 @@
       "liked": false
     },
     {
-      "id": "tmdb-tv-215943",
-      "serializdShowId": 215943,
-      "slug": "the-traitors-2023",
-      "name": "The Traitors",
-      "premiereYear": 2023,
-      "premiereDate": "2023-01-12",
-      "serializdUrl": "https://serializd.com/show/215943",
-      "tmdb": {
-        "id": 215943,
-        "name": "The Traitors",
-        "posterPath": "/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-        "backdropPath": "/sCn3qAUCbDOcPJcNvjdq7z06Eg2.jpg",
-        "genres": [
-          "Reality"
-        ],
-        "type": "Reality",
-        "status": "Returning Series",
-        "networks": [
-          "NBC",
-          "Peacock"
-        ],
-        "numberOfSeasons": 6,
-        "numberOfEpisodes": 60
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-      "seasons": [
-        {
-          "serializdId": 319332,
-          "showId": 215943,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/qQpioYqYhhMBqErCawYmbgzpAig.jpg",
-          "episodeCount": 11
-        },
-        {
-          "serializdId": 368900,
-          "showId": 215943,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/nGE7GJy2Uxu9l612LpuVjcy50ka.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 397412,
-          "showId": 215943,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/9Yhs5qPYa1cbWsmD3ysrPpltRBU.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 460608,
-          "showId": 215943,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/xWK9tLH2UGgzuAI6P3cHeTKopfj.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 544799,
-          "showId": 215943,
-          "seasonNumber": 5,
-          "name": "New Blood",
-          "posterPath": "/1iEhpzcHwuvPcqtt9tkUAX1hxqx.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 544970,
-          "showId": 215943,
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "posterPath": null,
-          "episodeCount": 1
-        }
-      ],
-      "reviews": [
-        {
-          "id": 95839778,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-31T12:00:00Z",
-          "reviewDate": "2026-11-03T02:36:44Z",
-          "seasonId": 544799,
-          "episodeNumber": 8,
-          "episodeName": "A Bad Apple Spoils the Whole Bunch",
-          "tags": []
-        },
-        {
-          "id": 94398460,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-23T12:00:00Z",
-          "reviewDate": "2026-10-23T23:57:43Z",
-          "seasonId": 544799,
-          "episodeNumber": 7,
-          "episodeName": "It's Like Fighting Two Pigs Under a Blanket",
-          "tags": []
-        },
-        {
-          "id": 93459630,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Fruitgate in more ways than one.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-17T12:00:00Z",
-          "reviewDate": "2026-10-17T20:44:05Z",
-          "seasonId": 544799,
-          "episodeNumber": 6,
-          "episodeName": "A Murder of Necessity",
-          "tags": []
-        },
-        {
-          "id": 92351819,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "So far, I just think everyone in here is extra bad at this…",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-08T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:56Z",
-          "seasonId": 544799,
-          "episodeNumber": 5,
-          "episodeName": "Wake of the Living Dead",
-          "tags": []
-        },
-        {
-          "id": 92351759,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:17Z",
-          "seasonId": 544799,
-          "episodeNumber": 4,
-          "episodeName": "The Death Parade",
-          "tags": []
-        },
-        {
-          "id": 92351746,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:12Z",
-          "seasonId": 544799,
-          "episodeNumber": 3,
-          "episodeName": "The Traitors Are Watching",
-          "tags": []
-        },
-        {
-          "id": 92351710,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:51:56Z",
-          "seasonId": 544799,
-          "episodeNumber": 2,
-          "episodeName": "I'm a Sweaty Boy",
-          "tags": []
-        },
-        {
-          "id": 92351664,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-09-17T12:00:00Z",
-          "reviewDate": "2026-10-11T02:51:34Z",
-          "seasonId": 544799,
-          "episodeNumber": 1,
-          "episodeName": "A New Dawn Is Rising",
-          "tags": []
-        },
-        {
-          "id": 57443845,
-          "level": "season",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "A slight improvement from last season, but still a fall off. It’s hard to not observe the sociopolitical underpinning of this show, even at the level of celebrity. It’s not satisfying to watch reality where white men win. And that’s just the facts.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:31:38Z",
-          "reviewDate": "2026-02-28T00:33:09Z",
-          "seasonId": 460608,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 57443726,
-          "level": "episode",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "It’s still fuck Rob and Colton. Weird production choices and structure.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:30:44Z",
-          "reviewDate": "2026-02-28T00:31:22Z",
-          "seasonId": 460608,
-          "episodeNumber": 12,
-          "episodeName": "Reunion",
-          "tags": []
-        },
-        {
-          "id": 57443671,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Really gave American Presidential election in the end.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:30:00Z",
-          "reviewDate": "2026-02-28T00:30:35Z",
-          "seasonId": 460608,
-          "episodeNumber": 11,
-          "episodeName": "Leap of Faith",
-          "tags": []
-        },
-        {
-          "id": 56596351,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Minus points because I’m tired of seeing isms and phobias edited to look like run-of-the-mill weaponized incompetence.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-20T04:05:38Z",
-          "reviewDate": "2026-02-20T04:06:47Z",
-          "seasonId": 460608,
-          "episodeNumber": 10,
-          "episodeName": "Do You Know the Enemy?",
-          "tags": []
-        },
-        {
-          "id": 55869674,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Everything about Eric is frying me.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-13T04:15:44Z",
-          "reviewDate": "2026-02-13T04:15:44Z",
-          "seasonId": 460608,
-          "episodeNumber": 9,
-          "episodeName": "Think Outside the Box",
-          "tags": []
-        },
-        {
-          "id": 55171804,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "We’re really normalizing misogynoir and I hate it.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-06T06:24:11Z",
-          "reviewDate": "2026-02-06T06:24:45Z",
-          "seasonId": 460608,
-          "episodeNumber": 8,
-          "episodeName": "A Queen Never Comes Off Her Throne",
-          "tags": []
-        },
-        {
-          "id": 54374776,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "That was a mess. I can’t stand a traitorous traitor.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-30T04:41:27Z",
-          "reviewDate": "2026-01-30T04:41:50Z",
-          "seasonId": 460608,
-          "episodeNumber": 7,
-          "episodeName": "The Black Banquet",
-          "tags": []
-        },
-        {
-          "id": 53538039,
-          "level": "episode",
-          "rating": 4.5,
-          "liked": false,
-          "reviewText": "Colton must go!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-23T04:55:33Z",
-          "reviewDate": "2026-01-23T04:55:45Z",
-          "seasonId": 460608,
-          "episodeNumber": 6,
-          "episodeName": "Planning a Coup",
-          "tags": []
-        },
-        {
-          "id": 52721692,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-16T05:47:46Z",
-          "reviewDate": "2026-01-16T05:47:46Z",
-          "seasonId": 460608,
-          "episodeNumber": 5,
-          "episodeName": "If You're Gonna Come for Me, I'll Finish You",
-          "tags": []
-        },
-        {
-          "id": 52719174,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-16T05:11:22Z",
-          "reviewDate": "2026-01-16T05:11:26Z",
-          "seasonId": 460608,
-          "episodeNumber": 4,
-          "episodeName": "Cut the Head Off the Snake",
-          "tags": []
-        },
-        {
-          "id": 51967218,
-          "level": "episode",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "Fresh new element of the show already gone…I hate it here.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-09T19:33:19Z",
-          "reviewDate": "2026-01-09T19:33:53Z",
-          "seasonId": 460608,
-          "episodeNumber": 3,
-          "episodeName": "Show Me Your Faces",
-          "tags": []
-        },
-        {
-          "id": 51957650,
-          "level": "episode",
-          "rating": null,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-09T17:58:38Z",
-          "reviewDate": "2026-01-09T17:58:41Z",
-          "seasonId": 460608,
-          "episodeNumber": 2,
-          "episodeName": "The Death Conga",
-          "tags": []
-        },
-        {
-          "id": 51944775,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "They better not play in Dorinda’s face.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-08T15:31:00Z",
-          "reviewDate": "2026-01-09T15:31:41Z",
-          "seasonId": 460608,
-          "episodeNumber": 1,
-          "episodeName": "Let the Cards Fall As They Will",
-          "tags": []
-        },
-        {
-          "id": 29392158,
-          "level": "season",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "A consistently meh season that only served to articulate how racialized and gendered the gameplay really is. And to be honest, the gameplay only became worse because of the racism, misogyny, and homophobia at hand.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-03-07T23:28:00Z",
-          "reviewDate": "2025-03-10T22:28:26Z",
-          "seasonId": 397412,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 13621678,
-          "level": "season",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "This season actually pissed me off. Because why would they frame racists as Faithfuls?",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-03-07T23:15:00Z",
-          "reviewDate": "2024-03-11T22:15:44Z",
-          "seasonId": 368900,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 12398086,
-          "level": "season",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "I get why Alan won an Emmy! Cirie ate that!!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-01-30T23:14:15Z",
-          "reviewDate": "2024-01-30T23:14:47Z",
-          "seasonId": 319332,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2,
-        2.5,
-        3,
-        3.5,
-        4,
-        4.5
-      ],
-      "watchedYearSet": [
-        2024,
-        2025,
-        2026
-      ],
-      "reviewedSeasonNumbers": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "inProgressSeasonNumbers": [
-        5
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T02:36:44Z",
-      "primaryRating": 3,
-      "liked": false
-    },
-    {
       "id": "tmdb-tv-1416",
       "serializdShowId": 1416,
       "slug": "greys-anatomy-2005",
@@ -6498,7 +6681,7 @@
           "ABC"
         ],
         "numberOfSeasons": 23,
-        "numberOfEpisodes": 466
+        "numberOfEpisodes": 467
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
@@ -6509,7 +6692,7 @@
           "seasonNumber": 0,
           "name": "Specials",
           "posterPath": "/snQYndfsEr3Sto2jOmkmsQuUXAQ.jpg",
-          "episodeCount": 68
+          "episodeCount": 75
         },
         {
           "serializdId": 3718,
@@ -6693,7 +6876,7 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
-          "episodeCount": 6
+          "episodeCount": 7
         }
       ],
       "reviews": [
@@ -7056,7 +7239,7 @@
           "ABC"
         ],
         "numberOfSeasons": 2,
-        "numberOfEpisodes": 24
+        "numberOfEpisodes": 36
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
@@ -7075,7 +7258,7 @@
           "seasonNumber": 2,
           "name": "Season 2",
           "posterPath": "/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
-          "episodeCount": 6
+          "episodeCount": 18
         }
       ],
       "reviews": [
@@ -7385,7 +7568,7 @@
           "FOX"
         ],
         "numberOfSeasons": 10,
-        "numberOfEpisodes": 148
+        "numberOfEpisodes": 151
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
@@ -7395,7 +7578,7 @@
           "showId": 75219,
           "seasonNumber": 1,
           "name": "Season 1",
-          "posterPath": "/ntx7MwBrT2iR6dmBjWIpY0S6YzP.jpg",
+          "posterPath": "/haK6cZejUBKzdbN0lyvirERYU8S.jpg",
           "episodeCount": 10
         },
         {
@@ -7468,7 +7651,7 @@
           "seasonNumber": 10,
           "name": "Season 10",
           "posterPath": "/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
-          "episodeCount": 6
+          "episodeCount": 9
         }
       ],
       "reviews": [
@@ -7806,7 +7989,7 @@
       "tmdb": {
         "id": 110381,
         "name": "The Real Housewives of Salt Lake City",
-        "posterPath": "/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+        "posterPath": "/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
         "backdropPath": "/atyPW8lAPcahHbiaPVE5iPtNHkq.jpg",
         "genres": [
           "Reality"
@@ -7817,10 +8000,10 @@
           "Bravo"
         ],
         "numberOfSeasons": 7,
-        "numberOfEpisodes": 125
+        "numberOfEpisodes": 131
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
       "seasons": [
         {
           "serializdId": 163614,
@@ -7843,7 +8026,7 @@
           "showId": 110381,
           "seasonNumber": 3,
           "name": "Season 3",
-          "posterPath": "/sEZ18usD1ESFOHFD2mfcJxBinla.jpg",
+          "posterPath": "/2P83hDmtKwhNgHtD2U3whyCHMnZ.jpg",
           "episodeCount": 16
         },
         {
@@ -7876,7 +8059,7 @@
           "seasonNumber": 7,
           "name": "Season 7",
           "posterPath": "/kHcAT3xORSzptyFh28hs7G3ynY6.jpg",
-          "episodeCount": 12
+          "episodeCount": 18
         }
       ],
       "reviews": [
@@ -8174,7 +8357,7 @@
           "Bravo"
         ],
         "numberOfSeasons": 16,
-        "numberOfEpisodes": 304
+        "numberOfEpisodes": 311
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
@@ -8288,7 +8471,7 @@
           "showId": 14808,
           "seasonNumber": 13,
           "name": "Season 13",
-          "posterPath": "/8ZBKOyVmtYsdXZhLxVm3TpUltgO.jpg",
+          "posterPath": "/jT1ouvsvmFKd7ZISbTBjS6WFu7J.jpg",
           "episodeCount": 18
         },
         {
@@ -8313,7 +8496,7 @@
           "seasonNumber": 16,
           "name": "Season 16",
           "posterPath": "/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
-          "episodeCount": 14
+          "episodeCount": 19
         }
       ],
       "reviews": [
@@ -8738,7 +8921,7 @@
         "id": 321958,
         "name": "Line of Fire",
         "posterPath": "/cXG4WDOPNog1kt6pkDqEDQCkJyz.jpg",
-        "backdropPath": "/8U4dW5E24Eqs06OJko5ChjcufHb.jpg",
+        "backdropPath": "/wywNNHCRHJ129yTGTYBujnP4vRq.jpg",
         "genres": [
           "Drama",
           "Crime"
@@ -9081,7 +9264,7 @@
         "id": 332902,
         "name": "Still Flipping Out",
         "posterPath": "/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
-        "backdropPath": "/c3ONhXmAmsdhwh7VvsN7Pa41o6w.jpg",
+        "backdropPath": "/jnNZqP1f9OJ80djTeGLN5yPG6e.jpg",
         "genres": [
           "Documentary",
           "Reality"
@@ -9092,7 +9275,7 @@
           "Bravo"
         ],
         "numberOfSeasons": 1,
-        "numberOfEpisodes": 6
+        "numberOfEpisodes": 8
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
@@ -14696,7 +14879,7 @@
           "reviewDate": "2026-06-13T05:05:47Z",
           "seasonId": 440451,
           "episodeNumber": 10,
-          "episodeName": "Meditation and Meditation",
+          "episodeName": "Meditation and Mediation",
           "tags": []
         },
         {
@@ -17400,7 +17583,7 @@
           "reviewDate": "2026-04-28T06:40:18Z",
           "seasonId": 81705,
           "episodeNumber": 2,
-          "episodeName": "Housewive House Wars",
+          "episodeName": "Housewife House Wars",
           "tags": []
         },
         {
@@ -22026,7 +22209,7 @@
           "Comedy"
         ],
         "type": "Scripted",
-        "status": "Returning Series",
+        "status": "Canceled",
         "networks": [
           "Peacock"
         ],
@@ -26541,7 +26724,7 @@
           "NBC"
         ],
         "numberOfSeasons": 52,
-        "numberOfEpisodes": 1018
+        "numberOfEpisodes": 1029
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/s1cZBqbMwAF3w8S3Yo0j5nr2Yuo.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/s1cZBqbMwAF3w8S3Yo0j5nr2Yuo.jpg",
@@ -37562,102 +37745,118 @@
     }
   ],
   "showById": {
-    "tmdb-tv-302074": {
-      "id": "tmdb-tv-302074",
-      "serializdShowId": 302074,
-      "slug": "r-j-decker-2026",
-      "name": "R.J. Decker",
-      "premiereYear": 2026,
-      "premiereDate": "2026-03-03",
-      "serializdUrl": "https://serializd.com/show/302074",
+    "tmdb-tv-215943": {
+      "id": "tmdb-tv-215943",
+      "serializdShowId": 215943,
+      "slug": "the-traitors-2023",
+      "name": "The Traitors",
+      "premiereYear": 2023,
+      "premiereDate": "2023-01-12",
+      "serializdUrl": "https://serializd.com/show/215943",
       "tmdb": {
-        "id": 302074,
-        "name": "R.J. Decker",
-        "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-        "backdropPath": "/uahJs4jteV8pfVXPlBgBzjmoqFa.jpg",
+        "id": 215943,
+        "name": "The Traitors",
+        "posterPath": "/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
+        "backdropPath": "/sCn3qAUCbDOcPJcNvjdq7z06Eg2.jpg",
         "genres": [
-          "Crime",
-          "Mystery"
+          "Reality"
         ],
-        "type": "Scripted",
+        "type": "Reality",
         "status": "Returning Series",
         "networks": [
-          "ABC"
+          "NBC",
+          "Peacock"
         ],
-        "numberOfSeasons": 2,
-        "numberOfEpisodes": 16
+        "numberOfSeasons": 6,
+        "numberOfEpisodes": 71
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/rfTvW2h1k7LHWz9qYTC3kXUAOQZ.jpg",
       "seasons": [
         {
-          "serializdId": 478070,
-          "showId": 302074,
+          "serializdId": 319332,
+          "showId": 215943,
           "seasonNumber": 1,
           "name": "Season 1",
-          "posterPath": "/bkMdvmjj1zEnVqZTPskBREDzTuS.jpg",
-          "episodeCount": 9
+          "posterPath": "/qQpioYqYhhMBqErCawYmbgzpAig.jpg",
+          "episodeCount": 11
         },
         {
-          "serializdId": 532868,
-          "showId": 302074,
+          "serializdId": 368900,
+          "showId": 215943,
           "seasonNumber": 2,
           "name": "Season 2",
-          "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
-          "episodeCount": 7
+          "posterPath": "/nGE7GJy2Uxu9l612LpuVjcy50ka.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 397412,
+          "showId": 215943,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/9Yhs5qPYa1cbWsmD3ysrPpltRBU.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 460608,
+          "showId": 215943,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/xWK9tLH2UGgzuAI6P3cHeTKopfj.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 544799,
+          "showId": 215943,
+          "seasonNumber": 5,
+          "name": "New Blood",
+          "posterPath": "/1iEhpzcHwuvPcqtt9tkUAX1hxqx.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 544970,
+          "showId": 215943,
+          "seasonNumber": 6,
+          "name": "Season 6",
+          "posterPath": null,
+          "episodeCount": 12
         }
       ],
       "reviews": [
         {
-          "id": 95856507,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Some of those guys were very hot…",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-11-02T12:00:00Z",
-          "reviewDate": "2026-11-03T05:23:42Z",
-          "seasonId": 532868,
-          "episodeNumber": 2,
-          "episodeName": "Manos: Hands of Fate",
-          "tags": []
-        },
-        {
-          "id": 95075877,
+          "id": 103275433,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "Masterful procedural, but procedural (meaning obvious) nonetheless.",
+          "reviewText": "",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-10-28T12:00:00Z",
-          "reviewDate": "2026-10-28T16:58:59Z",
-          "seasonId": 532868,
-          "episodeNumber": 1,
-          "episodeName": "The Point of Us Breaking",
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:29:21Z",
+          "seasonId": 544799,
+          "episodeNumber": 12,
+          "episodeName": "Who Do You Truly Trust?",
           "tags": []
         },
         {
-          "id": 64131562,
-          "level": "season",
-          "rating": 3,
+          "id": 103275409,
+          "level": "episode",
+          "rating": 3.5,
           "liked": false,
-          "reviewText": "They lost me in the back half, but a decent mid-season premiere.",
+          "reviewText": "",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-30T01:35:05Z",
-          "reviewDate": "2026-04-30T01:35:41Z",
-          "seasonId": 478070,
-          "episodeNumber": null,
-          "episodeName": null,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:29:11Z",
+          "seasonId": 544799,
+          "episodeNumber": 11,
+          "episodeName": "I'm Fighting Till the End",
           "tags": []
         },
         {
-          "id": 64131500,
+          "id": 103275333,
           "level": "episode",
           "rating": 2.5,
           "liked": false,
@@ -37665,15 +37864,31 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-30T01:34:47Z",
-          "reviewDate": "2026-04-30T01:34:51Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2026-12-29T22:28:34Z",
+          "seasonId": 544799,
+          "episodeNumber": 10,
+          "episodeName": "The Sun, the Moon and the Truth",
+          "tags": []
+        },
+        {
+          "id": 103275309,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-29T22:28:25Z",
+          "seasonId": 544799,
           "episodeNumber": 9,
-          "episodeName": "Even Walls Fall Down",
+          "episodeName": "Playing Chess",
           "tags": []
         },
         {
-          "id": 64131486,
+          "id": 95839778,
           "level": "episode",
           "rating": 3,
           "liked": false,
@@ -37681,15 +37896,15 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-23T01:34:00Z",
-          "reviewDate": "2026-04-30T01:34:39Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-31T12:00:00Z",
+          "reviewDate": "2026-11-03T02:36:44Z",
+          "seasonId": 544799,
           "episodeNumber": 8,
-          "episodeName": "Burn the Boats",
+          "episodeName": "A Bad Apple Spoils the Whole Bunch",
           "tags": []
         },
         {
-          "id": 62440785,
+          "id": 94398460,
           "level": "episode",
           "rating": 3,
           "liked": false,
@@ -37697,130 +37912,393 @@
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-15T06:10:14Z",
-          "reviewDate": "2026-04-15T06:10:18Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-23T12:00:00Z",
+          "reviewDate": "2026-10-23T23:57:43Z",
+          "seasonId": 544799,
           "episodeNumber": 7,
-          "episodeName": "You've Got Bale",
+          "episodeName": "It's Like Fighting Two Pigs Under a Blanket",
           "tags": []
         },
         {
-          "id": 61640365,
+          "id": 93459630,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "",
+          "reviewText": "Fruitgate in more ways than one.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-07T15:37:00Z",
-          "reviewDate": "2026-04-08T15:37:30Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-10-17T12:00:00Z",
+          "reviewDate": "2026-10-17T20:44:05Z",
+          "seasonId": 544799,
           "episodeNumber": 6,
-          "episodeName": "Brenner's Back",
+          "episodeName": "A Murder of Necessity",
           "tags": []
         },
         {
-          "id": 61640339,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-04-07T15:37:00Z",
-          "reviewDate": "2026-04-08T15:37:09Z",
-          "seasonId": 478070,
-          "episodeNumber": 5,
-          "episodeName": "Burn Notice",
-          "tags": []
-        },
-        {
-          "id": 61588545,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-04-08T03:14:37Z",
-          "reviewDate": "2026-04-08T03:14:40Z",
-          "seasonId": 478070,
-          "episodeNumber": 4,
-          "episodeName": "In Vanity Veritas",
-          "tags": []
-        },
-        {
-          "id": 61583123,
+          "id": 92351819,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "Do I like South Florida aesthetics or do I need a vacation?",
+          "reviewText": "So far, I just think everyone in here is extra bad at this…",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T02:11:51Z",
-          "reviewDate": "2026-04-08T02:12:17Z",
-          "seasonId": 478070,
-          "episodeNumber": 3,
-          "episodeName": "The Needle and the Damage Done",
+          "watchedDate": "2026-10-08T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:56Z",
+          "seasonId": 544799,
+          "episodeNumber": 5,
+          "episodeName": "Wake of the Living Dead",
           "tags": []
         },
         {
-          "id": 61579091,
+          "id": 92351759,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:17Z",
+          "seasonId": 544799,
+          "episodeNumber": 4,
+          "episodeName": "The Death Parade",
+          "tags": []
+        },
+        {
+          "id": 92351746,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:52:12Z",
+          "seasonId": 544799,
+          "episodeNumber": 3,
+          "episodeName": "The Traitors Are Watching",
+          "tags": []
+        },
+        {
+          "id": 92351710,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-04T12:00:00Z",
+          "reviewDate": "2026-10-11T02:51:56Z",
+          "seasonId": 544799,
+          "episodeNumber": 2,
+          "episodeName": "I'm a Sweaty Boy",
+          "tags": []
+        },
+        {
+          "id": 92351664,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-09-17T12:00:00Z",
+          "reviewDate": "2026-10-11T02:51:34Z",
+          "seasonId": 544799,
+          "episodeNumber": 1,
+          "episodeName": "A New Dawn Is Rising",
+          "tags": []
+        },
+        {
+          "id": 57443845,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "A slight improvement from last season, but still a fall off. It’s hard to not observe the sociopolitical underpinning of this show, even at the level of celebrity. It’s not satisfying to watch reality where white men win. And that’s just the facts.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:31:38Z",
+          "reviewDate": "2026-02-28T00:33:09Z",
+          "seasonId": 460608,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 57443726,
+          "level": "episode",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "It’s still fuck Rob and Colton. Weird production choices and structure.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:30:44Z",
+          "reviewDate": "2026-02-28T00:31:22Z",
+          "seasonId": 460608,
+          "episodeNumber": 12,
+          "episodeName": "Reunion",
+          "tags": []
+        },
+        {
+          "id": 57443671,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Really gave American Presidential election in the end.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-28T00:30:00Z",
+          "reviewDate": "2026-02-28T00:30:35Z",
+          "seasonId": 460608,
+          "episodeNumber": 11,
+          "episodeName": "Leap of Faith",
+          "tags": []
+        },
+        {
+          "id": 56596351,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Minus points because I’m tired of seeing isms and phobias edited to look like run-of-the-mill weaponized incompetence.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-20T04:05:38Z",
+          "reviewDate": "2026-02-20T04:06:47Z",
+          "seasonId": 460608,
+          "episodeNumber": 10,
+          "episodeName": "Do You Know the Enemy?",
+          "tags": []
+        },
+        {
+          "id": 55869674,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Everything about Eric is frying me.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-02-13T04:15:44Z",
+          "reviewDate": "2026-02-13T04:15:44Z",
+          "seasonId": 460608,
+          "episodeNumber": 9,
+          "episodeName": "Think Outside the Box",
+          "tags": []
+        },
+        {
+          "id": 55171804,
           "level": "episode",
           "rating": 4,
           "liked": false,
-          "reviewText": "Obsessed with how dialled in Kevin Rankin and costume design are on who his character is. I just feel like I’m observing a level of collaboration there I don’t usually in network. Also, hey Pej Vahdat!",
+          "reviewText": "We’re really normalizing misogynoir and I hate it.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T01:19:07Z",
-          "reviewDate": "2026-04-08T01:20:31Z",
-          "seasonId": 478070,
-          "episodeNumber": 2,
-          "episodeName": "Twenty Pounds of Clem in a Ten-Pound Bag",
+          "watchedDate": "2026-02-06T06:24:11Z",
+          "reviewDate": "2026-02-06T06:24:45Z",
+          "seasonId": 460608,
+          "episodeNumber": 8,
+          "episodeName": "A Queen Never Comes Off Her Throne",
           "tags": []
         },
         {
-          "id": 61575634,
+          "id": 54374776,
           "level": "episode",
           "rating": 3.5,
           "liked": false,
-          "reviewText": "I’m biting.",
+          "reviewText": "That was a mess. I can’t stand a traitorous traitor.",
           "containsSpoiler": false,
           "isRewatch": false,
           "isLog": true,
-          "watchedDate": "2026-04-08T00:35:15Z",
-          "reviewDate": "2026-04-08T00:35:24Z",
-          "seasonId": 478070,
+          "watchedDate": "2026-01-30T04:41:27Z",
+          "reviewDate": "2026-01-30T04:41:50Z",
+          "seasonId": 460608,
+          "episodeNumber": 7,
+          "episodeName": "The Black Banquet",
+          "tags": []
+        },
+        {
+          "id": 53538039,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "Colton must go!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-23T04:55:33Z",
+          "reviewDate": "2026-01-23T04:55:45Z",
+          "seasonId": 460608,
+          "episodeNumber": 6,
+          "episodeName": "Planning a Coup",
+          "tags": []
+        },
+        {
+          "id": 52721692,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-16T05:47:46Z",
+          "reviewDate": "2026-01-16T05:47:46Z",
+          "seasonId": 460608,
+          "episodeNumber": 5,
+          "episodeName": "If You're Gonna Come for Me, I'll Finish You",
+          "tags": []
+        },
+        {
+          "id": 52719174,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-16T05:11:22Z",
+          "reviewDate": "2026-01-16T05:11:26Z",
+          "seasonId": 460608,
+          "episodeNumber": 4,
+          "episodeName": "Cut the Head Off the Snake",
+          "tags": []
+        },
+        {
+          "id": 51967218,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "Fresh new element of the show already gone…I hate it here.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-09T19:33:19Z",
+          "reviewDate": "2026-01-09T19:33:53Z",
+          "seasonId": 460608,
+          "episodeNumber": 3,
+          "episodeName": "Show Me Your Faces",
+          "tags": []
+        },
+        {
+          "id": 51957650,
+          "level": "episode",
+          "rating": null,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-09T17:58:38Z",
+          "reviewDate": "2026-01-09T17:58:41Z",
+          "seasonId": 460608,
+          "episodeNumber": 2,
+          "episodeName": "The Death Conga",
+          "tags": []
+        },
+        {
+          "id": 51944775,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "They better not play in Dorinda’s face.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-01-08T15:31:00Z",
+          "reviewDate": "2026-01-09T15:31:41Z",
+          "seasonId": 460608,
           "episodeNumber": 1,
-          "episodeName": "Pilot",
+          "episodeName": "Let the Cards Fall As They Will",
+          "tags": []
+        },
+        {
+          "id": 29392158,
+          "level": "season",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "A consistently meh season that only served to articulate how racialized and gendered the gameplay really is. And to be honest, the gameplay only became worse because of the racism, misogyny, and homophobia at hand.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-03-07T23:28:00Z",
+          "reviewDate": "2025-03-10T22:28:26Z",
+          "seasonId": 397412,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 13621678,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "This season actually pissed me off. Because why would they frame racists as Faithfuls?",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-03-07T23:15:00Z",
+          "reviewDate": "2024-03-11T22:15:44Z",
+          "seasonId": 368900,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 12398086,
+          "level": "season",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "I get why Alan won an Emmy! Cirie ate that!!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-01-30T23:14:15Z",
+          "reviewDate": "2024-01-30T23:14:47Z",
+          "seasonId": 319332,
+          "episodeNumber": null,
+          "episodeName": null,
           "tags": []
         }
       ],
       "ratingSet": [
+        2,
         2.5,
         3,
         3.5,
-        4
+        4,
+        4.5
       ],
       "watchedYearSet": [
+        2024,
+        2025,
         2026
       ],
       "reviewedSeasonNumbers": [
-        1
+        1,
+        2,
+        3,
+        4
       ],
       "inProgressSeasonNumbers": [
-        2
+        5
       ],
       "watchedUnreviewedSeasonNumbers": [],
       "hasShowReview": false,
       "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T05:23:42Z",
-      "primaryRating": 3,
+      "latestActivityDate": "2026-12-29T22:29:21Z",
+      "primaryRating": 3.5,
       "liked": false
     },
     "tmdb-tv-125935": {
@@ -37900,6 +38378,22 @@
         }
       ],
       "reviews": [
+        {
+          "id": 103275167,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:27:25Z",
+          "seasonId": 532873,
+          "episodeNumber": 5,
+          "episodeName": "Courtney",
+          "tags": []
+        },
         {
           "id": 95840124,
           "level": "episode",
@@ -38294,7 +38788,363 @@
       ],
       "hasShowReview": false,
       "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T02:39:55Z",
+      "latestActivityDate": "2026-12-29T22:27:25Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    "tmdb-tv-302074": {
+      "id": "tmdb-tv-302074",
+      "serializdShowId": 302074,
+      "slug": "r-j-decker-2026",
+      "name": "R.J. Decker",
+      "premiereYear": 2026,
+      "premiereDate": "2026-03-03",
+      "serializdUrl": "https://serializd.com/show/302074",
+      "tmdb": {
+        "id": 302074,
+        "name": "R.J. Decker",
+        "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+        "backdropPath": "/uahJs4jteV8pfVXPlBgBzjmoqFa.jpg",
+        "genres": [
+          "Crime",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "ABC"
+        ],
+        "numberOfSeasons": 2,
+        "numberOfEpisodes": 16
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+      "seasons": [
+        {
+          "serializdId": 478070,
+          "showId": 302074,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/bkMdvmjj1zEnVqZTPskBREDzTuS.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 532868,
+          "showId": 302074,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/iNOXveSqB5tUTmGKxp5flQuQ72f.jpg",
+          "episodeCount": 7
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103275000,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "It’s giving surprise series finale. Not sure what happened there…justice for Scott Speedman.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:26:23Z",
+          "seasonId": 532868,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103274884,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:25:35Z",
+          "seasonId": 532868,
+          "episodeNumber": 7,
+          "episodeName": "Before You Accuse Me",
+          "tags": []
+        },
+        {
+          "id": 103274794,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:57Z",
+          "seasonId": 532868,
+          "episodeNumber": 6,
+          "episodeName": "Blame It on the Rain",
+          "tags": []
+        },
+        {
+          "id": 103274759,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:44Z",
+          "seasonId": 532868,
+          "episodeNumber": 5,
+          "episodeName": "Better Luck Tomorrow",
+          "tags": []
+        },
+        {
+          "id": 103274694,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I’m not down for a fishy father, sorry.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-29T22:24:17Z",
+          "seasonId": 532868,
+          "episodeNumber": 4,
+          "episodeName": "The Angler",
+          "tags": []
+        },
+        {
+          "id": 103274538,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-03T12:00:00Z",
+          "reviewDate": "2026-12-29T22:23:23Z",
+          "seasonId": 532868,
+          "episodeNumber": 3,
+          "episodeName": "Arms and Armadillos",
+          "tags": []
+        },
+        {
+          "id": 95856507,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Some of those guys were very hot…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-02T12:00:00Z",
+          "reviewDate": "2026-11-03T05:23:42Z",
+          "seasonId": 532868,
+          "episodeNumber": 2,
+          "episodeName": "Manos: Hands of Fate",
+          "tags": []
+        },
+        {
+          "id": 95075877,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Masterful procedural, but procedural (meaning obvious) nonetheless.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-10-28T12:00:00Z",
+          "reviewDate": "2026-10-28T16:58:59Z",
+          "seasonId": 532868,
+          "episodeNumber": 1,
+          "episodeName": "The Point of Us Breaking",
+          "tags": []
+        },
+        {
+          "id": 64131562,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "They lost me in the back half, but a decent mid-season premiere.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-30T01:35:05Z",
+          "reviewDate": "2026-04-30T01:35:41Z",
+          "seasonId": 478070,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 64131500,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-30T01:34:47Z",
+          "reviewDate": "2026-04-30T01:34:51Z",
+          "seasonId": 478070,
+          "episodeNumber": 9,
+          "episodeName": "Even Walls Fall Down",
+          "tags": []
+        },
+        {
+          "id": 64131486,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-23T01:34:00Z",
+          "reviewDate": "2026-04-30T01:34:39Z",
+          "seasonId": 478070,
+          "episodeNumber": 8,
+          "episodeName": "Burn the Boats",
+          "tags": []
+        },
+        {
+          "id": 62440785,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-15T06:10:14Z",
+          "reviewDate": "2026-04-15T06:10:18Z",
+          "seasonId": 478070,
+          "episodeNumber": 7,
+          "episodeName": "You've Got Bale",
+          "tags": []
+        },
+        {
+          "id": 61640365,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-07T15:37:00Z",
+          "reviewDate": "2026-04-08T15:37:30Z",
+          "seasonId": 478070,
+          "episodeNumber": 6,
+          "episodeName": "Brenner's Back",
+          "tags": []
+        },
+        {
+          "id": 61640339,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-07T15:37:00Z",
+          "reviewDate": "2026-04-08T15:37:09Z",
+          "seasonId": 478070,
+          "episodeNumber": 5,
+          "episodeName": "Burn Notice",
+          "tags": []
+        },
+        {
+          "id": 61588545,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T03:14:37Z",
+          "reviewDate": "2026-04-08T03:14:40Z",
+          "seasonId": 478070,
+          "episodeNumber": 4,
+          "episodeName": "In Vanity Veritas",
+          "tags": []
+        },
+        {
+          "id": 61583123,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Do I like South Florida aesthetics or do I need a vacation?",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T02:11:51Z",
+          "reviewDate": "2026-04-08T02:12:17Z",
+          "seasonId": 478070,
+          "episodeNumber": 3,
+          "episodeName": "The Needle and the Damage Done",
+          "tags": []
+        },
+        {
+          "id": 61579091,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Obsessed with how dialled in Kevin Rankin and costume design are on who his character is. I just feel like I’m observing a level of collaboration there I don’t usually in network. Also, hey Pej Vahdat!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T01:19:07Z",
+          "reviewDate": "2026-04-08T01:20:31Z",
+          "seasonId": 478070,
+          "episodeNumber": 2,
+          "episodeName": "Twenty Pounds of Clem in a Ten-Pound Bag",
+          "tags": []
+        },
+        {
+          "id": 61575634,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "I’m biting.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-04-08T00:35:15Z",
+          "reviewDate": "2026-04-08T00:35:24Z",
+          "seasonId": 478070,
+          "episodeNumber": 1,
+          "episodeName": "Pilot",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-29T22:26:23Z",
       "primaryRating": 3.5,
       "liked": false
     },
@@ -38522,8 +39372,8 @@
         "networks": [
           "Bravo"
         ],
-        "numberOfSeasons": 23,
-        "numberOfEpisodes": 3234
+        "numberOfSeasons": 24,
+        "numberOfEpisodes": 3267
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
@@ -38718,7 +39568,15 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/wG4e3leA8pSx745WxvlZD432gZ2.jpg",
-          "episodeCount": 181
+          "episodeCount": 208
+        },
+        {
+          "serializdId": 556817,
+          "showId": 22980,
+          "seasonNumber": 24,
+          "name": "Season 24",
+          "posterPath": "/3UCjM1nppg4xh0ZQYCPJfch3z9R.jpg",
+          "episodeCount": 1
         }
       ],
       "reviews": [
@@ -40039,7 +40897,7 @@
       "tmdb": {
         "id": 65300,
         "name": "The Real Housewives of Potomac",
-        "posterPath": "/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
+        "posterPath": "/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
         "backdropPath": "/8PkQKCE8rTFTUmGrP47FgaXLTNQ.jpg",
         "genres": [
           "Reality"
@@ -40050,10 +40908,10 @@
           "Bravo"
         ],
         "numberOfSeasons": 11,
-        "numberOfEpisodes": 203
+        "numberOfEpisodes": 208
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/bkUgqsXnWlzqJCaWMwR1DGqPiAq.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/sOmmcqfsEQqmDWMvgJCKZJOFECr.jpg",
       "seasons": [
         {
           "serializdId": 200799,
@@ -40132,7 +40990,7 @@
           "showId": 65300,
           "seasonNumber": 9,
           "name": "Season 9",
-          "posterPath": "/saT0VG1iscCyCZRaH1m7GGubCZI.jpg",
+          "posterPath": "/zH0joQYIaiB8sjQMjsR5Kz4F2vL.jpg",
           "episodeCount": 20
         },
         {
@@ -40149,7 +41007,7 @@
           "seasonNumber": 11,
           "name": "Season 11",
           "posterPath": "/gbCD1OVAtf7DgBXbDf7XvBFrybN.jpg",
-          "episodeCount": 10
+          "episodeCount": 15
         }
       ],
       "reviews": [
@@ -43467,498 +44325,6 @@
       "primaryRating": 3.5,
       "liked": false
     },
-    "tmdb-tv-215943": {
-      "id": "tmdb-tv-215943",
-      "serializdShowId": 215943,
-      "slug": "the-traitors-2023",
-      "name": "The Traitors",
-      "premiereYear": 2023,
-      "premiereDate": "2023-01-12",
-      "serializdUrl": "https://serializd.com/show/215943",
-      "tmdb": {
-        "id": 215943,
-        "name": "The Traitors",
-        "posterPath": "/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-        "backdropPath": "/sCn3qAUCbDOcPJcNvjdq7z06Eg2.jpg",
-        "genres": [
-          "Reality"
-        ],
-        "type": "Reality",
-        "status": "Returning Series",
-        "networks": [
-          "NBC",
-          "Peacock"
-        ],
-        "numberOfSeasons": 6,
-        "numberOfEpisodes": 60
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/ulYR2NMKwnWoRWiw3KnFpaT2qjj.jpg",
-      "seasons": [
-        {
-          "serializdId": 319332,
-          "showId": 215943,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/qQpioYqYhhMBqErCawYmbgzpAig.jpg",
-          "episodeCount": 11
-        },
-        {
-          "serializdId": 368900,
-          "showId": 215943,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/nGE7GJy2Uxu9l612LpuVjcy50ka.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 397412,
-          "showId": 215943,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/9Yhs5qPYa1cbWsmD3ysrPpltRBU.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 460608,
-          "showId": 215943,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/xWK9tLH2UGgzuAI6P3cHeTKopfj.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 544799,
-          "showId": 215943,
-          "seasonNumber": 5,
-          "name": "New Blood",
-          "posterPath": "/1iEhpzcHwuvPcqtt9tkUAX1hxqx.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 544970,
-          "showId": 215943,
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "posterPath": null,
-          "episodeCount": 1
-        }
-      ],
-      "reviews": [
-        {
-          "id": 95839778,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-31T12:00:00Z",
-          "reviewDate": "2026-11-03T02:36:44Z",
-          "seasonId": 544799,
-          "episodeNumber": 8,
-          "episodeName": "A Bad Apple Spoils the Whole Bunch",
-          "tags": []
-        },
-        {
-          "id": 94398460,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-23T12:00:00Z",
-          "reviewDate": "2026-10-23T23:57:43Z",
-          "seasonId": 544799,
-          "episodeNumber": 7,
-          "episodeName": "It's Like Fighting Two Pigs Under a Blanket",
-          "tags": []
-        },
-        {
-          "id": 93459630,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Fruitgate in more ways than one.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-17T12:00:00Z",
-          "reviewDate": "2026-10-17T20:44:05Z",
-          "seasonId": 544799,
-          "episodeNumber": 6,
-          "episodeName": "A Murder of Necessity",
-          "tags": []
-        },
-        {
-          "id": 92351819,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "So far, I just think everyone in here is extra bad at this…",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-08T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:56Z",
-          "seasonId": 544799,
-          "episodeNumber": 5,
-          "episodeName": "Wake of the Living Dead",
-          "tags": []
-        },
-        {
-          "id": 92351759,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:17Z",
-          "seasonId": 544799,
-          "episodeNumber": 4,
-          "episodeName": "The Death Parade",
-          "tags": []
-        },
-        {
-          "id": 92351746,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:52:12Z",
-          "seasonId": 544799,
-          "episodeNumber": 3,
-          "episodeName": "The Traitors Are Watching",
-          "tags": []
-        },
-        {
-          "id": 92351710,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-10-04T12:00:00Z",
-          "reviewDate": "2026-10-11T02:51:56Z",
-          "seasonId": 544799,
-          "episodeNumber": 2,
-          "episodeName": "I'm a Sweaty Boy",
-          "tags": []
-        },
-        {
-          "id": 92351664,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-09-17T12:00:00Z",
-          "reviewDate": "2026-10-11T02:51:34Z",
-          "seasonId": 544799,
-          "episodeNumber": 1,
-          "episodeName": "A New Dawn Is Rising",
-          "tags": []
-        },
-        {
-          "id": 57443845,
-          "level": "season",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "A slight improvement from last season, but still a fall off. It’s hard to not observe the sociopolitical underpinning of this show, even at the level of celebrity. It’s not satisfying to watch reality where white men win. And that’s just the facts.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:31:38Z",
-          "reviewDate": "2026-02-28T00:33:09Z",
-          "seasonId": 460608,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 57443726,
-          "level": "episode",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "It’s still fuck Rob and Colton. Weird production choices and structure.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:30:44Z",
-          "reviewDate": "2026-02-28T00:31:22Z",
-          "seasonId": 460608,
-          "episodeNumber": 12,
-          "episodeName": "Reunion",
-          "tags": []
-        },
-        {
-          "id": 57443671,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Really gave American Presidential election in the end.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-28T00:30:00Z",
-          "reviewDate": "2026-02-28T00:30:35Z",
-          "seasonId": 460608,
-          "episodeNumber": 11,
-          "episodeName": "Leap of Faith",
-          "tags": []
-        },
-        {
-          "id": 56596351,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Minus points because I’m tired of seeing isms and phobias edited to look like run-of-the-mill weaponized incompetence.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-20T04:05:38Z",
-          "reviewDate": "2026-02-20T04:06:47Z",
-          "seasonId": 460608,
-          "episodeNumber": 10,
-          "episodeName": "Do You Know the Enemy?",
-          "tags": []
-        },
-        {
-          "id": 55869674,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Everything about Eric is frying me.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-13T04:15:44Z",
-          "reviewDate": "2026-02-13T04:15:44Z",
-          "seasonId": 460608,
-          "episodeNumber": 9,
-          "episodeName": "Think Outside the Box",
-          "tags": []
-        },
-        {
-          "id": 55171804,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "We’re really normalizing misogynoir and I hate it.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-02-06T06:24:11Z",
-          "reviewDate": "2026-02-06T06:24:45Z",
-          "seasonId": 460608,
-          "episodeNumber": 8,
-          "episodeName": "A Queen Never Comes Off Her Throne",
-          "tags": []
-        },
-        {
-          "id": 54374776,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "That was a mess. I can’t stand a traitorous traitor.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-30T04:41:27Z",
-          "reviewDate": "2026-01-30T04:41:50Z",
-          "seasonId": 460608,
-          "episodeNumber": 7,
-          "episodeName": "The Black Banquet",
-          "tags": []
-        },
-        {
-          "id": 53538039,
-          "level": "episode",
-          "rating": 4.5,
-          "liked": false,
-          "reviewText": "Colton must go!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-23T04:55:33Z",
-          "reviewDate": "2026-01-23T04:55:45Z",
-          "seasonId": 460608,
-          "episodeNumber": 6,
-          "episodeName": "Planning a Coup",
-          "tags": []
-        },
-        {
-          "id": 52721692,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-16T05:47:46Z",
-          "reviewDate": "2026-01-16T05:47:46Z",
-          "seasonId": 460608,
-          "episodeNumber": 5,
-          "episodeName": "If You're Gonna Come for Me, I'll Finish You",
-          "tags": []
-        },
-        {
-          "id": 52719174,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-16T05:11:22Z",
-          "reviewDate": "2026-01-16T05:11:26Z",
-          "seasonId": 460608,
-          "episodeNumber": 4,
-          "episodeName": "Cut the Head Off the Snake",
-          "tags": []
-        },
-        {
-          "id": 51967218,
-          "level": "episode",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "Fresh new element of the show already gone…I hate it here.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-09T19:33:19Z",
-          "reviewDate": "2026-01-09T19:33:53Z",
-          "seasonId": 460608,
-          "episodeNumber": 3,
-          "episodeName": "Show Me Your Faces",
-          "tags": []
-        },
-        {
-          "id": 51957650,
-          "level": "episode",
-          "rating": null,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-09T17:58:38Z",
-          "reviewDate": "2026-01-09T17:58:41Z",
-          "seasonId": 460608,
-          "episodeNumber": 2,
-          "episodeName": "The Death Conga",
-          "tags": []
-        },
-        {
-          "id": 51944775,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "They better not play in Dorinda’s face.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-01-08T15:31:00Z",
-          "reviewDate": "2026-01-09T15:31:41Z",
-          "seasonId": 460608,
-          "episodeNumber": 1,
-          "episodeName": "Let the Cards Fall As They Will",
-          "tags": []
-        },
-        {
-          "id": 29392158,
-          "level": "season",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "A consistently meh season that only served to articulate how racialized and gendered the gameplay really is. And to be honest, the gameplay only became worse because of the racism, misogyny, and homophobia at hand.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-03-07T23:28:00Z",
-          "reviewDate": "2025-03-10T22:28:26Z",
-          "seasonId": 397412,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 13621678,
-          "level": "season",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "This season actually pissed me off. Because why would they frame racists as Faithfuls?",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-03-07T23:15:00Z",
-          "reviewDate": "2024-03-11T22:15:44Z",
-          "seasonId": 368900,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 12398086,
-          "level": "season",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "I get why Alan won an Emmy! Cirie ate that!!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-01-30T23:14:15Z",
-          "reviewDate": "2024-01-30T23:14:47Z",
-          "seasonId": 319332,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2,
-        2.5,
-        3,
-        3.5,
-        4,
-        4.5
-      ],
-      "watchedYearSet": [
-        2024,
-        2025,
-        2026
-      ],
-      "reviewedSeasonNumbers": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "inProgressSeasonNumbers": [
-        5
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-11-03T02:36:44Z",
-      "primaryRating": 3,
-      "liked": false
-    },
     "tmdb-tv-1416": {
       "id": "tmdb-tv-1416",
       "serializdShowId": 1416,
@@ -43981,7 +44347,7 @@
           "ABC"
         ],
         "numberOfSeasons": 23,
-        "numberOfEpisodes": 466
+        "numberOfEpisodes": 467
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
@@ -43992,7 +44358,7 @@
           "seasonNumber": 0,
           "name": "Specials",
           "posterPath": "/snQYndfsEr3Sto2jOmkmsQuUXAQ.jpg",
-          "episodeCount": 68
+          "episodeCount": 75
         },
         {
           "serializdId": 3718,
@@ -44176,7 +44542,7 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
-          "episodeCount": 6
+          "episodeCount": 7
         }
       ],
       "reviews": [
@@ -44539,7 +44905,7 @@
           "ABC"
         ],
         "numberOfSeasons": 2,
-        "numberOfEpisodes": 24
+        "numberOfEpisodes": 36
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
@@ -44558,7 +44924,7 @@
           "seasonNumber": 2,
           "name": "Season 2",
           "posterPath": "/63JFLM8L8H1Jlp62kZGPvSKc50j.jpg",
-          "episodeCount": 6
+          "episodeCount": 18
         }
       ],
       "reviews": [
@@ -44868,7 +45234,7 @@
           "FOX"
         ],
         "numberOfSeasons": 10,
-        "numberOfEpisodes": 148
+        "numberOfEpisodes": 151
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
@@ -44878,7 +45244,7 @@
           "showId": 75219,
           "seasonNumber": 1,
           "name": "Season 1",
-          "posterPath": "/ntx7MwBrT2iR6dmBjWIpY0S6YzP.jpg",
+          "posterPath": "/haK6cZejUBKzdbN0lyvirERYU8S.jpg",
           "episodeCount": 10
         },
         {
@@ -44951,7 +45317,7 @@
           "seasonNumber": 10,
           "name": "Season 10",
           "posterPath": "/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
-          "episodeCount": 6
+          "episodeCount": 9
         }
       ],
       "reviews": [
@@ -45289,7 +45655,7 @@
       "tmdb": {
         "id": 110381,
         "name": "The Real Housewives of Salt Lake City",
-        "posterPath": "/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+        "posterPath": "/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
         "backdropPath": "/atyPW8lAPcahHbiaPVE5iPtNHkq.jpg",
         "genres": [
           "Reality"
@@ -45300,10 +45666,10 @@
           "Bravo"
         ],
         "numberOfSeasons": 7,
-        "numberOfEpisodes": 125
+        "numberOfEpisodes": 131
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
       "seasons": [
         {
           "serializdId": 163614,
@@ -45326,7 +45692,7 @@
           "showId": 110381,
           "seasonNumber": 3,
           "name": "Season 3",
-          "posterPath": "/sEZ18usD1ESFOHFD2mfcJxBinla.jpg",
+          "posterPath": "/2P83hDmtKwhNgHtD2U3whyCHMnZ.jpg",
           "episodeCount": 16
         },
         {
@@ -45359,7 +45725,7 @@
           "seasonNumber": 7,
           "name": "Season 7",
           "posterPath": "/kHcAT3xORSzptyFh28hs7G3ynY6.jpg",
-          "episodeCount": 12
+          "episodeCount": 18
         }
       ],
       "reviews": [
@@ -45657,7 +46023,7 @@
           "Bravo"
         ],
         "numberOfSeasons": 16,
-        "numberOfEpisodes": 304
+        "numberOfEpisodes": 311
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
@@ -45771,7 +46137,7 @@
           "showId": 14808,
           "seasonNumber": 13,
           "name": "Season 13",
-          "posterPath": "/8ZBKOyVmtYsdXZhLxVm3TpUltgO.jpg",
+          "posterPath": "/jT1ouvsvmFKd7ZISbTBjS6WFu7J.jpg",
           "episodeCount": 18
         },
         {
@@ -45796,7 +46162,7 @@
           "seasonNumber": 16,
           "name": "Season 16",
           "posterPath": "/t664cIE1pEVDJj0KAMefmvZNQac.jpg",
-          "episodeCount": 14
+          "episodeCount": 19
         }
       ],
       "reviews": [
@@ -46221,7 +46587,7 @@
         "id": 321958,
         "name": "Line of Fire",
         "posterPath": "/cXG4WDOPNog1kt6pkDqEDQCkJyz.jpg",
-        "backdropPath": "/8U4dW5E24Eqs06OJko5ChjcufHb.jpg",
+        "backdropPath": "/wywNNHCRHJ129yTGTYBujnP4vRq.jpg",
         "genres": [
           "Drama",
           "Crime"
@@ -46564,7 +46930,7 @@
         "id": 332902,
         "name": "Still Flipping Out",
         "posterPath": "/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
-        "backdropPath": "/c3ONhXmAmsdhwh7VvsN7Pa41o6w.jpg",
+        "backdropPath": "/jnNZqP1f9OJ80djTeGLN5yPG6e.jpg",
         "genres": [
           "Documentary",
           "Reality"
@@ -46575,7 +46941,7 @@
           "Bravo"
         ],
         "numberOfSeasons": 1,
-        "numberOfEpisodes": 6
+        "numberOfEpisodes": 8
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/kQFp9NnbyVTLRMjCtbpqKJgsQRb.jpg",
@@ -52179,7 +52545,7 @@
           "reviewDate": "2026-06-13T05:05:47Z",
           "seasonId": 440451,
           "episodeNumber": 10,
-          "episodeName": "Meditation and Meditation",
+          "episodeName": "Meditation and Mediation",
           "tags": []
         },
         {
@@ -54883,7 +55249,7 @@
           "reviewDate": "2026-04-28T06:40:18Z",
           "seasonId": 81705,
           "episodeNumber": 2,
-          "episodeName": "Housewive House Wars",
+          "episodeName": "Housewife House Wars",
           "tags": []
         },
         {
@@ -59509,7 +59875,7 @@
           "Comedy"
         ],
         "type": "Scripted",
-        "status": "Returning Series",
+        "status": "Canceled",
         "networks": [
           "Peacock"
         ],
@@ -64024,7 +64390,7 @@
           "NBC"
         ],
         "numberOfSeasons": 52,
-        "numberOfEpisodes": 1018
+        "numberOfEpisodes": 1029
       },
       "posterUrl": "https://image.tmdb.org/t/p/w342/s1cZBqbMwAF3w8S3Yo0j5nr2Yuo.jpg",
       "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/s1cZBqbMwAF3w8S3Yo0j5nr2Yuo.jpg",
@@ -75478,7 +75844,7 @@
       "premiereDate": "2020-02-13",
       "bannerImage": "/8XhV6ke8ltRYoG4SYmibF2bGwrC.jpg",
       "numSeasons": 11,
-      "numEpisodes": 147,
+      "numEpisodes": 148,
       "watchedSeasonIds": [
         205705,
         308641,
@@ -75747,8 +76113,8 @@
       "name": "The Masked Singer",
       "premiereDate": "2019-01-02",
       "bannerImage": "/sT0TpxenCsghbRZ7NiEJg2ubzZx.jpg",
-      "numSeasons": 14,
-      "numEpisodes": 185,
+      "numSeasons": 15,
+      "numEpisodes": 191,
       "watchedSeasonIds": [
         157664,
         134984,
@@ -77286,7 +77652,7 @@
       "serializdShowId": 2316,
       "name": "The Office",
       "premiereDate": "2005-03-24",
-      "bannerImage": "/7DJKHzAi83BmQrWLrYYOqcoKfhR.jpg",
+      "bannerImage": "/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg",
       "numSeasons": 9,
       "numEpisodes": 186,
       "watchedSeasonIds": [
@@ -77578,7 +77944,7 @@
       "serializdShowId": 900,
       "name": "Skins",
       "premiereDate": "2007-01-25",
-      "bannerImage": "/bf4L6bB9YOGyrPeLdlpz3FlMZQg.jpg",
+      "bannerImage": "/3lINq40kw9T52ipjwN8Rht4rnrj.jpg",
       "numSeasons": 7,
       "numEpisodes": 61,
       "watchedSeasonIds": [
