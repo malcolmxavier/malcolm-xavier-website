@@ -31,6 +31,7 @@ import { TrackOnClick } from "@/components/analytics/TrackOnClick";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import {
   formatWatchedDate,
+  hasDatedWatch,
   isSurfacedAsCard,
   resolveSeasonPosterUrl,
   seasonLabel,
@@ -295,17 +296,22 @@ export function ShowCard({
               {review.rating !== null ? (
                 <StarRating rating={review.rating} size={14} />
               ) : null}
-              <span
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  color: "var(--text-caption)",
-                  letterSpacing: "0.04em",
-                }}
-              >
-                Watched{" "}
-                {formatWatchedDate(review.watchedDate.slice(0, 10))}
-              </span>
+              {/* An undated review (overrides.json#undatedReviews) carries
+                  a placeholder date from before logging began, so the
+                  card leaves the date off rather than print a false one. */}
+              {hasDatedWatch(review) ? (
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 11,
+                    color: "var(--text-caption)",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  Watched{" "}
+                  {formatWatchedDate(review.watchedDate.slice(0, 10))}
+                </span>
+              ) : null}
             </Stack>
           </Stack>
         </NextLink>
