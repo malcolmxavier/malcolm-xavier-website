@@ -1,19 +1,19 @@
 {
-  "capturedAt": "2026-12-30T00:31:32.534Z",
+  "capturedAt": "2026-12-30T03:31:22.996Z",
   "summary": {
-    "totalShows": 177,
-    "totalShowReviews": 47,
-    "totalSeasonReviews": 294,
-    "totalEpisodeReviews": 1299,
+    "totalShows": 180,
+    "totalShowReviews": 48,
+    "totalSeasonReviews": 296,
+    "totalEpisodeReviews": 1326,
     "ratingDistribution": {
       "1": 4,
       "2": 52,
-      "3": 453,
-      "4": 315,
+      "3": 459,
+      "4": 323,
       "5": 25,
-      "3.5": 493,
-      "4.5": 91,
-      "2.5": 154,
+      "3.5": 505,
+      "2.5": 157,
+      "4.5": 92,
       "1.5": 13,
       "0.5": 1
     },
@@ -24,7 +24,7 @@
         "3": 11,
         "4": 5,
         "5": 1,
-        "3.5": 14,
+        "3.5": 15,
         "2.5": 5,
         "4.5": 1
       },
@@ -34,7 +34,7 @@
         "3": 69,
         "4": 58,
         "5": 9,
-        "3.5": 82,
+        "3.5": 84,
         "2.5": 27,
         "4.5": 15,
         "1.5": 6,
@@ -43,42 +43,952 @@
       "episode": {
         "1": 1,
         "2": 28,
-        "3": 381,
-        "4": 255,
+        "3": 387,
+        "4": 263,
         "5": 15,
-        "3.5": 409,
-        "4.5": 76,
-        "2.5": 126,
+        "3.5": 418,
+        "2.5": 129,
+        "4.5": 77,
         "1.5": 7
       }
     },
     "genreDistribution": {
-      "Drama": 107,
-      "Mystery": 37,
-      "Sci-Fi & Fantasy": 27,
+      "Animation": 6,
+      "Drama": 110,
+      "Sci-Fi & Fantasy": 28,
+      "Mystery": 38,
+      "Crime": 35,
+      "Comedy": 59,
       "Talk": 1,
-      "Comedy": 58,
       "Reality": 33,
       "Documentary": 15,
       "Action & Adventure": 18,
-      "Crime": 34,
       "News": 1,
-      "Animation": 5,
       "Family": 3,
       "War & Politics": 2
     },
     "decadeDistribution": {
-      "2020s": 145,
+      "2020s": 148,
       "2010s": 24,
       "2000s": 6,
       "1970s": 1,
       "1990s": 1
     },
-    "showsInProgressCount": 14,
-    "totalWatchedShows": 363,
+    "showsInProgressCount": 17,
+    "totalWatchedShows": 366,
     "totalWatchedOnlyShows": 186
   },
   "shows": [
+    {
+      "id": "tmdb-tv-326247",
+      "serializdShowId": 326247,
+      "slug": "fool-night-2026",
+      "name": "Fool Night",
+      "premiereYear": 2026,
+      "premiereDate": "2026-11-26",
+      "serializdUrl": "https://serializd.com/show/326247",
+      "tmdb": {
+        "id": 326247,
+        "name": "Fool Night",
+        "posterPath": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+        "genres": [
+          "Animation",
+          "Drama",
+          "Sci-Fi & Fantasy",
+          "Mystery"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 12
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+      "seasons": [
+        {
+          "serializdId": 524075,
+          "showId": 326247,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
+          "episodeCount": 12
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103308097,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:55:00Z",
+          "seasonId": 524075,
+          "episodeNumber": 2,
+          "episodeName": "Sapphire Berry",
+          "tags": []
+        },
+        {
+          "id": 103308070,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:54:46Z",
+          "seasonId": 524075,
+          "episodeNumber": 1,
+          "episodeName": "Red Spider Lily",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T02:55:00Z",
+      "primaryRating": 4,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-270596",
+      "serializdShowId": 270596,
+      "slug": "the-murder-of-jonben-t-ramsey-2026",
+      "name": "The Murder of JonBenét Ramsey",
+      "premiereYear": 2026,
+      "premiereDate": "2026-12-10",
+      "serializdUrl": "https://serializd.com/show/270596",
+      "tmdb": {
+        "id": 270596,
+        "name": "The Murder of JonBenét Ramsey",
+        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
+        "genres": [
+          "Drama",
+          "Crime"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "seasons": [
+        {
+          "serializdId": 416906,
+          "showId": 270596,
+          "seasonNumber": 1,
+          "name": "Limited Series",
+          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307934,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-28T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:34Z",
+          "seasonId": 416906,
+          "episodeNumber": 3,
+          "episodeName": "Episode 3",
+          "tags": []
+        },
+        {
+          "id": 103307923,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I mean, Melissa is eating down.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:27Z",
+          "seasonId": 416906,
+          "episodeNumber": 2,
+          "episodeName": "Episode 2",
+          "tags": []
+        },
+        {
+          "id": 103307881,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:52:56Z",
+          "seasonId": 416906,
+          "episodeNumber": 1,
+          "episodeName": "Episode 1",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T02:53:34Z",
+      "primaryRating": 2.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-117488",
+      "serializdShowId": 117488,
+      "slug": "yellowjackets-2021",
+      "name": "Yellowjackets",
+      "premiereYear": 2021,
+      "premiereDate": "2021-11-14",
+      "serializdUrl": "https://serializd.com/show/117488",
+      "tmdb": {
+        "id": 117488,
+        "name": "Yellowjackets",
+        "posterPath": "/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
+        "genres": [
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Showtime",
+          "Paramount+ with Showtime"
+        ],
+        "numberOfSeasons": 4,
+        "numberOfEpisodes": 29
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+      "seasons": [
+        {
+          "serializdId": 349382,
+          "showId": 117488,
+          "seasonNumber": 0,
+          "name": "Specials",
+          "posterPath": "/boCY37Jx5w5EqyqKzCcLn6C90lN.jpg",
+          "episodeCount": 3
+        },
+        {
+          "serializdId": 178264,
+          "showId": 117488,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 304399,
+          "showId": 117488,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 429246,
+          "showId": 117488,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 469273,
+          "showId": 117488,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/gCQuqv4B6ymQPA0pmS1FP2CjwkC.jpg",
+          "episodeCount": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307701,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:51:02Z",
+          "seasonId": 469273,
+          "episodeNumber": 6,
+          "episodeName": "Other Ty",
+          "tags": []
+        },
+        {
+          "id": 103307670,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-26T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:37Z",
+          "seasonId": 469273,
+          "episodeNumber": 5,
+          "episodeName": "Feed on the Weak",
+          "tags": []
+        },
+        {
+          "id": 103307614,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Okay, I was laughing.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:00Z",
+          "seasonId": 469273,
+          "episodeNumber": 4,
+          "episodeName": "Burnout",
+          "tags": []
+        },
+        {
+          "id": 103307556,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:22Z",
+          "seasonId": 469273,
+          "episodeNumber": 3,
+          "episodeName": "She's Made of Iron, Sir",
+          "tags": []
+        },
+        {
+          "id": 103307550,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:15Z",
+          "seasonId": 469273,
+          "episodeNumber": 2,
+          "episodeName": "Human Interest",
+          "tags": []
+        },
+        {
+          "id": 103307509,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:48:44Z",
+          "seasonId": 469273,
+          "episodeNumber": 1,
+          "episodeName": "Hivemind",
+          "tags": []
+        },
+        {
+          "id": 31635802,
+          "level": "season",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-04-12T22:30:00Z",
+          "reviewDate": "2025-04-15T22:30:52Z",
+          "seasonId": 429246,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2025,
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        3
+      ],
+      "inProgressSeasonNumbers": [
+        4
+      ],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:51:02Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-82596",
+      "serializdShowId": 82596,
+      "slug": "emily-in-paris-2020",
+      "name": "Emily in Paris",
+      "premiereYear": 2020,
+      "premiereDate": "2020-10-02",
+      "serializdUrl": "https://serializd.com/show/82596",
+      "tmdb": {
+        "id": 82596,
+        "name": "Emily in Paris",
+        "posterPath": "/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+        "backdropPath": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
+        "genres": [
+          "Drama",
+          "Comedy"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 6,
+        "numberOfEpisodes": 50
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+      "seasons": [
+        {
+          "serializdId": 121621,
+          "showId": 82596,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/kwMqIYOC4U9eK4NZnmmyD8pDEOi.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 213011,
+          "showId": 82596,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/Ak59Y9bzykmV0wAiwKsqrbORDBo.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 309705,
+          "showId": 82596,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/qYGIf2QAhSIa5Xbf72QvLtte2e8.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 345668,
+          "showId": 82596,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/bm6aoI1WpOH9MnVtvXSQbMvBq61.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 455511,
+          "showId": 82596,
+          "seasonNumber": 5,
+          "name": "Season 5",
+          "posterPath": "/vvzl10OynoiHWWL1MZVQs9pRWMD.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 493251,
+          "showId": 82596,
+          "seasonNumber": 6,
+          "name": "Season 6",
+          "posterPath": null,
+          "episodeCount": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307257,
+          "level": "show",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The great mystery of this show is how it is so amazing in its badness. I’m going to miss this gang and their nonsense more than I’d like to admit. I want 7 more seasons. Or at least a Sylvie spinoff. I’m so serious.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:46:06Z",
+          "seasonId": null,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103307017,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Went down like water, but admittedly felt like it was too aware of its being the end. Obvious endings all around, but I’m not complaining.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:33Z",
+          "seasonId": 493251,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103307002,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Appropriately tidy. I’m emotional.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:26Z",
+          "seasonId": 493251,
+          "episodeNumber": 10,
+          "episodeName": "FIN",
+          "tags": []
+        },
+        {
+          "id": 103306959,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "That’s more like it.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:01Z",
+          "seasonId": 493251,
+          "episodeNumber": 9,
+          "episodeName": "Grand Prix",
+          "tags": []
+        },
+        {
+          "id": 103306940,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Alfie…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:48Z",
+          "seasonId": 493251,
+          "episodeNumber": 8,
+          "episodeName": "Enemy in Paris",
+          "tags": []
+        },
+        {
+          "id": 103306895,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:25Z",
+          "seasonId": 493251,
+          "episodeNumber": 7,
+          "episodeName": "La Première",
+          "tags": []
+        },
+        {
+          "id": 103306869,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:15Z",
+          "seasonId": 493251,
+          "episodeNumber": 6,
+          "episodeName": "The Final Runway",
+          "tags": []
+        },
+        {
+          "id": 103306855,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "I just don’t like this guy and I know it won’t last.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:06Z",
+          "seasonId": 493251,
+          "episodeNumber": 5,
+          "episodeName": "Two for the Road",
+          "tags": []
+        },
+        {
+          "id": 103306817,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:43Z",
+          "seasonId": 493251,
+          "episodeNumber": 4,
+          "episodeName": "Plus One",
+          "tags": []
+        },
+        {
+          "id": 103306806,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:35Z",
+          "seasonId": 493251,
+          "episodeNumber": 3,
+          "episodeName": "Le Bal",
+          "tags": []
+        },
+        {
+          "id": 103306787,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Free Julien!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-24T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:26Z",
+          "seasonId": 493251,
+          "episodeNumber": 2,
+          "episodeName": "Mamma Mia - Here We Go Again",
+          "tags": []
+        },
+        {
+          "id": 103306758,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Lowkey miss Camille.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-24T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:05Z",
+          "seasonId": 493251,
+          "episodeNumber": 1,
+          "episodeName": "From Greece with Love",
+          "tags": []
+        },
+        {
+          "id": 50507790,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I continue to eat this show up. It is my water for December. And despite how pedestrian a saccharine it is, I continue to celebrate Philippine Leroy-Beaulieu finding way to deliver the most grounded performance amidst the chaos. I love how Ashley Park used this season to showcase more of the breadth of her talent — that shouldn’t go unremarked upon. Hello, Minnie Driver!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-12-21T04:44:00Z",
+          "reviewDate": "2025-12-29T04:44:19Z",
+          "seasonId": 455511,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 20937467,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The season splitting really sapped the momentum. I don’t watch this show for it to be good, though. I watch it for the hot men, mostly slay fashion, and Sylvie. Cheers to Marcello entering the villa.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-09-17T21:42:00Z",
+          "reviewDate": "2024-09-22T21:43:45Z",
+          "seasonId": 345668,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2024,
+        2025,
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        4,
+        5,
+        6
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2,
+        3
+      ],
+      "hasShowReview": true,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:46:06Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-334470",
+      "serializdShowId": 334470,
+      "slug": "it-gets-worse-2026",
+      "name": "It Gets Worse",
+      "premiereYear": 2026,
+      "premiereDate": "2026-10-22",
+      "serializdUrl": "https://serializd.com/show/334470",
+      "tmdb": {
+        "id": 334470,
+        "name": "It Gets Worse",
+        "posterPath": "/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+        "backdropPath": "/lwPDW0D2m5GiUSE8MR1sqlIoh4a.jpg",
+        "genres": [
+          "Comedy",
+          "Drama"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Channel 4",
+          "Crave"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+      "seasons": [
+        {
+          "serializdId": 542177,
+          "showId": 334470,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103304842,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Wait. I’m kinda pro-twink now…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:21:09Z",
+          "seasonId": 542177,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103304794,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:41Z",
+          "seasonId": 542177,
+          "episodeNumber": 6,
+          "episodeName": "People Team",
+          "tags": []
+        },
+        {
+          "id": 103304784,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:32Z",
+          "seasonId": 542177,
+          "episodeNumber": 5,
+          "episodeName": "Stop All The Cocks",
+          "tags": []
+        },
+        {
+          "id": 103304774,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:23Z",
+          "seasonId": 542177,
+          "episodeNumber": 4,
+          "episodeName": "Everyone Else is Taken",
+          "tags": []
+        },
+        {
+          "id": 103304758,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:16Z",
+          "seasonId": 542177,
+          "episodeNumber": 3,
+          "episodeName": "Sam",
+          "tags": []
+        },
+        {
+          "id": 103304742,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:05Z",
+          "seasonId": 542177,
+          "episodeNumber": 2,
+          "episodeName": "Abi",
+          "tags": []
+        },
+        {
+          "id": 103304732,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-30T02:19:55Z",
+          "seasonId": 542177,
+          "episodeNumber": 1,
+          "episodeName": "Ethan",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3,
+        3.5,
+        4,
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:21:09Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     {
       "id": "tmdb-tv-81723",
       "serializdShowId": 81723,
@@ -31304,141 +32214,6 @@
       "liked": false
     },
     {
-      "id": "tmdb-tv-82596",
-      "serializdShowId": 82596,
-      "slug": "emily-in-paris-2020",
-      "name": "Emily in Paris",
-      "premiereYear": 2020,
-      "premiereDate": "2020-10-02",
-      "serializdUrl": "https://serializd.com/show/82596",
-      "tmdb": {
-        "id": 82596,
-        "name": "Emily in Paris",
-        "posterPath": "/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-        "backdropPath": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
-        "genres": [
-          "Drama",
-          "Comedy"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 6,
-        "numberOfEpisodes": 50
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-      "seasons": [
-        {
-          "serializdId": 121621,
-          "showId": 82596,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/kwMqIYOC4U9eK4NZnmmyD8pDEOi.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 213011,
-          "showId": 82596,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/Ak59Y9bzykmV0wAiwKsqrbORDBo.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 309705,
-          "showId": 82596,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/qYGIf2QAhSIa5Xbf72QvLtte2e8.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 345668,
-          "showId": 82596,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/bm6aoI1WpOH9MnVtvXSQbMvBq61.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 455511,
-          "showId": 82596,
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "posterPath": "/vvzl10OynoiHWWL1MZVQs9pRWMD.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 493251,
-          "showId": 82596,
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "posterPath": null,
-          "episodeCount": 0
-        }
-      ],
-      "reviews": [
-        {
-          "id": 50507790,
-          "level": "season",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "I continue to eat this show up. It is my water for December. And despite how pedestrian a saccharine it is, I continue to celebrate Philippine Leroy-Beaulieu finding way to deliver the most grounded performance amidst the chaos. I love how Ashley Park used this season to showcase more of the breadth of her talent — that shouldn’t go unremarked upon. Hello, Minnie Driver!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-12-21T04:44:00Z",
-          "reviewDate": "2025-12-29T04:44:19Z",
-          "seasonId": 455511,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 20937467,
-          "level": "season",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "The season splitting really sapped the momentum. I don’t watch this show for it to be good, though. I watch it for the hot men, mostly slay fashion, and Sylvie. Cheers to Marcello entering the villa.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-09-17T21:42:00Z",
-          "reviewDate": "2024-09-22T21:43:45Z",
-          "seasonId": 345668,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        3,
-        3.5
-      ],
-      "watchedYearSet": [
-        2024,
-        2025
-      ],
-      "reviewedSeasonNumbers": [
-        4,
-        5
-      ],
-      "inProgressSeasonNumbers": [],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2,
-        3
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2025-12-29T04:44:19Z",
-      "primaryRating": 3,
-      "liked": false
-    },
-    {
       "id": "tmdb-tv-271267",
       "serializdShowId": 271267,
       "slug": "the-chair-company-2025",
@@ -34338,114 +35113,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2025-04-15T22:32:19Z",
       "primaryRating": 3,
-      "liked": false
-    },
-    {
-      "id": "tmdb-tv-117488",
-      "serializdShowId": 117488,
-      "slug": "yellowjackets-2021",
-      "name": "Yellowjackets",
-      "premiereYear": 2021,
-      "premiereDate": "2021-11-14",
-      "serializdUrl": "https://serializd.com/show/117488",
-      "tmdb": {
-        "id": 117488,
-        "name": "Yellowjackets",
-        "posterPath": "/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
-        "genres": [
-          "Drama",
-          "Mystery"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Showtime",
-          "Paramount+ with Showtime"
-        ],
-        "numberOfSeasons": 4,
-        "numberOfEpisodes": 29
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-      "seasons": [
-        {
-          "serializdId": 349382,
-          "showId": 117488,
-          "seasonNumber": 0,
-          "name": "Specials",
-          "posterPath": "/boCY37Jx5w5EqyqKzCcLn6C90lN.jpg",
-          "episodeCount": 3
-        },
-        {
-          "serializdId": 178264,
-          "showId": 117488,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 304399,
-          "showId": 117488,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
-          "episodeCount": 9
-        },
-        {
-          "serializdId": 429246,
-          "showId": 117488,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 469273,
-          "showId": 117488,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/gCQuqv4B6ymQPA0pmS1FP2CjwkC.jpg",
-          "episodeCount": 0
-        }
-      ],
-      "reviews": [
-        {
-          "id": 31635802,
-          "level": "season",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-04-12T22:30:00Z",
-          "reviewDate": "2025-04-15T22:30:52Z",
-          "seasonId": 429246,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2
-      ],
-      "watchedYearSet": [
-        2025
-      ],
-      "reviewedSeasonNumbers": [
-        3
-      ],
-      "inProgressSeasonNumbers": [],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2025-04-15T22:30:52Z",
-      "primaryRating": 2,
       "liked": false
     },
     {
@@ -39404,6 +40071,916 @@
     }
   ],
   "showById": {
+    "tmdb-tv-326247": {
+      "id": "tmdb-tv-326247",
+      "serializdShowId": 326247,
+      "slug": "fool-night-2026",
+      "name": "Fool Night",
+      "premiereYear": 2026,
+      "premiereDate": "2026-11-26",
+      "serializdUrl": "https://serializd.com/show/326247",
+      "tmdb": {
+        "id": 326247,
+        "name": "Fool Night",
+        "posterPath": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+        "genres": [
+          "Animation",
+          "Drama",
+          "Sci-Fi & Fantasy",
+          "Mystery"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 12
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+      "seasons": [
+        {
+          "serializdId": 524075,
+          "showId": 326247,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
+          "episodeCount": 12
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103308097,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:55:00Z",
+          "seasonId": 524075,
+          "episodeNumber": 2,
+          "episodeName": "Sapphire Berry",
+          "tags": []
+        },
+        {
+          "id": 103308070,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:54:46Z",
+          "seasonId": 524075,
+          "episodeNumber": 1,
+          "episodeName": "Red Spider Lily",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T02:55:00Z",
+      "primaryRating": 4,
+      "liked": false
+    },
+    "tmdb-tv-270596": {
+      "id": "tmdb-tv-270596",
+      "serializdShowId": 270596,
+      "slug": "the-murder-of-jonben-t-ramsey-2026",
+      "name": "The Murder of JonBenét Ramsey",
+      "premiereYear": 2026,
+      "premiereDate": "2026-12-10",
+      "serializdUrl": "https://serializd.com/show/270596",
+      "tmdb": {
+        "id": 270596,
+        "name": "The Murder of JonBenét Ramsey",
+        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
+        "genres": [
+          "Drama",
+          "Crime"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "seasons": [
+        {
+          "serializdId": 416906,
+          "showId": 270596,
+          "seasonNumber": 1,
+          "name": "Limited Series",
+          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307934,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-28T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:34Z",
+          "seasonId": 416906,
+          "episodeNumber": 3,
+          "episodeName": "Episode 3",
+          "tags": []
+        },
+        {
+          "id": 103307923,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I mean, Melissa is eating down.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:27Z",
+          "seasonId": 416906,
+          "episodeNumber": 2,
+          "episodeName": "Episode 2",
+          "tags": []
+        },
+        {
+          "id": 103307881,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:52:56Z",
+          "seasonId": 416906,
+          "episodeNumber": 1,
+          "episodeName": "Episode 1",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T02:53:34Z",
+      "primaryRating": 2.5,
+      "liked": false
+    },
+    "tmdb-tv-117488": {
+      "id": "tmdb-tv-117488",
+      "serializdShowId": 117488,
+      "slug": "yellowjackets-2021",
+      "name": "Yellowjackets",
+      "premiereYear": 2021,
+      "premiereDate": "2021-11-14",
+      "serializdUrl": "https://serializd.com/show/117488",
+      "tmdb": {
+        "id": 117488,
+        "name": "Yellowjackets",
+        "posterPath": "/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
+        "genres": [
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Showtime",
+          "Paramount+ with Showtime"
+        ],
+        "numberOfSeasons": 4,
+        "numberOfEpisodes": 29
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
+      "seasons": [
+        {
+          "serializdId": 349382,
+          "showId": 117488,
+          "seasonNumber": 0,
+          "name": "Specials",
+          "posterPath": "/boCY37Jx5w5EqyqKzCcLn6C90lN.jpg",
+          "episodeCount": 3
+        },
+        {
+          "serializdId": 178264,
+          "showId": 117488,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 304399,
+          "showId": 117488,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 429246,
+          "showId": 117488,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 469273,
+          "showId": 117488,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/gCQuqv4B6ymQPA0pmS1FP2CjwkC.jpg",
+          "episodeCount": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307701,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:51:02Z",
+          "seasonId": 469273,
+          "episodeNumber": 6,
+          "episodeName": "Other Ty",
+          "tags": []
+        },
+        {
+          "id": 103307670,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-26T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:37Z",
+          "seasonId": 469273,
+          "episodeNumber": 5,
+          "episodeName": "Feed on the Weak",
+          "tags": []
+        },
+        {
+          "id": 103307614,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Okay, I was laughing.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:00Z",
+          "seasonId": 469273,
+          "episodeNumber": 4,
+          "episodeName": "Burnout",
+          "tags": []
+        },
+        {
+          "id": 103307556,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:22Z",
+          "seasonId": 469273,
+          "episodeNumber": 3,
+          "episodeName": "She's Made of Iron, Sir",
+          "tags": []
+        },
+        {
+          "id": 103307550,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:15Z",
+          "seasonId": 469273,
+          "episodeNumber": 2,
+          "episodeName": "Human Interest",
+          "tags": []
+        },
+        {
+          "id": 103307509,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:48:44Z",
+          "seasonId": 469273,
+          "episodeNumber": 1,
+          "episodeName": "Hivemind",
+          "tags": []
+        },
+        {
+          "id": 31635802,
+          "level": "season",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-04-12T22:30:00Z",
+          "reviewDate": "2025-04-15T22:30:52Z",
+          "seasonId": 429246,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2025,
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        3
+      ],
+      "inProgressSeasonNumbers": [
+        4
+      ],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:51:02Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    "tmdb-tv-82596": {
+      "id": "tmdb-tv-82596",
+      "serializdShowId": 82596,
+      "slug": "emily-in-paris-2020",
+      "name": "Emily in Paris",
+      "premiereYear": 2020,
+      "premiereDate": "2020-10-02",
+      "serializdUrl": "https://serializd.com/show/82596",
+      "tmdb": {
+        "id": 82596,
+        "name": "Emily in Paris",
+        "posterPath": "/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+        "backdropPath": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
+        "genres": [
+          "Drama",
+          "Comedy"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 6,
+        "numberOfEpisodes": 50
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
+      "seasons": [
+        {
+          "serializdId": 121621,
+          "showId": 82596,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/kwMqIYOC4U9eK4NZnmmyD8pDEOi.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 213011,
+          "showId": 82596,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/Ak59Y9bzykmV0wAiwKsqrbORDBo.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 309705,
+          "showId": 82596,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/qYGIf2QAhSIa5Xbf72QvLtte2e8.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 345668,
+          "showId": 82596,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/bm6aoI1WpOH9MnVtvXSQbMvBq61.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 455511,
+          "showId": 82596,
+          "seasonNumber": 5,
+          "name": "Season 5",
+          "posterPath": "/vvzl10OynoiHWWL1MZVQs9pRWMD.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 493251,
+          "showId": 82596,
+          "seasonNumber": 6,
+          "name": "Season 6",
+          "posterPath": null,
+          "episodeCount": 0
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103307257,
+          "level": "show",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The great mystery of this show is how it is so amazing in its badness. I’m going to miss this gang and their nonsense more than I’d like to admit. I want 7 more seasons. Or at least a Sylvie spinoff. I’m so serious.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:46:06Z",
+          "seasonId": null,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103307017,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Went down like water, but admittedly felt like it was too aware of its being the end. Obvious endings all around, but I’m not complaining.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:33Z",
+          "seasonId": 493251,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103307002,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Appropriately tidy. I’m emotional.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:26Z",
+          "seasonId": 493251,
+          "episodeNumber": 10,
+          "episodeName": "FIN",
+          "tags": []
+        },
+        {
+          "id": 103306959,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "That’s more like it.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:43:01Z",
+          "seasonId": 493251,
+          "episodeNumber": 9,
+          "episodeName": "Grand Prix",
+          "tags": []
+        },
+        {
+          "id": 103306940,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Alfie…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:48Z",
+          "seasonId": 493251,
+          "episodeNumber": 8,
+          "episodeName": "Enemy in Paris",
+          "tags": []
+        },
+        {
+          "id": 103306895,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:25Z",
+          "seasonId": 493251,
+          "episodeNumber": 7,
+          "episodeName": "La Première",
+          "tags": []
+        },
+        {
+          "id": 103306869,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:15Z",
+          "seasonId": 493251,
+          "episodeNumber": 6,
+          "episodeName": "The Final Runway",
+          "tags": []
+        },
+        {
+          "id": 103306855,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "I just don’t like this guy and I know it won’t last.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:42:06Z",
+          "seasonId": 493251,
+          "episodeNumber": 5,
+          "episodeName": "Two for the Road",
+          "tags": []
+        },
+        {
+          "id": 103306817,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:43Z",
+          "seasonId": 493251,
+          "episodeNumber": 4,
+          "episodeName": "Plus One",
+          "tags": []
+        },
+        {
+          "id": 103306806,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:35Z",
+          "seasonId": 493251,
+          "episodeNumber": 3,
+          "episodeName": "Le Bal",
+          "tags": []
+        },
+        {
+          "id": 103306787,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Free Julien!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-24T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:26Z",
+          "seasonId": 493251,
+          "episodeNumber": 2,
+          "episodeName": "Mamma Mia - Here We Go Again",
+          "tags": []
+        },
+        {
+          "id": 103306758,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Lowkey miss Camille.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-24T12:00:00Z",
+          "reviewDate": "2026-12-30T02:41:05Z",
+          "seasonId": 493251,
+          "episodeNumber": 1,
+          "episodeName": "From Greece with Love",
+          "tags": []
+        },
+        {
+          "id": 50507790,
+          "level": "season",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I continue to eat this show up. It is my water for December. And despite how pedestrian a saccharine it is, I continue to celebrate Philippine Leroy-Beaulieu finding way to deliver the most grounded performance amidst the chaos. I love how Ashley Park used this season to showcase more of the breadth of her talent — that shouldn’t go unremarked upon. Hello, Minnie Driver!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-12-21T04:44:00Z",
+          "reviewDate": "2025-12-29T04:44:19Z",
+          "seasonId": 455511,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 20937467,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The season splitting really sapped the momentum. I don’t watch this show for it to be good, though. I watch it for the hot men, mostly slay fashion, and Sylvie. Cheers to Marcello entering the villa.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2024-09-17T21:42:00Z",
+          "reviewDate": "2024-09-22T21:43:45Z",
+          "seasonId": 345668,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2024,
+        2025,
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        4,
+        5,
+        6
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2,
+        3
+      ],
+      "hasShowReview": true,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:46:06Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    "tmdb-tv-334470": {
+      "id": "tmdb-tv-334470",
+      "serializdShowId": 334470,
+      "slug": "it-gets-worse-2026",
+      "name": "It Gets Worse",
+      "premiereYear": 2026,
+      "premiereDate": "2026-10-22",
+      "serializdUrl": "https://serializd.com/show/334470",
+      "tmdb": {
+        "id": 334470,
+        "name": "It Gets Worse",
+        "posterPath": "/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+        "backdropPath": "/lwPDW0D2m5GiUSE8MR1sqlIoh4a.jpg",
+        "genres": [
+          "Comedy",
+          "Drama"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Channel 4",
+          "Crave"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+      "seasons": [
+        {
+          "serializdId": 542177,
+          "showId": 334470,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103304842,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Wait. I’m kinda pro-twink now…",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:21:09Z",
+          "seasonId": 542177,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103304794,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:41Z",
+          "seasonId": 542177,
+          "episodeNumber": 6,
+          "episodeName": "People Team",
+          "tags": []
+        },
+        {
+          "id": 103304784,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:32Z",
+          "seasonId": 542177,
+          "episodeNumber": 5,
+          "episodeName": "Stop All The Cocks",
+          "tags": []
+        },
+        {
+          "id": 103304774,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-06T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:23Z",
+          "seasonId": 542177,
+          "episodeNumber": 4,
+          "episodeName": "Everyone Else is Taken",
+          "tags": []
+        },
+        {
+          "id": 103304758,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-05T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:16Z",
+          "seasonId": 542177,
+          "episodeNumber": 3,
+          "episodeName": "Sam",
+          "tags": []
+        },
+        {
+          "id": 103304742,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-30T02:20:05Z",
+          "seasonId": 542177,
+          "episodeNumber": 2,
+          "episodeName": "Abi",
+          "tags": []
+        },
+        {
+          "id": 103304732,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-04T12:00:00Z",
+          "reviewDate": "2026-12-30T02:19:55Z",
+          "seasonId": 542177,
+          "episodeNumber": 1,
+          "episodeName": "Ethan",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3,
+        3.5,
+        4,
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2026-12-30T02:21:09Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     "tmdb-tv-81723": {
       "id": "tmdb-tv-81723",
       "serializdShowId": 81723,
@@ -70628,141 +72205,6 @@
       "primaryRating": 3.5,
       "liked": false
     },
-    "tmdb-tv-82596": {
-      "id": "tmdb-tv-82596",
-      "serializdShowId": 82596,
-      "slug": "emily-in-paris-2020",
-      "name": "Emily in Paris",
-      "premiereYear": 2020,
-      "premiereDate": "2020-10-02",
-      "serializdUrl": "https://serializd.com/show/82596",
-      "tmdb": {
-        "id": 82596,
-        "name": "Emily in Paris",
-        "posterPath": "/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-        "backdropPath": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
-        "genres": [
-          "Drama",
-          "Comedy"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 6,
-        "numberOfEpisodes": 50
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/c0bkO416OU7YGdOFktk45H8REgL.jpg",
-      "seasons": [
-        {
-          "serializdId": 121621,
-          "showId": 82596,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/kwMqIYOC4U9eK4NZnmmyD8pDEOi.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 213011,
-          "showId": 82596,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/Ak59Y9bzykmV0wAiwKsqrbORDBo.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 309705,
-          "showId": 82596,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/qYGIf2QAhSIa5Xbf72QvLtte2e8.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 345668,
-          "showId": 82596,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/bm6aoI1WpOH9MnVtvXSQbMvBq61.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 455511,
-          "showId": 82596,
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "posterPath": "/vvzl10OynoiHWWL1MZVQs9pRWMD.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 493251,
-          "showId": 82596,
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "posterPath": null,
-          "episodeCount": 0
-        }
-      ],
-      "reviews": [
-        {
-          "id": 50507790,
-          "level": "season",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "I continue to eat this show up. It is my water for December. And despite how pedestrian a saccharine it is, I continue to celebrate Philippine Leroy-Beaulieu finding way to deliver the most grounded performance amidst the chaos. I love how Ashley Park used this season to showcase more of the breadth of her talent — that shouldn’t go unremarked upon. Hello, Minnie Driver!",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-12-21T04:44:00Z",
-          "reviewDate": "2025-12-29T04:44:19Z",
-          "seasonId": 455511,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        },
-        {
-          "id": 20937467,
-          "level": "season",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "The season splitting really sapped the momentum. I don’t watch this show for it to be good, though. I watch it for the hot men, mostly slay fashion, and Sylvie. Cheers to Marcello entering the villa.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2024-09-17T21:42:00Z",
-          "reviewDate": "2024-09-22T21:43:45Z",
-          "seasonId": 345668,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        3,
-        3.5
-      ],
-      "watchedYearSet": [
-        2024,
-        2025
-      ],
-      "reviewedSeasonNumbers": [
-        4,
-        5
-      ],
-      "inProgressSeasonNumbers": [],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2,
-        3
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2025-12-29T04:44:19Z",
-      "primaryRating": 3,
-      "liked": false
-    },
     "tmdb-tv-271267": {
       "id": "tmdb-tv-271267",
       "serializdShowId": 271267,
@@ -73663,114 +75105,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2025-04-15T22:32:19Z",
       "primaryRating": 3,
-      "liked": false
-    },
-    "tmdb-tv-117488": {
-      "id": "tmdb-tv-117488",
-      "serializdShowId": 117488,
-      "slug": "yellowjackets-2021",
-      "name": "Yellowjackets",
-      "premiereYear": 2021,
-      "premiereDate": "2021-11-14",
-      "serializdUrl": "https://serializd.com/show/117488",
-      "tmdb": {
-        "id": 117488,
-        "name": "Yellowjackets",
-        "posterPath": "/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
-        "genres": [
-          "Drama",
-          "Mystery"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Showtime",
-          "Paramount+ with Showtime"
-        ],
-        "numberOfSeasons": 4,
-        "numberOfEpisodes": 29
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/xRnGrn7Z7SC0KIBodocoU1QgDZF.jpg",
-      "seasons": [
-        {
-          "serializdId": 349382,
-          "showId": 117488,
-          "seasonNumber": 0,
-          "name": "Specials",
-          "posterPath": "/boCY37Jx5w5EqyqKzCcLn6C90lN.jpg",
-          "episodeCount": 3
-        },
-        {
-          "serializdId": 178264,
-          "showId": 117488,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 304399,
-          "showId": 117488,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
-          "episodeCount": 9
-        },
-        {
-          "serializdId": 429246,
-          "showId": 117488,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 469273,
-          "showId": 117488,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/gCQuqv4B6ymQPA0pmS1FP2CjwkC.jpg",
-          "episodeCount": 0
-        }
-      ],
-      "reviews": [
-        {
-          "id": 31635802,
-          "level": "season",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-04-12T22:30:00Z",
-          "reviewDate": "2025-04-15T22:30:52Z",
-          "seasonId": 429246,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2
-      ],
-      "watchedYearSet": [
-        2025
-      ],
-      "reviewedSeasonNumbers": [
-        3
-      ],
-      "inProgressSeasonNumbers": [],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2025-04-15T22:30:52Z",
-      "primaryRating": 2,
       "liked": false
     },
     "tmdb-tv-111803": {
