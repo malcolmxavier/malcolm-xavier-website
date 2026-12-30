@@ -1,19 +1,19 @@
 {
-  "capturedAt": "2026-12-30T06:31:22.691Z",
+  "capturedAt": "2026-12-30T18:31:28.033Z",
   "summary": {
     "totalShows": 181,
     "totalShowReviews": 48,
     "totalSeasonReviews": 296,
-    "totalEpisodeReviews": 1333,
+    "totalEpisodeReviews": 1334,
     "ratingDistribution": {
       "1": 4,
       "2": 52,
       "3": 463,
       "4": 325,
       "5": 25,
-      "3.5": 507,
-      "4.5": 92,
+      "3.5": 508,
       "2.5": 157,
+      "4.5": 92,
       "1.5": 13,
       "0.5": 1
     },
@@ -46,19 +46,19 @@
         "3": 391,
         "4": 265,
         "5": 15,
-        "3.5": 420,
-        "4.5": 77,
+        "3.5": 421,
         "2.5": 129,
+        "4.5": 77,
         "1.5": 7
       }
     },
     "genreDistribution": {
-      "Reality": 33,
       "Drama": 111,
+      "Crime": 35,
+      "Reality": 33,
       "Sci-Fi & Fantasy": 29,
       "Mystery": 39,
       "Animation": 6,
-      "Crime": 35,
       "Comedy": 59,
       "Talk": 1,
       "Documentary": 15,
@@ -68,8 +68,8 @@
       "War & Politics": 2
     },
     "decadeDistribution": {
-      "2000s": 6,
       "2020s": 149,
+      "2000s": 6,
       "2010s": 24,
       "1970s": 1,
       "1990s": 1
@@ -79,6 +79,128 @@
     "totalWatchedOnlyShows": 186
   },
   "shows": [
+    {
+      "id": "tmdb-tv-270596",
+      "serializdShowId": 270596,
+      "slug": "the-murder-of-jonben-t-ramsey-2026",
+      "name": "The Murder of JonBenét Ramsey",
+      "premiereYear": 2026,
+      "premiereDate": "2026-12-10",
+      "serializdUrl": "https://serializd.com/show/270596",
+      "tmdb": {
+        "id": 270596,
+        "name": "The Murder of JonBenét Ramsey",
+        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
+        "genres": [
+          "Drama",
+          "Crime"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "seasons": [
+        {
+          "serializdId": 416906,
+          "showId": 270596,
+          "seasonNumber": 1,
+          "name": "Limited Series",
+          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103385585,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-30T12:00:00Z",
+          "reviewDate": "2026-12-30T17:38:52Z",
+          "seasonId": 416906,
+          "episodeNumber": 4,
+          "episodeName": "Episode 4",
+          "tags": []
+        },
+        {
+          "id": 103307934,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-28T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:34Z",
+          "seasonId": 416906,
+          "episodeNumber": 3,
+          "episodeName": "Episode 3",
+          "tags": []
+        },
+        {
+          "id": 103307923,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I mean, Melissa is eating down.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:27Z",
+          "seasonId": 416906,
+          "episodeNumber": 2,
+          "episodeName": "Episode 2",
+          "tags": []
+        },
+        {
+          "id": 103307881,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:52:56Z",
+          "seasonId": 416906,
+          "episodeNumber": 1,
+          "episodeName": "Episode 1",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T17:38:52Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     {
       "id": "tmdb-tv-14808",
       "serializdShowId": 14808,
@@ -1025,112 +1147,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2026-12-30T02:55:00Z",
       "primaryRating": 4,
-      "liked": false
-    },
-    {
-      "id": "tmdb-tv-270596",
-      "serializdShowId": 270596,
-      "slug": "the-murder-of-jonben-t-ramsey-2026",
-      "name": "The Murder of JonBenét Ramsey",
-      "premiereYear": 2026,
-      "premiereDate": "2026-12-10",
-      "serializdUrl": "https://serializd.com/show/270596",
-      "tmdb": {
-        "id": 270596,
-        "name": "The Murder of JonBenét Ramsey",
-        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
-        "genres": [
-          "Drama",
-          "Crime"
-        ],
-        "type": "Miniseries",
-        "status": "Ended",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 1,
-        "numberOfEpisodes": 6
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-      "seasons": [
-        {
-          "serializdId": 416906,
-          "showId": 270596,
-          "seasonNumber": 1,
-          "name": "Limited Series",
-          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-          "episodeCount": 6
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103307934,
-          "level": "episode",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-28T12:00:00Z",
-          "reviewDate": "2026-12-30T02:53:34Z",
-          "seasonId": 416906,
-          "episodeNumber": 3,
-          "episodeName": "Episode 3",
-          "tags": []
-        },
-        {
-          "id": 103307923,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "I mean, Melissa is eating down.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:53:27Z",
-          "seasonId": 416906,
-          "episodeNumber": 2,
-          "episodeName": "Episode 2",
-          "tags": []
-        },
-        {
-          "id": 103307881,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:52:56Z",
-          "seasonId": 416906,
-          "episodeNumber": 1,
-          "episodeName": "Episode 1",
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2.5,
-        3,
-        3.5
-      ],
-      "watchedYearSet": [
-        2026
-      ],
-      "reviewedSeasonNumbers": [],
-      "inProgressSeasonNumbers": [
-        1
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": true,
-      "latestActivityDate": "2026-12-30T02:53:34Z",
-      "primaryRating": 2.5,
       "liked": false
     },
     {
@@ -40242,6 +40258,128 @@
     }
   ],
   "showById": {
+    "tmdb-tv-270596": {
+      "id": "tmdb-tv-270596",
+      "serializdShowId": 270596,
+      "slug": "the-murder-of-jonben-t-ramsey-2026",
+      "name": "The Murder of JonBenét Ramsey",
+      "premiereYear": 2026,
+      "premiereDate": "2026-12-10",
+      "serializdUrl": "https://serializd.com/show/270596",
+      "tmdb": {
+        "id": 270596,
+        "name": "The Murder of JonBenét Ramsey",
+        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
+        "genres": [
+          "Drama",
+          "Crime"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+      "seasons": [
+        {
+          "serializdId": 416906,
+          "showId": 270596,
+          "seasonNumber": 1,
+          "name": "Limited Series",
+          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103385585,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-30T12:00:00Z",
+          "reviewDate": "2026-12-30T17:38:52Z",
+          "seasonId": 416906,
+          "episodeNumber": 4,
+          "episodeName": "Episode 4",
+          "tags": []
+        },
+        {
+          "id": 103307934,
+          "level": "episode",
+          "rating": 2.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-28T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:34Z",
+          "seasonId": 416906,
+          "episodeNumber": 3,
+          "episodeName": "Episode 3",
+          "tags": []
+        },
+        {
+          "id": 103307923,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "I mean, Melissa is eating down.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:53:27Z",
+          "seasonId": 416906,
+          "episodeNumber": 2,
+          "episodeName": "Episode 2",
+          "tags": []
+        },
+        {
+          "id": 103307881,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:52:56Z",
+          "seasonId": 416906,
+          "episodeNumber": 1,
+          "episodeName": "Episode 1",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2.5,
+        3,
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2026-12-30T17:38:52Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     "tmdb-tv-14808": {
       "id": "tmdb-tv-14808",
       "serializdShowId": 14808,
@@ -41188,112 +41326,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2026-12-30T02:55:00Z",
       "primaryRating": 4,
-      "liked": false
-    },
-    "tmdb-tv-270596": {
-      "id": "tmdb-tv-270596",
-      "serializdShowId": 270596,
-      "slug": "the-murder-of-jonben-t-ramsey-2026",
-      "name": "The Murder of JonBenét Ramsey",
-      "premiereYear": 2026,
-      "premiereDate": "2026-12-10",
-      "serializdUrl": "https://serializd.com/show/270596",
-      "tmdb": {
-        "id": 270596,
-        "name": "The Murder of JonBenét Ramsey",
-        "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-        "backdropPath": "/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
-        "genres": [
-          "Drama",
-          "Crime"
-        ],
-        "type": "Miniseries",
-        "status": "Ended",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 1,
-        "numberOfEpisodes": 6
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-      "seasons": [
-        {
-          "serializdId": 416906,
-          "showId": 270596,
-          "seasonNumber": 1,
-          "name": "Limited Series",
-          "posterPath": "/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
-          "episodeCount": 6
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103307934,
-          "level": "episode",
-          "rating": 2.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-28T12:00:00Z",
-          "reviewDate": "2026-12-30T02:53:34Z",
-          "seasonId": 416906,
-          "episodeNumber": 3,
-          "episodeName": "Episode 3",
-          "tags": []
-        },
-        {
-          "id": 103307923,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "I mean, Melissa is eating down.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:53:27Z",
-          "seasonId": 416906,
-          "episodeNumber": 2,
-          "episodeName": "Episode 2",
-          "tags": []
-        },
-        {
-          "id": 103307881,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "Sickly nostalgic. Not revolutionary, but a good moody view for the season.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:52:56Z",
-          "seasonId": 416906,
-          "episodeNumber": 1,
-          "episodeName": "Episode 1",
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2.5,
-        3,
-        3.5
-      ],
-      "watchedYearSet": [
-        2026
-      ],
-      "reviewedSeasonNumbers": [],
-      "inProgressSeasonNumbers": [
-        1
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": true,
-      "latestActivityDate": "2026-12-30T02:53:34Z",
-      "primaryRating": 2.5,
       "liked": false
     },
     "tmdb-tv-117488": {
