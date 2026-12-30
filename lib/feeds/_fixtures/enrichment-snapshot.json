@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-30T03:45:36.528Z",
+  "capturedAt": "2026-12-30T06:45:36.235Z",
   "meta": {
     "films": 852,
-    "shows": 180,
+    "shows": 181,
     "collections": 82
   },
   "films": {
@@ -114703,6 +114703,132 @@
         {
           "id": 84417,
           "name": "Lee Eisenberg"
+        }
+      ]
+    },
+    "314360": {
+      "ratings": {
+        "imdb": 6.3,
+        "metacritic": 64,
+        "metacriticUser": 8.4,
+        "tomatoes": 76,
+        "rtAudience": 82,
+        "letterboxd": null,
+        "trakt": 73
+      },
+      "country": "ca",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 199586,
+          "name": "Noah Reid",
+          "eps": 8
+        },
+        {
+          "id": 1861573,
+          "name": "Clark Backo",
+          "eps": 8
+        },
+        {
+          "id": 4194612,
+          "name": "Hudson Williams",
+          "eps": 8
+        },
+        {
+          "id": 530,
+          "name": "Carrie-Anne Moss",
+          "eps": 8
+        },
+        {
+          "id": 83023,
+          "name": "Sarah Strange",
+          "eps": 2
+        },
+        {
+          "id": 6475025,
+          "name": "Eugenie Frances",
+          "eps": 1
+        },
+        {
+          "id": 1783292,
+          "name": "Emilija Baranac",
+          "eps": 4
+        },
+        {
+          "id": 3821010,
+          "name": "Ezra Franky",
+          "eps": 4
+        },
+        {
+          "id": 29384,
+          "name": "Sheila McCarthy",
+          "eps": 8
+        },
+        {
+          "id": 76828,
+          "name": "Patrick Gilmore",
+          "eps": 7
+        },
+        {
+          "id": 3080284,
+          "name": "Georgia Acken",
+          "eps": 4
+        },
+        {
+          "id": 2457306,
+          "name": "Sam Krochmal",
+          "eps": 6
+        },
+        {
+          "id": 45446,
+          "name": "Megan Follows",
+          "eps": 3
+        },
+        {
+          "id": 126223,
+          "name": "Dolores Drake",
+          "eps": 1
+        },
+        {
+          "id": 2590111,
+          "name": "Christin Park",
+          "eps": 2
+        },
+        {
+          "id": 2790072,
+          "name": "Anisa Harris",
+          "eps": 4
+        },
+        {
+          "id": 1802484,
+          "name": "Nancy Kerr",
+          "eps": 1
+        },
+        {
+          "id": 191865,
+          "name": "Mike Crestejo",
+          "eps": 1
+        },
+        {
+          "id": 60719,
+          "name": "Hiro Kanagawa",
+          "eps": 2
+        },
+        {
+          "id": 27136,
+          "name": "Katharine Isabelle",
+          "eps": 2
+        }
+      ],
+      "creators": [
+        {
+          "id": 2588241,
+          "name": "Kat Sandler"
         }
       ]
     },
