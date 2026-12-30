@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-30T00:45:36.254Z",
+  "capturedAt": "2026-12-30T03:45:36.528Z",
   "meta": {
     "films": 852,
-    "shows": 177,
+    "shows": 180,
     "collections": 82
   },
   "films": {
@@ -112365,6 +112365,101 @@
         }
       ]
     },
+    "270596": {
+      "ratings": {
+        "imdb": 6.8,
+        "metacritic": 53,
+        "metacriticUser": 4.7,
+        "tomatoes": 57,
+        "rtAudience": 57,
+        "letterboxd": 3.3,
+        "trakt": 74
+      },
+      "country": "US",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 55536,
+          "name": "Melissa McCarthy",
+          "eps": 6
+        },
+        {
+          "id": 2296,
+          "name": "Clive Owen",
+          "eps": 6
+        },
+        {
+          "id": 3543561,
+          "name": "Emily Mitchell",
+          "eps": 6
+        },
+        {
+          "id": 9828,
+          "name": "Garrett Hedlund",
+          "eps": 6
+        },
+        {
+          "id": 17486,
+          "name": "Alison Pill",
+          "eps": 6
+        },
+        {
+          "id": 74242,
+          "name": "Shea Whigham",
+          "eps": 6
+        },
+        {
+          "id": 1586047,
+          "name": "Owen Teague",
+          "eps": 6
+        },
+        {
+          "id": 5365,
+          "name": "Clifton Collins Jr.",
+          "eps": 6
+        },
+        {
+          "id": 4017058,
+          "name": "Angus K. Caldwell",
+          "eps": 6
+        },
+        {
+          "id": 109151,
+          "name": "Jaime Ray Newman",
+          "eps": 6
+        },
+        {
+          "id": 452,
+          "name": "Margo Martindale",
+          "eps": 6
+        },
+        {
+          "id": 60719,
+          "name": "Hiro Kanagawa",
+          "eps": 6
+        },
+        {
+          "id": 21629,
+          "name": "Tzi Ma",
+          "eps": 6
+        }
+      ],
+      "creators": [
+        {
+          "id": 1779492,
+          "name": "Harrison Query"
+        },
+        {
+          "id": 3181803,
+          "name": "Tommy Wallach"
+        }
+      ]
+    },
     "271053": {
       "ratings": {
         "imdb": 6.7,
@@ -114930,6 +115025,52 @@
         }
       ]
     },
+    "326247": {
+      "ratings": {
+        "imdb": 8,
+        "metacritic": null,
+        "metacriticUser": null,
+        "tomatoes": 100,
+        "rtAudience": 96,
+        "letterboxd": 4,
+        "trakt": 85
+      },
+      "country": "jp",
+      "language": "ja",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 1254052,
+          "name": "Koki Uchiyama",
+          "eps": 12
+        },
+        {
+          "id": 1249310,
+          "name": "Minako Kotobuki",
+          "eps": 12
+        },
+        {
+          "id": 1606164,
+          "name": "Junya Enoki",
+          "eps": 12
+        },
+        {
+          "id": 223687,
+          "name": "Aya Endo",
+          "eps": 12
+        },
+        {
+          "id": 1243645,
+          "name": "Kiyomitsu Mizuuchi",
+          "eps": 12
+        }
+      ],
+      "creators": []
+    },
     "332204": {
       "ratings": {
         "imdb": null,
@@ -115031,6 +115172,132 @@
         }
       ],
       "creators": []
+    },
+    "334470": {
+      "ratings": {
+        "imdb": 6.6,
+        "metacritic": 78,
+        "metacriticUser": 5.4,
+        "tomatoes": 95,
+        "rtAudience": 80,
+        "letterboxd": null,
+        "trakt": 74
+      },
+      "country": "ca",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 2806612,
+          "name": "Leo Reich",
+          "eps": 6
+        },
+        {
+          "id": 3398031,
+          "name": "Emily Fairn",
+          "eps": 6
+        },
+        {
+          "id": 2041889,
+          "name": "Olive Gray",
+          "eps": 6
+        },
+        {
+          "id": 125660,
+          "name": "Andrew Scott",
+          "eps": 1
+        },
+        {
+          "id": 2021417,
+          "name": "Sean Delaney",
+          "eps": 6
+        },
+        {
+          "id": 1707354,
+          "name": "Zadie Smith",
+          "eps": 6
+        },
+        {
+          "id": 1248292,
+          "name": "Vicki Pepperdine",
+          "eps": 3
+        },
+        {
+          "id": 1428996,
+          "name": "India Mullen",
+          "eps": 5
+        },
+        {
+          "id": 2309077,
+          "name": "Arian Nik",
+          "eps": 2
+        },
+        {
+          "id": 6211213,
+          "name": "John Tothill",
+          "eps": 4
+        },
+        {
+          "id": 139135,
+          "name": "Lena Dunham",
+          "eps": 2
+        },
+        {
+          "id": 6693005,
+          "name": "Emmeline Downie",
+          "eps": 4
+        },
+        {
+          "id": 4578106,
+          "name": "Dane Williams",
+          "eps": 5
+        },
+        {
+          "id": 222068,
+          "name": "Blake Harrison",
+          "eps": 2
+        },
+        {
+          "id": 2009989,
+          "name": "Clayton Pettet",
+          "eps": 3
+        },
+        {
+          "id": 4722110,
+          "name": "Luca Kamleh-Chapman",
+          "eps": 3
+        },
+        {
+          "id": 2592839,
+          "name": "Safia Oakley-Green",
+          "eps": 3
+        },
+        {
+          "id": 6227965,
+          "name": "Billy Rilot",
+          "eps": 3
+        },
+        {
+          "id": 6096948,
+          "name": "Nicole Sadie Sawyerr",
+          "eps": 2
+        },
+        {
+          "id": 1278547,
+          "name": "Phil Zimmerman",
+          "eps": 1
+        }
+      ],
+      "creators": [
+        {
+          "id": 2806612,
+          "name": "Leo Reich"
+        }
+      ]
     }
   },
   "collectionDetails": {
