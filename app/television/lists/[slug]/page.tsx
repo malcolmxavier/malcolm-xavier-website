@@ -30,6 +30,7 @@ import {
   getShowListBySlug,
   getShowBySerializdId,
 } from "@/lib/feeds/serializd";
+import { collapsesToMiniseriesLayout } from "@/lib/feeds/serializd-utils";
 import type { ShowListItem } from "@/lib/feeds/serializd-utils";
 
 type Params = Promise<{ slug: string }>;
@@ -181,7 +182,8 @@ export default async function TvListPage({ params }: { params: Params }) {
                 // season number — except miniseries, whose detail page
                 // collapses the season space (no #season-N anchor), so we
                 // land at the top where the whole-show review lives.
-                const isMiniseries = show.tmdb?.type === "Miniseries";
+                // Same rule the detail page uses to decide its layout.
+                const isMiniseries = collapsesToMiniseriesLayout(show);
                 const hash =
                   item.seasonNumber != null && !isMiniseries
                     ? `#season-${item.seasonNumber}`

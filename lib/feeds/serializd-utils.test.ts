@@ -16,6 +16,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCompletedCardFilters,
+  collapsesToMiniseriesLayout,
   cardInScope,
   firstWatchesInYearByMode,
   showTypeLabel,
@@ -391,5 +392,45 @@ describe("showTypeLabel — the owner's miniseries flag wins", () => {
     expect(showTypeLabel(false, "Scripted")).toBe("Scripted");
     expect(showTypeLabel(false, null)).toBeNull();
     expect(showTypeLabel(false, undefined)).toBeNull();
+  });
+});
+
+// ─── Miniseries layout: one rule for the detail page and its links ─
+
+describe("collapsesToMiniseriesLayout", () => {
+  const base = {
+    isMiniseries: true,
+    seasons: [{ seasonNumber: 1, serializdId: 11 }],
+    reviews: [{ level: "season", seasonId: 11 }],
+    reviewedSeasonNumbers: [1],
+    inProgressSeasonNumbers: [],
+    watchedUnreviewedSeasonNumbers: [],
+  } as unknown as Show;
+
+  it("collapses a flagged one-season show with no episode reviews", () => {
+    expect(collapsesToMiniseriesLayout(base)).toBe(true);
+  });
+  it("never collapses a show the owner flagged as multi-season", () => {
+    expect(collapsesToMiniseriesLayout({ ...base, isMiniseries: false })).toBe(false);
+  });
+  it("keeps the season layout when episode reviews exist", () => {
+    const withEpisode = {
+      ...base,
+      reviews: [...base.reviews, { level: "episode", seasonId: 11 }],
+    } as unknown as Show;
+    expect(collapsesToMiniseriesLayout(withEpisode)).toBe(false);
+  });
+  it("counts Specials as a season only when there's activity on them", () => {
+    const quietSpecials = {
+      ...base,
+      seasons: [...base.seasons, { seasonNumber: 0, serializdId: 10 }],
+    } as unknown as Show;
+    expect(collapsesToMiniseriesLayout(quietSpecials)).toBe(true);
+    expect(
+      collapsesToMiniseriesLayout({
+        ...quietSpecials,
+        reviewedSeasonNumbers: [0, 1],
+      } as unknown as Show),
+    ).toBe(false);
   });
 });

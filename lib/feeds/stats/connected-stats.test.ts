@@ -11,6 +11,11 @@ import {
   parseConnectedFilters,
   carryConnectedParams,
 } from "./connected-stats";
+import { getEnrichedShows } from "../enrichment";
+import { getShowsWithEnrichment } from "../review-corpus";
+import { applyShowFilters, makeShowReviewFilter } from "../serializd-utils";
+import type { ShowFilters } from "../serializd-utils";
+import { computeTvStats, seasonRating } from "./tv-stats";
 
 const s = computeConnectedStats();
 const asMap = (rows: [string, number][]) => Object.fromEntries(rows);
@@ -174,5 +179,63 @@ describe("carryConnectedParams", () => {
     const active = new URLSearchParams();
     active.set("studio", "a24");
     expect(carryConnectedParams(active)).toBe("");
+  });
+});
+
+// ─── Connected follows the television dashboard's rules ──────────
+// Two fixes that landed on /stats/television first: a show's rating
+// under a filter comes only from the reviews inside that filter, and
+// "a season" follows the locked counting rule (modesForReview), so a
+// Show review on a miniseries counts as its one season. The connected
+// page must agree, or the same season reads differently on the two
+// dashboards.
+
+const FILTER_CASES: [string, ShowFilters | undefined][] = [
+  ["unfiltered", undefined],
+  ["watched in 2025", { watchedYears: [2025] }],
+  ["watched in 2026", { watchedYears: [2026] }],
+];
+
+describe("connected agrees with /stats/television", () => {
+  it.each(FILTER_CASES)(
+    "plots the same season watches as the TV dashboard (%s)",
+    (_label, filters) => {
+      const connected = computeConnectedStats(filters as never);
+      const tv = computeTvStats(filters);
+      // Seasons column of the weekday chart vs the TV weekday tally,
+      // both Monday-first.
+      const connectedSeasons = connected.temporal.weekdayMatrix.matrix.map(
+        (row) => row[1],
+      );
+      const tvSeasons = tv.temporal.seasonsByWeekday.map(([, n]) => n);
+      expect(connectedSeasons).toEqual(tvSeasons);
+    },
+  );
+
+  it("rates each show by its in-filter seasons only, under a filter", () => {
+    const filters: ShowFilters = { watchedYears: [2026] };
+    const matches = makeShowReviewFilter(filters);
+    // The shows that survive the filter, by TMDB id.
+    const survivors = new Set(
+      applyShowFilters(getShowsWithEnrichment().shows, filters)
+        .map((a) => a.show.tmdb?.id)
+        .filter((id): id is number => id != null),
+    );
+    const shows = getEnrichedShows().filter((s) => survivors.has(s.tmdbId));
+    // Expected TV average per genre, computed from in-filter ratings.
+    const sum: Record<string, number> = {};
+    const count: Record<string, number> = {};
+    for (const s of shows) {
+      const r = seasonRating(s, matches) ?? 0;
+      for (const g of s.genres) {
+        sum[g] = (sum[g] ?? 0) + r;
+        count[g] = (count[g] ?? 0) + 1;
+      }
+    }
+    const rows = computeConnectedStats(filters as never).genreFilmVsTv;
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row.tvAvg).toBeCloseTo(sum[row.label] / count[row.label], 10);
+    }
   });
 });

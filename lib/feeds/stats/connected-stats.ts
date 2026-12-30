@@ -31,7 +31,6 @@ import {
 import type { FilmFilters, Film } from "../letterboxd-utils";
 import {
   applyShowFilters,
-  countsAsSeason,
   hasDatedWatch,
   summarizeShows,
   parseShowFilters,
@@ -40,7 +39,7 @@ import {
 } from "../serializd-utils";
 import type { ShowFilters, Show, TvSummary } from "../serializd-utils";
 import { avgFromDist, contrastE, meanOf, type Contrast } from "./shrinkage";
-import { seasonRating } from "./tv-stats";
+import { isSeasonObservation, seasonRating } from "./tv-stats";
 import { filmActorNames, tvActorNames } from "./people";
 import {
   countryName,
@@ -355,7 +354,18 @@ export function computeConnectedStats(filters?: ConnectedFilters): ConnectedStat
   // television dashboard — so crossover actors, the genre dumbbell's TV
   // side, the conglomerate split, and the pooled world lean rank on
   // seasons, not the most-recent-review proxy. Films are unchanged.
-  const shows = corpus.enrichedShows.map((s) => ({ ...s, mine: seasonRating(s) }));
+  //
+  // Under a filter, only the reviews inside it count toward a show's
+  // rating — the same rule computeTvStats applies — so a show that
+  // survives ?watchedYear=2025 on one 2025 season is rated by that season
+  // alone. With no filter active every review counts, as before.
+  const showReviewMatchesFilters = makeShowReviewFilter(filters);
+  const ratingFilter =
+    filters && hasActiveFilter(filters) ? showReviewMatchesFilters : undefined;
+  const shows = corpus.enrichedShows.map((s) => ({
+    ...s,
+    mine: seasonRating(s, ratingFilter),
+  }));
   const summary = corpus.summary;
   const pooled: Titled[] = [...films, ...shows];
   const cm = meanOf(pooled.map(mineOf));
@@ -379,9 +389,11 @@ export function computeConnectedStats(filters?: ConnectedFilters): ConnectedStat
   // as the /films and /television temporal bands, so the three pages
   // can't disagree about what a plotted point means — including the TV
   // side's override gates (notASeason, undatedReviews), which go through
-  // the same predicates the /television cadence tiles use.
+  // the same predicates the /television cadence tiles use. "A season"
+  // is `isSeasonObservation`, which follows the locked counting rule
+  // (modesForReview): a Show review on a miniseries counts as its one
+  // season, and a Season review pinned notASeason does not.
   const filmReviewMatchesFilters = makeReviewFilter(filters);
-  const showReviewMatchesFilters = makeShowReviewFilter(filters);
   const filmDates = snapFilms.flatMap((f) =>
     (f.reviews || [])
       .filter(
@@ -393,7 +405,7 @@ export function computeConnectedStats(filters?: ConnectedFilters): ConnectedStat
     (s.reviews || [])
       .filter(
         (r) =>
-          countsAsSeason(r) &&
+          isSeasonObservation(r, s.isMiniseries) &&
           hasDatedWatch(r) &&
           isFirstShowWatch(r) &&
           showReviewMatchesFilters(r),

@@ -69,6 +69,7 @@ import {
   showFacetValues,
   slugifyGenre,
   typeLabelOfShow,
+  collapsesToMiniseriesLayout,
   type CompletedCard,
   type InProgressCard as InProgressCardType,
   type Review,
@@ -366,12 +367,11 @@ export default async function TelevisionDetailPage({
   // Miniseries: a single "season" that IS the whole show. Drop the
   // redundant "Season by season" block and give the whole-show review
   // room. Guarded off when episode-level reviews exist (nothing to fold
-  // them into) so we never hide content.
-  const hasEpisodeReviews = show.reviews.some((r) => r.level === "episode");
-  const isMiniseries =
-    show.tmdb?.type === "Miniseries" &&
-    orderedSeasons.length <= 1 &&
-    !hasEpisodeReviews;
+  // them into) so we never hide content. Decided by the owner's flag
+  // (`show.isMiniseries`), which overrides TMDB's type either way.
+  // Shared with list pages via collapsesToMiniseriesLayout, so a list's
+  // #season link and this page always agree on whether the anchor exists.
+  const isMiniseries = collapsesToMiniseriesLayout(show);
   // For a miniseries logged at the season level (no show-level review),
   // promote that single season review into the whole-show treatment.
   const miniSeasonReview =

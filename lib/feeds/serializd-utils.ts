@@ -87,12 +87,21 @@ export type Review = {
    * Maps to the API's `backdate` — when Malcolm watched the
    * episode/season, not when he typed up the review. Same naming
    * convention as the /films Review type.
+   *
+   * Time zone: the fixture stores a true UTC instant, but once the
+   * loader (lib/feeds/serializd.ts) has run this is PACIFIC
+   * WALL-CLOCK TIME IN UTC NOTATION — "2026-03-03T22:30:00Z" means
+   * 10:30pm in Los Angeles, not 22:30 UTC. Read the date with
+   * `.slice(0, 10)` or getUTC*; never treat it as a real instant.
    */
   watchedDate: string;
   /**
    * ISO date — when the review was created in Serializd. Maps to
    * the API's `dateAdded`. Used as the secondary sort key when
    * watchedDate ties.
+   *
+   * Same time-zone caveat as `watchedDate`: Pacific wall-clock time
+   * in UTC notation after load.
    */
   reviewDate: string;
   // Level-specific. All three are null on Show-level reviews;
@@ -535,6 +544,9 @@ export type Show = {
    * latestWatchedDate role). Stays current as Malcolm logs new
    * episode reviews even when no Season/Show review has been
    * written yet.
+   *
+   * Rebuilt at load from the Pacific-converted `reviewDate`s, so it
+   * carries the same caveat: Pacific wall-clock time in UTC notation.
    */
   latestActivityDate: string;
   /** Most-recent review's rating. Surfaced on card when no per-review filter is active. */
@@ -1239,6 +1251,45 @@ export function buildInProgressCards(shows: Show[]): InProgressCard[] {
     }
   }
   return cards;
+}
+
+/**
+ * Whether a show's detail page collapses to the single-review miniseries
+ * layout (no “Season by season” block, so no #season-N anchors). One
+ * definition shared by the detail page and anything that links into it,
+ * such as list pages, so a link never points at an anchor the page
+ * doesn't render.
+ *
+ * It collapses only when the owner flagged the show a miniseries, it has
+ * at most one season on the page, and no episode-level reviews exist,
+ * since there would be nowhere to put them. Specials (season 0) count as
+ * a season on the page only when there's activity on them, matching the
+ * detail page's own season list.
+ */
+export function collapsesToMiniseriesLayout(
+  show: Pick<
+    Show,
+    | "isMiniseries"
+    | "seasons"
+    | "reviews"
+    | "reviewedSeasonNumbers"
+    | "inProgressSeasonNumbers"
+    | "watchedUnreviewedSeasonNumbers"
+  >,
+): boolean {
+  if (!show.isMiniseries) return false;
+  if (show.reviews.some((r) => r.level === "episode")) return false;
+  const specials = show.seasons.find((s) => s.seasonNumber === 0);
+  const specialsShown =
+    specials !== undefined &&
+    ((show.reviewedSeasonNumbers ?? []).includes(0) ||
+      (show.inProgressSeasonNumbers ?? []).includes(0) ||
+      (show.watchedUnreviewedSeasonNumbers ?? []).includes(0) ||
+      show.reviews.some((r) => r.seasonId === specials.serializdId));
+  const seasonsOnPage = show.seasons.filter(
+    (s) => s.seasonNumber !== 0 || specialsShown,
+  ).length;
+  return seasonsOnPage <= 1;
 }
 
 /** Resolve a Review's seasonNumber via show.seasons. Returns null
