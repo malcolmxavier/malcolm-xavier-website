@@ -391,6 +391,15 @@ export default async function TelevisionDetailPage({
     isMiniseries && orderedSeasons[0]
       ? (episodeReviewsByNum.get(orderedSeasons[0].seasonNumber) ?? [])
       : [];
+  // A miniseries still being watched (episode notes, no review yet) gets
+  // the same "In progress" tag its season block would have carried.
+  const miniInProgress =
+    isMiniseries &&
+    wholeShowReviews.length === 0 &&
+    orderedSeasons[0] !== undefined &&
+    (show.inProgressSeasonNumbers ?? []).includes(
+      orderedSeasons[0].seasonNumber,
+    );
   // The hero share bakes in the whole-show take's card. Its flat index
   // into show.reviews keys the review-image route; undefined when the
   // show has no show-level (or promoted miniseries) review — a
@@ -771,7 +780,23 @@ export default async function TelevisionDetailPage({
                   takes the token rather than its own number. */}
               <div style={{ maxWidth: "var(--measure-read)" }}>
                 <Stack gap="600">
-                  <Headline level={2}>The whole show</Headline>
+                  {miniInProgress ? (
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 12,
+                      }}
+                    >
+                      <Headline level={2}>The whole show</Headline>
+                      <SeasonStatusBadge tone="in-progress">
+                        In progress
+                      </SeasonStatusBadge>
+                    </div>
+                  ) : (
+                    <Headline level={2}>The whole show</Headline>
+                  )}
                   {wholeShowReviews.map((review, i) => (
                     <ReviewBlock
                       key={`show-${i}`}
