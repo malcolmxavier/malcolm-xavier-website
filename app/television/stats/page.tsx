@@ -169,14 +169,18 @@ function corpusTileTitle(filters: ShowFilters): string {
 }
 
 /**
- * Whether the active watched-date filter can include the current calendar
- * year: no date filter, the rolling 12-month window, or a year list that
- * names this year. Gates the corpus tile's “this year” clause.
+ * Whether the corpus tile's caption should add “with N seasons watched for
+ * the first time this year.” Only when that number tells the reader
+ * something the tile doesn't: with no date filter, the rolling 12-month
+ * window, or several years that include this one. Filtered to this year
+ * alone it just restates the season total above it, and filtered to years
+ * that leave this one out it would always read zero, so both drop it.
  */
-function filtersIncludeThisYear(filters: ShowFilters): boolean {
+function showsThisYearClause(filters: ShowFilters): boolean {
   if (filters.watchedWindow === "12mo") return true;
   const years = filters.watchedYears ?? [];
-  return years.length === 0 || years.includes(new Date().getUTCFullYear());
+  if (years.length === 0) return true;
+  return years.length > 1 && years.includes(new Date().getUTCFullYear());
 }
 
 export default async function TelevisionStatsPage({
@@ -459,10 +463,9 @@ export default async function TelevisionStatsPage({
               title={lifetimeTitle}
               span={12}
               note={
-                // The “this year” clause only makes sense when the slice
-                // can contain this year: under a 2025-only filter it would
-                // always read zero, so it is left off there.
-                filtersIncludeThisYear(filters)
+                // See showsThisYearClause for when the second half earns
+                // its place.
+                showsThisYearClause(filters)
                   ? `Across ${s.lifetime.shows.toLocaleString()} total shows, with ${s.lifetime.thisYear} seasons watched for the first time this year.`
                   : `Across ${s.lifetime.shows.toLocaleString()} total shows.`
               }

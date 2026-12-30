@@ -1153,6 +1153,24 @@ export function buildCompletedCards(shows: Show[]): CompletedCard[] {
 }
 
 /**
+ * Newest-watched-first comparison for reviews. Every television listing
+ * orders by when I WATCHED something, not when I wrote it up: a backlog
+ * of reviews written weeks after the viewing would otherwise jump to the
+ * top in the order I happened to write them. The date written breaks ties
+ * (two seasons finished the same day). Pass to Array.sort; negate for
+ * oldest-first.
+ */
+export function compareWatchedDesc(
+  a: Pick<Review, "watchedDate" | "reviewDate">,
+  b: Pick<Review, "watchedDate" | "reviewDate">,
+): number {
+  return (
+    (b.watchedDate ?? "").localeCompare(a.watchedDate ?? "") ||
+    (b.reviewDate ?? "").localeCompare(a.reviewDate ?? "")
+  );
+}
+
+/**
  * Build the in-progress cards from the snapshot. One card per
  * (show, in-progress season) pair. Pulls the episode reviews
  * for each card from `show.reviews` filtered by season + level.
@@ -1167,7 +1185,7 @@ export function buildInProgressCards(shows: Show[]): InProgressCard[] {
             r.level === "episode" &&
             seasonNumberForReview(show, r) === seasonNumber,
         )
-        .sort((a, b) => b.reviewDate.localeCompare(a.reviewDate));
+        .sort(compareWatchedDesc);
       cards.push({ show, seasonNumber, episodeReviews });
     }
   }
@@ -1540,10 +1558,12 @@ function sortCompletedCards(
 ): CompletedCard[] {
   return [...arr].sort((a, b) => {
     switch (sort) {
+      // "Most recently watched" / "Earliest watched". The sort ids keep
+      // their original "activity" names so existing ?sort= links still work.
       case "latest-activity-desc":
-        return b.review.reviewDate.localeCompare(a.review.reviewDate);
+        return compareWatchedDesc(a.review, b.review);
       case "latest-activity-asc":
-        return a.review.reviewDate.localeCompare(b.review.reviewDate);
+        return compareWatchedDesc(b.review, a.review);
       case "premiere-year-desc":
         return b.show.premiereYear - a.show.premiereYear;
       case "premiere-year-asc":
@@ -1552,19 +1572,19 @@ function sortCompletedCards(
         const ratingCmp =
           (b.review.rating ?? -Infinity) - (a.review.rating ?? -Infinity);
         if (ratingCmp !== 0) return ratingCmp;
-        return b.review.reviewDate.localeCompare(a.review.reviewDate);
+        return compareWatchedDesc(a.review, b.review);
       }
       case "rating-asc": {
         const ratingCmp =
           (a.review.rating ?? Infinity) - (b.review.rating ?? Infinity);
         if (ratingCmp !== 0) return ratingCmp;
-        return b.review.reviewDate.localeCompare(a.review.reviewDate);
+        return compareWatchedDesc(a.review, b.review);
       }
       case "show-name-asc":
         return (
           stripLeadingArticle(a.show.name).localeCompare(
             stripLeadingArticle(b.show.name),
-          ) || b.review.reviewDate.localeCompare(a.review.reviewDate)
+          ) || compareWatchedDesc(a.review, b.review)
         );
     }
   });

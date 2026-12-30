@@ -68,12 +68,12 @@ import { reviewLenses, type ReviewLens } from "@/lib/feeds/review-lenses";
 
 const RATING_VALUES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as const;
 
-// Most-recent-activity (default) → year/rating/name dimensions.
+// Most-recently-watched (default) → year/rating/name dimensions.
 // Past tense throughout so vocabulary matches the filter chips
 // ("Watched", "Rated"). Mirrors /films's SORT_OPTIONS posture.
 const SORT_OPTIONS: { value: ShowSort; label: string }[] = [
-  { value: "latest-activity-desc", label: "Most recent activity" },
-  { value: "latest-activity-asc", label: "Earliest activity" },
+  { value: "latest-activity-desc", label: "Most recently watched" },
+  { value: "latest-activity-asc", label: "Earliest watched" },
   { value: "rating-desc", label: "Highest rated" },
   { value: "rating-asc", label: "Lowest rated" },
   { value: "premiere-year-desc", label: "Newest premiered" },

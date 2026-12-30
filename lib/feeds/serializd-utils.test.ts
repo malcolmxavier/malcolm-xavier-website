@@ -246,3 +246,44 @@ describe("rewatchesInYearByMode — the landing's “· {n} rewatches”", () =>
     expect(rewatchesInYearByMode(shows, 2024)).toEqual({ show: 0, season: 0, episode: 0 });
   });
 });
+
+// ─── Grid order follows the watch date ───────────────────────────
+//
+// A backlog of reviews written out of order (the second-watched season
+// written up first) must not reorder the grid: listings sort by when a
+// season was watched, with the date written as the tie-break only.
+
+describe("applyCompletedCardFilters — default sort follows watchedDate", () => {
+  function datedCard(id: string, watchedDate: string, reviewDate: string): CompletedCard {
+    const card = makeCard(id, ["Netflix"], "Scripted");
+    return {
+      ...card,
+      review: { ...card.review, watchedDate, reviewDate } as Review,
+    };
+  }
+  // Watched Nov 5 → Nov 20 → Dec 1, but written up in a different order.
+  const cards = [
+    datedCard("watched-nov-20", "2026-11-20", "2026-12-29T10:00:00Z"),
+    datedCard("watched-dec-01", "2026-12-01", "2026-12-02T10:00:00Z"),
+    datedCard("watched-nov-05", "2026-11-05", "2026-12-30T10:00:00Z"),
+  ];
+
+  it("puts the most recently watched first, whatever the write-up order", () => {
+    const ids = applyCompletedCardFilters(cards, {}, "latest-activity-desc").map((c) => c.show.id);
+    expect(ids).toEqual(["watched-dec-01", "watched-nov-20", "watched-nov-05"]);
+  });
+
+  it("reverses cleanly for earliest watched", () => {
+    const ids = applyCompletedCardFilters(cards, {}, "latest-activity-asc").map((c) => c.show.id);
+    expect(ids).toEqual(["watched-nov-05", "watched-nov-20", "watched-dec-01"]);
+  });
+
+  it("breaks a same-day watch tie by the date written, newest first", () => {
+    const tied = [
+      datedCard("written-first", "2026-11-20", "2026-11-21T10:00:00Z"),
+      datedCard("written-second", "2026-11-20", "2026-11-22T10:00:00Z"),
+    ];
+    const ids = applyCompletedCardFilters(tied, {}, "latest-activity-desc").map((c) => c.show.id);
+    expect(ids).toEqual(["written-second", "written-first"]);
+  });
+});

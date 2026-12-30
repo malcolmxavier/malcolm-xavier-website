@@ -48,6 +48,7 @@ import { orderForTeaser } from "@/lib/feeds/list-taxonomy";
 import { getShowFeaturedPick } from "@/lib/feeds/featured-pick";
 import {
   buildInProgressCards,
+  compareWatchedDesc,
   firstWatchesInYearByMode,
   rewatchesInYearByMode,
   seasonNumberForReview,
@@ -134,22 +135,24 @@ export default function TelevisionLandingPage() {
   const collectionTeasers = collections.filter((c) => !c.parent).slice(0, 3);
 
   // "Now" — in-progress seasons, same data + exclusions as
-  // /television/watching, newest-episode-review first. Reuses the
+  // /television/watching, most recently watched episode first. Reuses the
   // shipped InProgressCard so the landing teaser and the full watching
   // page read identically.
   const exclusions = getWatchingExclusions();
   const inProgress = buildInProgressCards(shows)
     .filter((c) => !exclusions.has(c.show.serializdShowId))
     .sort((a, b) =>
-      (b.episodeReviews[0]?.reviewDate ?? "").localeCompare(
-        a.episodeReviews[0]?.reviewDate ?? "",
-      ),
+      // Each card's episodes are already newest-watched first, so [0] is
+      // the latest viewing on that season.
+      a.episodeReviews[0] && b.episodeReviews[0]
+        ? compareWatchedDesc(a.episodeReviews[0], b.episodeReviews[0])
+        : b.episodeReviews.length - a.episodeReviews.length,
     );
   const nowCards = inProgress.slice(0, NOW_COUNT);
   const featured = getShowFeaturedPick();
 
   // "Favorite episodes" — the perfect-score (5.0★) episode-level reviews,
-  // newest-reviewed first. Curation that gives the episode tier real value
+  // most recently watched first. Curation that gives the episode tier real value
   // on-site NOW, while episode-level STATS need ~a year of history before
   // they mean anything. Episodes have no detail page of their own, so each
   // card deep-links to the show's season block (#season-N), where the
@@ -161,7 +164,7 @@ export default function TelevisionLandingPage() {
         .filter((r) => r.level === "episode" && r.rating === 5)
         .map((review) => ({ show, review })),
     )
-    .sort((a, b) => b.review.reviewDate.localeCompare(a.review.reviewDate));
+    .sort((a, b) => compareWatchedDesc(a.review, b.review));
 
   // Which optional modules render this request — computed ONCE and used for
   // both the section guards below AND the "On this page" index, so the
