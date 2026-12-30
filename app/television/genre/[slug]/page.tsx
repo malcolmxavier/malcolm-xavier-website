@@ -33,9 +33,11 @@ import {
 } from "@/lib/feeds/serializd";
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { buildOriginHref } from "@/lib/feeds/origin-href";
+import { watchedRangePhrase } from "@/lib/feeds/watched-range";
 import { hybridMatchIds } from "@/lib/feeds/fuzzy-search";
 import {
   applyCompletedCardFilters,
+  applyShowFilters,
   asString,
   buildCompletedCards,
   deriveAvailableTypes,
@@ -45,6 +47,7 @@ import {
   parseShowFilters,
   parseShowSort,
   slugifyGenre,
+  watchedDateFilters,
 } from "@/lib/feeds/serializd-utils";
 import {
   curatedShowEntityFacets,
@@ -169,6 +172,19 @@ export default async function TvGenrePage({
 
   const allCards = buildCompletedCards(shows);
 
+  // The lede's count. With no watched-date filter it's the lifetime genre
+  // count, as before. Under one (?watchedYear= / ?watchedWindow=12mo) it
+  // counts the genre's shows with at least one review inside that range,
+  // and the sentence names the range (“…in 2026”) in place of “on
+  // Serializd”, so it describes the grid under it. Only the date
+  // dimensions narrow it—the sentence names a slice of time. Same
+  // wording helper as the stats page and the other facet pages.
+  const ledeRange = watchedRangePhrase(filters);
+  const ledeCount = ledeRange
+    ? applyShowFilters(shows, { ...watchedDateFilters(filters), genres: [genre] })
+        .length
+    : (summary.genreDistribution[genre] ?? 0);
+
   const availableGenres: [string, number][] = Object.entries(
     summary.genreDistribution,
   ).sort((a, b) => a[0].localeCompare(b[0]));
@@ -269,11 +285,10 @@ export default async function TvGenrePage({
               Every {genreInProse(genre)} show, every level, every review.
             </Display>
             <Lede wide>
-              I’ve logged {summary.genreDistribution[genre] ?? 0}{" "}
-              {genreInProse(genre)}{" "}
-              {(summary.genreDistribution[genre] ?? 0) === 1 ? "show" : "shows"}{" "}
-              on Serializd. Open any card for the full hierarchy—show review,
-              season notes, and episode-by-episode where they exist.
+              I’ve logged {ledeCount} {genreInProse(genre)}{" "}
+              {ledeCount === 1 ? "show" : "shows"} {ledeRange ?? "on Serializd"}.
+              Open any card for the full hierarchy—show review, season notes,
+              and episode-by-episode where they exist.
             </Lede>
             <p style={{ margin: 0 }}>
               <TrackOnClick

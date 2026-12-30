@@ -51,6 +51,7 @@ import { StatsFilterControls } from "@/components/filters/StatsFilterControls";
 import type { Contrast } from "@/lib/feeds/stats/shrinkage";
 import type { DeskewContrast } from "@/lib/feeds/stats/franchise";
 import { slugifyEntity } from "@/lib/feeds/slug";
+import { partialWatchedYears } from "@/lib/feeds/watched-range";
 import { parseFilmFilters } from "@/lib/feeds/letterboxd-utils";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
@@ -165,6 +166,9 @@ export default async function FilmStatsPage({
   // active state drops the JSON-LD, same as it flips noindex above).
   const sp = await searchParams;
   const filters = parseFilmFilters(sp);
+  // Past years the date filter only partly covers (the 12-month window's
+  // first year): the typical-year lines never treat them as full years.
+  const partialYears = partialWatchedYears(filters);
   const filtered = hasActiveFilter(filters);
   const s = computeFilmStats(filters);
 
@@ -508,7 +512,10 @@ export default async function FilmStatsPage({
                   // to its left.
                   { n: s.lifetime.thisYear, label: "new this year" },
                   { n: s.lifetime.hours.toLocaleString(), label: "hours watched" },
-                  { n: `${s.lifetime.avgRating.toFixed(2)}★`, label: "average rating" },
+                  // No rated films in scope → no average (not “0.00★”).
+                  ...(Object.values(s.ratingDistribution).some((c) => c > 0)
+                    ? [{ n: `${s.lifetime.avgRating.toFixed(2)}★`, label: "average rating" }]
+                    : []),
                 ]}
               />
             </Tile>
@@ -866,6 +873,7 @@ export default async function FilmStatsPage({
                 data={s.temporal.monthMatrix}
                 ariaLabel="First watches by month, stacked by year"
                 averageLine="month"
+                partialYears={partialYears}
                 segmentHref={watchedYearHref}
               />
             </Tile>
@@ -875,6 +883,7 @@ export default async function FilmStatsPage({
                 data={s.temporal.weekdayMatrix}
                 ariaLabel="First watches by weekday, stacked by year"
                 averageLine="weekday"
+                partialYears={partialYears}
                 segmentHref={watchedYearHref}
               />
             </Tile>

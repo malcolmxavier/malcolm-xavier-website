@@ -16,7 +16,8 @@
 //     (scoped to the active toggle, exactly like the dashboard)
 //   • each top genre  → /television/genre/{slug}
 //   • the top decade  → /television/decade/{slug}
-//   • the in-year count → /television/reviews?watchedYear={year}
+//   • the in-year count → /television/reviews?watchedYear={year}&cardKind={mode}
+//     (Shows and Seasons only; in Episode mode it's plain text)
 // and the whole module links onward to /television/stats.
 // ─────────────────────────────────────────────────────────────────
 
@@ -186,12 +187,27 @@ export function StatsBand({
               </strong>{" "}
               {totalForMode === 1 ? "review" : "reviews"}
               {" · "}
-              <Link href={`/television/reviews?watchedYear=${watchedYear}`}>
-                <strong style={emphasizedNumberStyle}>
-                  {inYearForMode.toLocaleString()}
-                </strong>{" "}
-                new in {watchedYear}
-              </Link>
+              {/* Shows and Seasons link to the grid scoped to the same
+                  mode, so the number clicked is the number of cards that
+                  land. Episodes aren't cards, so in Episode mode there's
+                  nothing to land on and the count stays plain text. */}
+              {mode === "episode" ? (
+                <>
+                  <strong style={emphasizedNumberStyle}>
+                    {inYearForMode.toLocaleString()}
+                  </strong>{" "}
+                  new in {watchedYear}
+                </>
+              ) : (
+                <Link
+                  href={`/television/reviews?watchedYear=${watchedYear}&cardKind=${mode}`}
+                >
+                  <strong style={emphasizedNumberStyle}>
+                    {inYearForMode.toLocaleString()}
+                  </strong>{" "}
+                  new in {watchedYear}
+                </Link>
+              )}
               {/* Rewatches this year, when there are any: the reason the
                   lifetime total can run ahead of “new in {year}”. Plain
                   text, not a link—there's no rewatch filter to land on. */}

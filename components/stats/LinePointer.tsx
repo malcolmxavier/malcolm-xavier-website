@@ -17,21 +17,30 @@
 
 import { useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import { dayOfYearFor, daysInYear, monthLengths } from "@/lib/feeds/stats/temporal";
 
-export type PointerSeries = { label: string; points: [number, number][]; color: string };
+/** `year` is the calendar year the series' day-of-year values belong to
+    (null when unknown, read as a common year). */
+export type PointerSeries = {
+  label: string;
+  points: [number, number][];
+  color: string;
+  year: number | null;
+};
 
-const MONTH_LEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const MONTH_ABBR = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
-/** Day-of-year (1–365, non-leap) → "Mon D". */
-function dayToDate(doy: number): string {
-  let d = Math.max(1, Math.min(365, Math.round(doy)));
+/** Day-of-year on the axis calendar → its month index and day of month. */
+function dayToMonthDay(doy: number, axisYear: number | null): [number, number] {
+  const lens = monthLengths(axisYear);
+  const total = lens.reduce((a, b) => a + b, 0);
+  let d = Math.max(1, Math.min(total, Math.round(doy)));
   let m = 0;
-  while (m < 11 && d > MONTH_LEN[m]) {
-    d -= MONTH_LEN[m];
+  while (m < 11 && d > lens[m]) {
+    d -= lens[m];
     m += 1;
   }
-  return `${MONTH_ABBR[m]} ${d}`;
+  return [m, d];
 }
 
 /** A cumulative series' value as of a day (monotonic → last point ≤ day). */
@@ -54,8 +63,12 @@ export function LinePointer({
   mb,
   maxY,
   valueSuffix = "",
+  axisYear = null,
 }: {
   series: PointerSeries[];
+  /** The year whose calendar the x-axis is drawn on (null = a common
+      year); must match LineChart's month ticks. */
+  axisYear?: number | null;
   W: number;
   H: number;
   ml: number;
@@ -70,8 +83,12 @@ export function LinePointer({
   const ref = useRef<HTMLDivElement>(null);
   const [day, setDay] = useState<number | null>(null);
 
-  // SVG-space mappers (must match LineChart's own x()/y()).
-  const x = (d: number) => ml + ((d - 1) / 365) * iw;
+  // SVG-space mappers (must match LineChart's own x()/y()). `day` is a
+  // day-of-year on the AXIS calendar (366 days when the axis is a leap
+  // year). Each series is then read at the same calendar DATE in its own
+  // year, so hovering Mar 1 reads every year's Mar 1, leap or not.
+  const axisLen = axisYear != null ? daysInYear(axisYear) : 365;
+  const x = (d: number) => ml + ((d - 1) / axisLen) * iw;
   const y = (v: number) => mt + ih - (v / maxY) * ih;
 
   const track = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -80,9 +97,14 @@ export function LinePointer({
     const rect = el.getBoundingClientRect();
     // Pointer x → SVG viewBox x → day-of-year, clamped to the plot.
     const vx = ((e.clientX - rect.left) / rect.width) * W;
-    const d = Math.round(((vx - ml) / iw) * 365 + 1);
-    setDay(Math.max(1, Math.min(365, d)));
+    const d = Math.round(((vx - ml) / iw) * axisLen + 1);
+    setDay(Math.max(1, Math.min(axisLen, d)));
   };
+
+  // The hovered calendar date, and each series' own day-of-year for it.
+  const monthDay = day != null ? dayToMonthDay(day, axisYear) : null;
+  const dayIn = (s: PointerSeries) =>
+    monthDay ? dayOfYearFor(s.year, monthDay[0], monthDay[1]) : 0;
 
   const guideLeft = day != null ? (x(day) / W) * 100 : 0;
   // Keep the tooltip off the chart's edges so it doesn't clip.
@@ -96,7 +118,7 @@ export function LinePointer({
   const inRange =
     day == null
       ? []
-      : series.filter((s) => s.points.length > 0 && day <= s.points[s.points.length - 1][0]);
+      : series.filter((s) => s.points.length > 0 && dayIn(s) <= s.points[s.points.length - 1][0]);
 
   return (
     <div
@@ -123,19 +145,21 @@ export function LinePointer({
               style={{
                 ...dotStyle,
                 left: `${guideLeft}%`,
-                top: `${(y(valueAt(s.points, day)) / H) * 100}%`,
+                top: `${(y(valueAt(s.points, dayIn(s))) / H) * 100}%`,
                 background: s.color,
               }}
             />
           ))}
           <div style={{ ...tipStyle, left: `${tipLeft}%`, top: `${(mt / H) * 100}%` }}>
-            <div style={tipHeadStyle}>{dayToDate(day)}</div>
+            <div style={tipHeadStyle}>
+              {monthDay ? `${MONTH_ABBR[monthDay[0]]} ${monthDay[1]}` : ""}
+            </div>
             {inRange.map((s) => (
               <div key={s.label} style={tipRowStyle}>
                 <span style={{ ...swatchStyle, background: s.color }} />
                 <span style={tipLabelStyle}>{s.label}</span>
                 <span style={tipValStyle}>
-                  {Math.round(valueAt(s.points, day))}
+                  {Math.round(valueAt(s.points, dayIn(s)))}
                   {valueSuffix}
                 </span>
               </div>

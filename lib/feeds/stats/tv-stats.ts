@@ -23,14 +23,15 @@ import { getShowsWithEnrichment } from "../review-corpus";
 import {
   applyShowFilters,
   firstWatchesInYearByMode,
-  countsAsSeason,
+  compareWatchedDesc,
   hasReviewOverride,
   hasDatedWatch,
   isFirstWatch,
   makeShowReviewFilter,
+  showTypeLabel,
   summarizeShowsInFilter,
 } from "../serializd-utils";
-import type { Show, ShowFilters, TvSummary } from "../serializd-utils";
+import type { Review, Show, ShowFilters, TvSummary } from "../serializd-utils";
 import { modesForReview } from "../serializd-mode-counts.mjs";
 import { getEnrichedShows } from "../enrichment";
 import type { EnrichedShow } from "../enrichment";
@@ -78,25 +79,66 @@ import { sumMatrix, versus, one } from "./survival-helpers";
 import { hasActiveFilter } from "./filter-url-state";
 
 /**
- * A show's canonical rating for the analytics: the mean of its rated
- * SEASONS. Season ratings are the dense signal (231 ratings across 139
- * shows); a deliberate show-level rating is rare (~13 shows), and `mine`
- * (the most-recent review's rating) is a noisy, last-touched proxy. Falls
- * back to a show-level review rating, then `mine`, then null. Remapping
- * each show's `mine` to this value (in computeTvStats / connected-stats)
- * moves every tile that ranks on a rating onto the season signal at once.
- * A review pinned notASeason (overrides.json) isn't a season observation.
+ * True when a review is a SEASON observation for the analytics' season
+ * grain. Routed through `modesForReview`, the locked counting rule every
+ * per-mode number on /television uses, so the per-show ratings, the genre
+ * rows, and the season baseline they're compared against (the snapshot's
+ * season distribution) all share one definition:
+ *   • a Season review counts, unless it's pinned notASeason (overrides.json),
+ *     which makes it an episode;
+ *   • a Show review on a miniseries also counts, since a miniseries' one
+ *     season and the show are the same act of completion.
  */
-export function seasonRating(s: EnrichedShow): number | null {
-  const seasonRatings = (s.reviews || [])
-    .filter((r) => countsAsSeason(r) && r.rating != null)
+export function isSeasonObservation(
+  review: Review,
+  isMiniseries: boolean,
+): boolean {
+  return modesForReview(
+    review.level,
+    isMiniseries,
+    hasReviewOverride(review, "notASeason"),
+  ).includes("season");
+}
+
+/**
+ * A show's canonical rating for the analytics: the mean of its rated
+ * SEASONS (see `isSeasonObservation`). Season ratings are the dense signal;
+ * a deliberate show-level rating is rare, and `mine` (the most-recent
+ * review's rating) is a noisy, last-touched proxy. Remapping each show's
+ * `mine` to this value (in computeTvStats) moves every tile that ranks on a
+ * rating onto the season signal at once.
+ *
+ * `reviewMatches` is the active filter's per-review predicate. When given,
+ * ONLY the reviews inside the filter count: a show that survives
+ * `?watchedYear=2025` on one 2025 season is rated by that season, not by
+ * its 2023 and 2024 ones. Fallbacks, in order:
+ *   • unfiltered: a show-level review rating, then `mine`, then null;
+ *   • filtered: an in-filter show-level review rating, then the most
+ *     recently watched in-filter rated review of any level, then null.
+ *     `mine` is never used under a filter, because it can come from a
+ *     review outside it.
+ */
+export function seasonRating(
+  s: EnrichedShow,
+  reviewMatches?: (review: Review) => boolean,
+): number | null {
+  const reviews = reviewMatches
+    ? (s.reviews || []).filter(reviewMatches)
+    : s.reviews || [];
+  const seasonRatings = reviews
+    .filter((r) => isSeasonObservation(r, s.isMiniseries) && r.rating != null)
     .map((r) => r.rating as number);
   if (seasonRatings.length) {
     return seasonRatings.reduce((a, b) => a + b, 0) / seasonRatings.length;
   }
-  const showLevel = (s.reviews || []).find((r) => r.level === "show" && r.rating != null);
+  const showLevel = reviews.find((r) => r.level === "show" && r.rating != null);
   if (showLevel) return showLevel.rating as number;
-  return s.mine ?? null;
+  if (!reviewMatches) return s.mine ?? null;
+  // Filtered stand-in for `mine`: the latest in-filter rated review.
+  const latestRated = reviews
+    .filter((r) => r.rating != null)
+    .sort(compareWatchedDesc)[0];
+  return latestRated ? (latestRated.rating as number) : null;
 }
 
 const mineOf = (s: EnrichedShow) => s.mine ?? 0;
@@ -203,6 +245,30 @@ export function ratingByLevel(
     season: build(byLevel.season),
     episode: build(byLevel.episode),
   };
+}
+
+/**
+ * The rows behind “Genres vs. my baseline”: one row per rated SEASON
+ * observation, each inheriting its show's genres. Uses the same season
+ * definition (`isSeasonObservation`) and the same in-filter reviews as the
+ * baseline it's drawn against (the filtered summary's season
+ * distribution), so a genre's bar and the baseline are on one grain—under
+ * `?watchedYear=2025`, a show's 2023 seasons don't count toward its genres.
+ */
+export function tvGenreRows(
+  shows: Pick<EnrichedShow, "genres" | "reviews" | "isMiniseries">[],
+  reviewMatches?: (review: Review) => boolean,
+): { genres: string[]; rating: number }[] {
+  return shows.flatMap((s) =>
+    (s.reviews ?? [])
+      .filter(
+        (r) =>
+          isSeasonObservation(r, s.isMiniseries) &&
+          r.rating != null &&
+          (!reviewMatches || reviewMatches(r)),
+      )
+      .map((r) => ({ genres: s.genres ?? [], rating: r.rating as number })),
+  );
 }
 
 /** The full /television/stats view-model. */
@@ -316,12 +382,22 @@ function resolveTvCorpus(filters?: ShowFilters): TvCorpus {
  */
 export function computeTvStats(filters?: ShowFilters): TvStats {
   const { enrichedShows, snapShows, summary } = resolveTvCorpus(filters);
-  // Canonical rating = the season signal. Remapping `mine` to seasonRating
-  // here moves every analytical tile (genres, people, networks, provenance,
-  // world lean, diverging) AND the baseline onto season ratings at once,
-  // since they all read `mine`. The rating-distribution-by-level tile is
-  // unaffected — it reads the snapshot's per-level histograms, not `mine`.
-  const shows = enrichedShows.map((s) => ({ ...s, mine: seasonRating(s) }));
+  // Only the reviews inside the active filter count toward any rating or
+  // date below. With no filter active this is undefined, so every review
+  // counts and the unfiltered page reads exactly as before.
+  const filterActive = Boolean(filters && hasActiveFilter(filters));
+  const reviewMatchesFilters = makeShowReviewFilter(filters);
+  const ratingFilter = filterActive ? reviewMatchesFilters : undefined;
+  // Canonical rating = the season signal, from in-filter reviews only.
+  // Remapping `mine` to seasonRating here moves every analytical tile
+  // (genres, people, networks, conglomerates, provenance, world lean) onto
+  // season ratings at once, since they all read `mine`. The
+  // rating-distribution-by-level tile is unaffected — it reads the
+  // filtered summary's per-level histograms, not `mine`.
+  const shows = enrichedShows.map((s) => ({
+    ...s,
+    mine: seasonRating(s, ratingFilter),
+  }));
 
   // Corpus baseline = the mean canonical (season-derived) show rating, over
   // the ~139 rated shows. This is the diverging/contrast prior and the
@@ -352,7 +428,6 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   //   the active filters count, so a show surviving `?watchedYear=2025`
   //   on one review can't leak an out-of-filter 2023 review into the
   //   cadence charts.
-  const reviewMatchesFilters = makeShowReviewFilter(filters);
   const datesAtLevel = (level: "season" | "episode") =>
     snapShows.flatMap((s) =>
       (s.reviews || [])
@@ -414,11 +489,7 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   // on distinct titles and never display a baseline, so the grains don't
   // collide on screen.)
   const seasonMean = avgFromDist(byLevel.season);
-  const genreRows = shows.flatMap((s) =>
-    (s.reviews ?? [])
-      .filter((r) => countsAsSeason(r) && r.rating != null)
-      .map((r) => ({ genres: s.genres ?? [], rating: r.rating as number })),
-  );
+  const genreRows = tvGenreRows(shows, ratingFilter);
 
   const stats: Omit<TvStats, "collapse"> = {
     lifetime: {
@@ -474,9 +545,12 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
     ),
     worldLean: worldLean(shows),
     overlap: overlapCounts(shows),
+    // Type chart: the displayed label (`showTypeLabel`), so the owner's
+    // miniseries flag decides the Miniseries slice, not TMDB's type.
     types: rank(
       shows.reduce<Record<string, number>>((acc, s) => {
-        if (s.type) acc[s.type] = (acc[s.type] || 0) + 1;
+        const t = showTypeLabel(s.isMiniseries, s.type);
+        if (t) acc[t] = (acc[t] || 0) + 1;
         return acc;
       }, {}),
     ),

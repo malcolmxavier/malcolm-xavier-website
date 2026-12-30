@@ -34,6 +34,7 @@ import {
   showFacetDistributions,
   showEntityFacets,
   deriveAvailableNetworks,
+  typeLabelOfShow,
   type Show,
   type ShowFacet,
   type ShowFilters,
@@ -438,11 +439,13 @@ function networkDistribution(shows: Show[]): [string, number][] {
   );
 }
 
-/** [name, count] for TMDB series type across the corpus. */
+/** [name, count] for series type across the corpus. The type is the
+ *  displayed label (`typeLabelOfShow`), so the owner's miniseries flag
+ *  decides who lands on /television/type/miniseries, not TMDB's type. */
 function typeDistribution(shows: Show[]): [string, number][] {
   const counts = new Map<string, number>();
   for (const show of shows) {
-    const t = show.tmdb?.type;
+    const t = typeLabelOfShow(show);
     if (t) counts.set(t, (counts.get(t) ?? 0) + 1);
   }
   return [...counts.entries()].sort(
@@ -755,8 +758,8 @@ export function filmCollectionsOfFilm(
 
 // ── TV collections (curated franchise families → /television/collections) ──
 //
-// Fully curated (TV_FAMILY_BY_SHOW in stats/tv-franchise.ts) — TMDB has no
-// show-family signal. Because every member is hand-picked there's no padding
+// Curated (TV_FAMILY_BY_SHOW in stats/tv-franchise.ts, plus the one title
+// rule for "The Real Housewives of <City>") — TMDB has no show-family signal. Because every member is hand-picked there's no padding
 // noise, so the route floor is lower than film's (2 vs 3). The Bravo-verse
 // hierarchy (Bravo → Real Housewives / Vanderpump Rules) means a show counts
 // under BOTH its subcollection and its parent (familiesOfShow walks parents),
@@ -783,7 +786,7 @@ const tvShowTmdbId = (s: Show): number =>
 function tvFamilyCounts(shows: Show[]): Map<string, number> {
   const counts = new Map<string, number>();
   for (const s of shows) {
-    for (const key of familiesOfShow(tvShowTmdbId(s))) {
+    for (const key of familiesOfShow(tvShowTmdbId(s), s.name)) {
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
   }
@@ -816,7 +819,7 @@ export function indexableTvCollectionNames(shows: Show[]): string[] {
  *  set a TV collection route filters down to. A parent key returns the union
  *  of its subcollections (familiesOfShow includes ancestors). */
 export function showsInTvFamily(shows: Show[], key: string): Show[] {
-  return shows.filter((s) => familiesOfShow(tvShowTmdbId(s)).includes(key));
+  return shows.filter((s) => familiesOfShow(tvShowTmdbId(s), s.name).includes(key));
 }
 
 /**
@@ -833,7 +836,7 @@ export function showsInTvFamily(shows: Show[], key: string): Show[] {
 export function showsAttributedToTvFamily(shows: Show[], key: string): Show[] {
   const network = TV_FAMILIES[key]?.network;
   return shows.filter((s) => {
-    if (familiesOfShow(tvShowTmdbId(s)).includes(key)) return true;
+    if (familiesOfShow(tvShowTmdbId(s), s.name).includes(key)) return true;
     if (network && primaryNetwork(s.tmdb?.networks ?? []) === network) return true;
     return false;
   });

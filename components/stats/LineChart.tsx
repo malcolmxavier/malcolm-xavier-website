@@ -14,21 +14,34 @@ import type { CSSProperties } from "react";
 import { paletteColor } from "./palette";
 import { LegendSwatches } from "./Legend";
 import { LinePointer } from "./LinePointer";
+import {
+  daysInYear,
+  isLeapYear,
+  monthEndDays,
+  monthStartDays,
+} from "@/lib/feeds/stats/temporal";
 
-export type LineSeries = { label: string; points: [number, number][] };
+/** One line. `points` are [day-of-year, cumulative value]. `year` is the
+    calendar year the days belong to; when omitted it's read from a
+    four-digit `label` (the pace charts label each series by its year), and
+    a series with neither is treated as a common (365-day) year. */
+export type LineSeries = { label: string; points: [number, number][]; year?: number };
 
-const MONTH_STARTS = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
 const MONTH_INITIALS = "JFMAMJJASOND".split("");
 
-// Day-of-year of each month's final day, and full-ish month names — used
-// only by the visually-hidden data table below (the a11y-tree fallback).
-// A cumulative series is monotonic, so its value at each month-end is the
-// running pace, month by month.
-const MONTH_END_DAYS = [31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
+// Full-ish month names for the visually-hidden data table below (the
+// a11y-tree fallback). A cumulative series is monotonic, so its value at
+// each month-end is the running pace, month by month.
 const MONTH_NAMES = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
+
+/** The calendar year a series' days are counted in, or null if unknown. */
+function seriesYear(s: LineSeries): number | null {
+  if (s.year != null) return s.year;
+  return /^\d{4}$/.test(s.label) ? Number(s.label) : null;
+}
 
 /** Cumulative value of a series as of `day` — the last point on or before
     it (0 if the series hasn't started). Points are day-ascending, so we
@@ -69,7 +82,23 @@ export function LineChart({
   const iw = W - ml - mr;
   const ih = H - mt - mb;
   const maxY = Math.max(1, ...series.flatMap((s) => s.points.map((p) => p[1])));
-  const x = (d: number) => ml + ((d - 1) / 365) * iw;
+  // Leap years. Days are day-of-year, and a leap year has 366 of them
+  // (Mar 1 is day 61, not 60). Each line is drawn on its OWN year's
+  // length, so a given date sits at the same place across the plot for
+  // every year—Dec 31 always lands on the right edge. The month ticks
+  // follow the leap status of the years shown: a leap calendar when every
+  // year on the chart is a leap year (e.g. filtered to 2024), a common one
+  // otherwise. Mixed, the two calendars differ by under a pixel.
+  const years = series.map(seriesYear);
+  const allLeap = years.length > 0 && years.every((yr) => yr != null && isLeapYear(yr));
+  const axisYear = allLeap ? (years[0] as number) : null;
+  const axisLen = allLeap ? 366 : 365;
+  const xFrac = (d: number, len: number) => ml + ((d - 1) / len) * iw;
+  const xOf = (s: LineSeries) => {
+    const yr = seriesYear(s);
+    const len = yr != null ? daysInYear(yr) : 365;
+    return (d: number) => xFrac(d, len);
+  };
   const y = (v: number) => mt + ih - (v / maxY) * ih;
 
   return (
@@ -88,8 +117,8 @@ export function LineChart({
         shapeRendering="geometricPrecision"
       >
         {/* Month gridlines + axis labels. */}
-        {MONTH_STARTS.map((d, i) => {
-          const px = x(d);
+        {monthStartDays(axisYear).map((d, i) => {
+          const px = xFrac(d, axisLen);
           return (
             <g key={i}>
               <line
@@ -118,7 +147,9 @@ export function LineChart({
             for the jagged "pixelated" look — without smoothing away the
             cadence (flat = quiet, steep = a binge). Slightly thinner than
             before so overlapping years read as distinct lines. */}
-        {series.map((s, i) => (
+        {series.map((s, i) => {
+          const x = xOf(s);
+          return (
           <polyline
             key={s.label}
             points={s.points.map((p) => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ")}
@@ -128,14 +159,17 @@ export function LineChart({
             strokeLinejoin="round"
             strokeLinecap="round"
           />
-        ))}
+          );
+        })}
       </svg>
         <LinePointer
           series={series.map((s, i) => ({
             label: s.label,
             points: s.points,
+            year: seriesYear(s),
             color: colorAt(i),
           }))}
+          axisYear={axisYear}
           W={W}
           H={H}
           ml={ml}
@@ -176,7 +210,10 @@ export function LineChart({
           {series.map((s) => (
             <tr key={s.label}>
               <th scope="row">{s.label}</th>
-              {MONTH_END_DAYS.map((day, i) => (
+              {/* Month-ends in this series' own year, so a leap year's
+                  Feb column includes Feb 29 and every later column ends
+                  on the real last day of its month. */}
+              {monthEndDays(seriesYear(s)).map((day, i) => (
                 <td key={i}>
                   {Math.round(cumulativeAtDay(s.points, day))}
                   {valueSuffix}

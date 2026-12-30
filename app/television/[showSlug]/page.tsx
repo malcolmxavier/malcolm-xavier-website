@@ -68,6 +68,7 @@ import {
   seasonNumberForReview,
   showFacetValues,
   slugifyGenre,
+  typeLabelOfShow,
   type CompletedCard,
   type InProgressCard as InProgressCardType,
   type Review,
@@ -315,7 +316,8 @@ export default async function TelevisionDetailPage({
   // episode-only show (e.g. a Talk Show logged per-episode) would land an empty
   // type grid, so its Type row is omitted rather than linking to nothing.
   const primaryNet = primaryNetwork(show.tmdb?.networks ?? []);
-  const showType = show.tmdb?.type ?? null;
+  // The displayed type: the owner's miniseries flag wins over TMDB's.
+  const showType = typeLabelOfShow(show);
   const showHasCard = showReviews.length > 0 || seasonReviewsByNum.size > 0;
   const allCreditRows: {
     label: string;
@@ -530,7 +532,7 @@ export default async function TelevisionDetailPage({
               <Display size="h1-compact">{show.name}</Display>
               <p style={metadataLineStyle}>
                 {show.premiereYear || ""}
-                {show.tmdb?.type ? ` · ${show.tmdb.type}` : ""}
+                {showType ? ` · ${showType}` : ""}
                 {show.tmdb?.status ? ` · ${show.tmdb.status}` : ""}
                 {show.tmdb?.networks && show.tmdb.networks.length > 0
                   ? ` · ${primaryNetwork(show.tmdb.networks)}`

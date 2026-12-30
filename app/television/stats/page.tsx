@@ -53,9 +53,11 @@ import {
 } from "@/lib/feeds/stats/filter-url-state";
 import type { Contrast } from "@/lib/feeds/stats/shrinkage";
 import { slugifyEntity } from "@/lib/feeds/slug";
+import { partialWatchedYears, watchedRangeLabel } from "@/lib/feeds/watched-range";
 import {
   buildCompletedCards,
   parseShowFilters,
+  typeLabelOfShow,
   type ShowFilters,
 } from "@/lib/feeds/serializd-utils";
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
@@ -159,13 +161,9 @@ const tvTileLabel = (id: string) => TV_TILE_LABELS[id] ?? id;
  * the title never claims a lifetime the numbers under it don't cover.
  */
 function corpusTileTitle(filters: ShowFilters): string {
-  if (filters.watchedWindow === "12mo") return "Past 12 months";
-  const years = [...(filters.watchedYears ?? [])].sort((a, b) => a - b).map(String);
-  if (years.length === 0) return "Lifetime";
-  if (years.length === 1) return years[0];
-  if (years.length === 2) return `${years[0]} and ${years[1]}`;
-  // Three or more: the Oxford-comma list the rest of the site uses.
-  return `${years.slice(0, -1).join(", ")}, and ${years[years.length - 1]}`;
+  // Shared wording (lib/feeds/watched-range.ts), so the facet ledes name
+  // the same filter the same way.
+  return watchedRangeLabel(filters) ?? "Lifetime";
 }
 
 /**
@@ -193,6 +191,9 @@ export default async function TelevisionStatsPage({
   // state drops the JSON-LD, mirroring the films dashboard).
   const sp = await searchParams;
   const filters = parseShowFilters(sp);
+  // Past years the date filter only partly covers (the 12-month window's
+  // first year): the typical-year lines never treat them as full years.
+  const partialYears = partialWatchedYears(filters);
   const filtered = hasActiveFilter(filters);
   const s = computeTvStats(filters);
 
@@ -314,7 +315,7 @@ export default async function TelevisionStatsPage({
   // empty grid; those slices stay non-links (see the tile note).
   const cardTypes = new Set(
     buildCompletedCards(shows)
-      .map((c) => c.show.tmdb?.type)
+      .map((c) => typeLabelOfShow(c.show))
       .filter((t): t is string => Boolean(t)),
   );
   // Type additionally gates on cardTypes (an episode-only type lands an empty
@@ -701,6 +702,7 @@ export default async function TelevisionStatsPage({
                 data={s.temporal.seasonMonthMatrix}
                 ariaLabel="First season-watches by month, stacked by year"
                 averageLine="month"
+                partialYears={partialYears}
                 segmentHref={watchedYearHref}
               />
             </Tile>
@@ -710,6 +712,7 @@ export default async function TelevisionStatsPage({
                 data={s.temporal.seasonWeekdayMatrix}
                 ariaLabel="First season-watches by weekday, stacked by year"
                 averageLine="weekday"
+                partialYears={partialYears}
                 segmentHref={watchedYearHref}
               />
             </Tile>
@@ -771,8 +774,12 @@ function LifetimeLevels({
           <span style={levelLabelStyle}>{l.label}</span>
           <span style={levelNumStyle}>{l.n.toLocaleString()}</span>
           {/* The level label already says "ratings," so the sub-line just
-              carries the average — the big number above is the count. */}
-          <span style={levelSubStyle}>{l.avg.toFixed(2)}★ avg</span>
+              carries the average — the big number above is the count. A
+              level with no ratings in scope has no average, so the sub-line
+              is left out rather than reading “0.00★ avg”. */}
+          {l.n > 0 ? (
+            <span style={levelSubStyle}>{l.avg.toFixed(2)}★ avg</span>
+          ) : null}
         </div>
       ))}
     </div>

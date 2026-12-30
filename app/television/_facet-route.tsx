@@ -33,15 +33,18 @@ import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { hybridMatchIds } from "@/lib/feeds/fuzzy-search";
 import {
   applyCompletedCardFilters,
+  applyShowFilters,
   asString,
   buildCompletedCards,
   deriveAvailableTypes,
   paginate,
   parseShowFilters,
   parseShowSort,
+  watchedDateFilters,
   type ShowFilters,
 } from "@/lib/feeds/serializd-utils";
 import { slugifyEntity } from "@/lib/feeds/slug";
+import { watchedRangePhrase } from "@/lib/feeds/watched-range";
 import { buildOriginHref } from "@/lib/feeds/origin-href";
 import {
   curatedShowEntityFacets,
@@ -119,6 +122,50 @@ type Copy = {
 const FULL_HIERARCHY =
   "Open any card for the full hierarchy—show review, season notes, and episode-by-episode where they exist.";
 
+/**
+ * The hero lede's opening sentence plus the hierarchy note.
+ *
+ * `range` is the active watched-date filter's phrase (“in 2026”, “in 2025
+ * and 2026”, “in the past 12 months”; see lib/feeds/watched-range.ts), or
+ * null with no date filter. Null keeps the lifetime wording exactly as it
+ * was. With a phrase, `count` is the number of shows with at least one
+ * review inside that range, and the sentence names the range in place of
+ * “on Serializd”, so the lede describes the grid under it rather than my
+ * whole history. Under a filter the count can be 1, so the noun agrees.
+ */
+function ledeFor(
+  facet: TvRouteFacet,
+  name: string,
+  count: number,
+  range: string | null,
+): string {
+  const shows = range && count === 1 ? "show" : "shows";
+  const titles = range && count === 1 ? "title" : "titles";
+  const lifetime = (sentence: string) => `${sentence} ${FULL_HIERARCHY}`;
+  switch (facet) {
+    case "creators":
+      return lifetime(`I’ve logged ${count} ${shows} created by ${name}${range ? ` ${range}` : ""}.`);
+    case "actors":
+      return lifetime(`I’ve logged ${count} ${shows} starring ${name}${range ? ` ${range}` : ""}.`);
+    case "networks":
+      return lifetime(`I’ve logged ${count} ${shows} on ${name}${range ? ` ${range}` : ""}.`);
+    case "languages":
+      return lifetime(`I’ve logged ${count} ${name}-language ${shows} ${range ?? "on Serializd"}.`);
+    case "countries":
+      return lifetime(`I’ve logged ${count} ${shows} from ${name} ${range ?? "on Serializd"}.`);
+    case "types":
+      return lifetime(`I’ve logged ${count} ${name.toLowerCase()} ${titles} ${range ?? "on Serializd"}.`);
+    case "decades":
+      // “…shows that premiered in the 2010s in 2026” stacks two “in”
+      // phrases, so the range moves up beside the verb instead.
+      return lifetime(
+        range
+          ? `I’ve logged ${count} ${shows} ${range} that premiered in the ${name}.`
+          : `I’ve logged ${count} shows that premiered in the ${name}.`,
+      );
+  }
+}
+
 function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
   const desc = (lead: string) =>
     `${lead} rated and reviewed at the show, season, and episode level—logged on Serializd. Every card links to its full review hierarchy.`;
@@ -127,7 +174,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · Created by ${name}`,
         display: `Every ${name} show I've logged.`,
-        lede: `I've logged ${count} shows created by ${name}. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `TV Shows Created by ${name}`,
         metaDesc: desc(`${count} TV shows created by ${name},`),
         breadcrumb: name,
@@ -138,7 +185,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · ${name}`,
         display: `Every ${name} show I've logged.`,
-        lede: `I've logged ${count} shows starring ${name}. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `${name} TV Reviews`,
         metaDesc: desc(`${count} TV shows starring ${name},`),
         breadcrumb: name,
@@ -149,7 +196,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · ${name}`,
         display: `Everything ${name} I've logged.`,
-        lede: `I've logged ${count} shows on ${name}. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `${name} TV Reviews`,
         metaDesc: desc(`${count} TV shows on ${name},`),
         breadcrumb: name,
@@ -160,7 +207,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · ${name}-language`,
         display: `Every ${name}-language show, every level, every review.`,
-        lede: `I've logged ${count} ${name}-language shows on Serializd. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `${name}-Language TV Reviews`,
         metaDesc: desc(`${count} ${name}-language TV shows,`),
         breadcrumb: `${name}-language`,
@@ -171,7 +218,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · ${name}`,
         display: `Every show I've logged from ${name}.`,
-        lede: `I've logged ${count} shows from ${name} on Serializd. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `TV Shows from ${name}`,
         metaDesc: desc(`${count} TV shows from ${name},`),
         breadcrumb: name,
@@ -183,7 +230,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · ${name}`,
         display: `Every ${lower} title I've logged.`,
-        lede: `I've logged ${count} ${lower} titles on Serializd. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `${name} TV Reviews`,
         metaDesc: desc(`${count} ${lower} TV titles,`),
         breadcrumb: name,
@@ -195,7 +242,7 @@ function buildCopy(facet: TvRouteFacet, name: string, count: number): Copy {
       return {
         kicker: `Television · The ${name}`,
         display: `Every show I've logged from the ${name}.`,
-        lede: `I've logged ${count} shows that premiered in the ${name}. ${FULL_HIERARCHY}`,
+        lede: ledeFor(facet, name, count, null),
         metaTitle: `${name} TV Reviews`,
         metaDesc: desc(`${count} TV shows from the ${name},`),
         breadcrumb: `The ${name}`,
@@ -337,7 +384,28 @@ export async function TvFacetPage(
     show: { ...c.show, enrichment: undefined },
   }));
 
-  const copy = buildCopy(facet, name, count);
+  // Under a watched-date filter the lede counts what the filter covers:
+  // the facet's shows with at least one review inside the range (any
+  // level), rather than the lifetime count, which would describe a grid
+  // that isn't on the page. Only the date dimensions narrow it—the
+  // sentence names a slice of time, not every other active filter.
+  // Metadata keeps the lifetime copy (filtered pages are noindex anyway).
+  const baseCopy = buildCopy(facet, name, count);
+  const range = watchedRangePhrase(filters);
+  const copy = range
+    ? {
+        ...baseCopy,
+        lede: ledeFor(
+          facet,
+          name,
+          applyShowFilters(shows, {
+            ...watchedDateFilters(filters),
+            [pinKey]: [pinValue],
+          }).length,
+          range,
+        ),
+      }
+    : baseCopy;
   const detailUrl = `${SITE_URL}/television/${basePath}/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",

@@ -340,6 +340,40 @@ describe("tv collections — curated hierarchy + derived parent membership", () 
   });
 });
 
+// ─── The Real Housewives name rule ───────────────────────────────
+// A show titled "The Real Housewives of <City>" joins the RH family (and so
+// Bravo) with no hand-entered id; spinoffs and crossovers that don't follow
+// that exact pattern stay out. Fictional ids and cities.
+function mkNamedShow(tmdbId: number, name: string): Show {
+  return { ...mkColShow(tmdbId), name } as Show;
+}
+
+describe("tv collections — Real Housewives name rule", () => {
+  const shows = [
+    mkNamedShow(900001, "The Real Housewives of Port Calloway"),
+    mkNamedShow(900002, "The Real Housewives of Fernhill"),
+    mkNamedShow(900003, "The Real Housewives Ultimate Girls Trip"),
+    mkNamedShow(900004, "Wife Swap: The Real Housewives Edition"),
+    mkNamedShow(900005, "The Real Housewives of Port Calloway: Gemma's Big Day"),
+  ];
+  const rhIds = () => showsInTvFamily(shows, "real-housewives").map((s) => s.id);
+
+  it("admits a new city by name, and so the Bravo parent", () => {
+    expect(rhIds()).toEqual(["tmdb-tv-900001", "tmdb-tv-900002"]);
+    expect(showsInTvFamily(shows, "bravo").map((s) => s.id)).toContain("tmdb-tv-900002");
+  });
+
+  it("keeps spinoffs, crossovers, and subtitled specials out", () => {
+    expect(rhIds()).not.toContain("tmdb-tv-900003");
+    expect(rhIds()).not.toContain("tmdb-tv-900004");
+    expect(rhIds()).not.toContain("tmdb-tv-900005");
+  });
+
+  it("still honours an explicit id with no name", () => {
+    expect(showsInTvFamily([mkColShow(17380)], "real-housewives")).toHaveLength(1);
+  });
+});
+
 describe("tv collections — route floor (≥2) excludes thin families", () => {
   // Only one Real Housewives show logged: the family (and, alone, Bravo)
   // falls below the floor.

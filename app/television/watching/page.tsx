@@ -37,6 +37,7 @@ import {
 import {
   buildCompletedCards,
   buildInProgressCards,
+  compareInProgressDesc,
 } from "@/lib/feeds/serializd-utils";
 import { ClusterGridNav } from "@/components/feeds/ClusterGridNav";
 import { ScrollRestoration } from "@/components/feeds/useScrollRestoration";
@@ -97,14 +98,10 @@ export default function WatchingPage() {
   const cards = buildInProgressCards(shows).filter(
     (c) => !exclusions.has(c.show.serializdShowId),
   );
-  // Sort by most-recent activity within the in-progress slice so
-  // the freshest watches surface first. Reuses each card's
-  // episodeReviews[0] (newest) as the sort key.
-  cards.sort((a, b) => {
-    const aDate = a.episodeReviews[0]?.reviewDate ?? "";
-    const bDate = b.episodeReviews[0]?.reviewDate ?? "";
-    return bDate.localeCompare(aDate);
-  });
+  // Sort by when I last WATCHED each season (not when I wrote the
+  // episode up), so the freshest viewing surfaces first. Same
+  // comparator as the landing's “Now” strip, so the two agree.
+  cards.sort(compareInProgressDesc);
 
   // CollectionPage + BreadcrumbList JSON-LD. Same posture as
   // /television's listing JSON-LD but scoped to the watching

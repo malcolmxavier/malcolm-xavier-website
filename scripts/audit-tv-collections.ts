@@ -23,8 +23,9 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import {
   TV_FAMILY_BY_SHOW,
+  familiesByName,
   tvFamilyName,
-} from "../lib/feeds/stats/tv-franchise";
+} from "../lib/feeds/stats/tv-franchise.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const snapshotPath = resolve(
@@ -46,7 +47,12 @@ const shows = snapshot.shows;
 const tmdbId = (s: SnapshotShow): number =>
   s.tmdb?.id ?? Number(String(s.id).replace("tmdb-tv-", ""));
 
-const curatedIds = new Set(Object.keys(TV_FAMILY_BY_SHOW).map(Number));
+// A show's direct families: its hand-entered ids plus any title rule (a
+// new "The Real Housewives of <City>" joins without an id, so it must not
+// be reported as uncurated).
+const directFamilies = (s: SnapshotShow): string[] => [
+  ...new Set([...(TV_FAMILY_BY_SHOW[tmdbId(s)] ?? []), ...familiesByName(s.name)]),
+];
 
 // ── Title-pattern keys (conservative) ─────────────────────────────
 // Strip a leading article, then take the pre-colon/dash segment. This is
@@ -86,14 +92,14 @@ function stems(name: string): string[] {
   return [...out];
 }
 
-const curated = shows.filter((s) => curatedIds.has(tmdbId(s)));
-const uncurated = shows.filter((s) => !curatedIds.has(tmdbId(s)));
+const curated = shows.filter((s) => directFamilies(s).length > 0);
+const uncurated = shows.filter((s) => directFamilies(s).length === 0);
 
 // Map each curated show's stems → its family name(s), so an uncurated show
 // sharing a stem can be attributed to the likely family.
 const stemToFamily = new Map<string, Set<string>>();
 for (const s of curated) {
-  const fams = (TV_FAMILY_BY_SHOW[tmdbId(s)] ?? []).map(tvFamilyName);
+  const fams = directFamilies(s).map(tvFamilyName);
   for (const stem of stems(s.name)) {
     if (!stemToFamily.has(stem)) stemToFamily.set(stem, new Set());
     for (const f of fams) stemToFamily.get(stem)!.add(f);

@@ -330,16 +330,27 @@ export default async function ConnectedStatsPage({
                     span={12}
                     note="My full film corpus against my rated TV seasons (the primary unit of television ratings)."
                   >
+                    {/* An average over nothing is not 0.00★: a side with no
+                        ratings in scope drops its average, and the gap needs
+                        both sides. */}
                     <Bigs
                       items={[
                         { n: s.headToHead.filmsLogged.toLocaleString(), label: "films logged" },
                         { n: s.headToHead.seasonsLogged.toLocaleString(), label: "seasons rated" },
-                        { n: `${s.headToHead.filmAvg.toFixed(2)}★`, label: "film average" },
-                        { n: `${s.headToHead.seasonAvg.toFixed(2)}★`, label: "season average" },
-                        {
-                          n: `${signed(s.headToHead.seasonMinusFilm)}★`,
-                          label: "TV vs. film gap",
-                        },
+                        ...(s.headToHead.filmsRated > 0
+                          ? [{ n: `${s.headToHead.filmAvg.toFixed(2)}★`, label: "film average" }]
+                          : []),
+                        ...(s.headToHead.seasonsLogged > 0
+                          ? [{ n: `${s.headToHead.seasonAvg.toFixed(2)}★`, label: "season average" }]
+                          : []),
+                        ...(s.headToHead.filmsRated > 0 && s.headToHead.seasonsLogged > 0
+                          ? [
+                              {
+                                n: `${signed(s.headToHead.seasonMinusFilm)}★`,
+                                label: "TV vs. film gap",
+                              },
+                            ]
+                          : []),
                       ]}
                     />
                   </Tile>

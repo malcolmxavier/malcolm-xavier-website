@@ -17,6 +17,62 @@ export function dayOfYear(iso: string): number {
   return Math.floor((day - start) / 86_400_000) + 1;
 }
 
+/** True for a Gregorian leap year (366 days, a Feb 29). */
+export function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+/** 365, or 366 in a leap year. */
+export function daysInYear(year: number): number {
+  return isLeapYear(year) ? 366 : 365;
+}
+
+/** Length of each month (Jan-first) in a given year—February is 29 in a
+ *  leap year. A year that isn't known (null) reads as a common year. */
+export function monthLengths(year: number | null): number[] {
+  const feb = year != null && isLeapYear(year) ? 29 : 28;
+  return [31, feb, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+}
+
+/** Day-of-year (1-based) of the FIRST day of each month in a year. In a
+ *  leap year every month from March on starts a day later (Mar 1 = 61). */
+export function monthStartDays(year: number | null): number[] {
+  const out: number[] = [];
+  let d = 1;
+  for (const len of monthLengths(year)) {
+    out.push(d);
+    d += len;
+  }
+  return out;
+}
+
+/** Day-of-year of the LAST day of each month in a year (Dec = 365 or 366). */
+export function monthEndDays(year: number | null): number[] {
+  const out: number[] = [];
+  let d = 0;
+  for (const len of monthLengths(year)) {
+    d += len;
+    out.push(d);
+  }
+  return out;
+}
+
+/**
+ * Day-of-year for a calendar date in `year` (monthIndex 0-based). A Feb 29
+ * asked of a common year clamps to Feb 28, so a leap-year reading maps onto
+ * the nearest real day of a common year rather than spilling into March.
+ */
+export function dayOfYearFor(
+  year: number | null,
+  monthIndex: number,
+  dayOfMonth: number,
+): number {
+  const lens = monthLengths(year);
+  const m = Math.max(0, Math.min(11, monthIndex));
+  const d = Math.max(1, Math.min(lens[m], dayOfMonth));
+  return monthStartDays(year)[m] + d - 1;
+}
+
 /** UTC year of an ISO date. */
 export function yearOf(iso: string): number {
   return new Date(iso).getUTCFullYear();

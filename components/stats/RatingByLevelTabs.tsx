@@ -89,11 +89,19 @@ export function RatingByLevelTabs({
           }
         />
         <p style={noteStyle}>
-          {LABELS[active]}: avg{" "}
-          <strong style={{ color: "var(--text-heading)" }}>
-            {d.avg.toFixed(2)}★
-          </strong>{" "}
-          across {d.n.toLocaleString()} rated reviews.
+          {/* No rated reviews at this level → no average (not “0.00★”). */}
+          {d.n > 0 ? (
+            <>
+              {LABELS[active]}: avg{" "}
+              <strong style={{ color: "var(--text-heading)" }}>
+                {d.avg.toFixed(2)}★
+              </strong>{" "}
+              across {d.n.toLocaleString()} rated{" "}
+              {d.n === 1 ? "review" : "reviews"}.
+            </>
+          ) : (
+            <>{LABELS[active]}: no rated reviews.</>
+          )}
           {ratingHrefs && !levelHrefs ? (
             <>
               {" "}

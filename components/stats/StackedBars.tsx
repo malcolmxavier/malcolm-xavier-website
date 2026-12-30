@@ -32,14 +32,22 @@ type AverageLine = { points: [number, number][]; values: number[]; caption: stri
  * PAST years (≥ 50% of the busiest past year) set the baseline; the
  * current year folds in only for already-elapsed columns, so in-progress
  * months don't read as a dip. Returns null if there's nothing to average.
+ *
+ * `partialYears` are past years the active filter covers only in part—the
+ * rolling 12-month window reaches back into last year by a few days or
+ * weeks, so that year's handful of watches is a sliver, not a year. Those
+ * years can never count as full. When no full past year is left in scope,
+ * there is no typical year to draw and this returns null (no line, no
+ * caption), rather than averaging a sliver into a near-zero line.
  */
-function typicalYearLine(
+export function typicalYearLine(
   cats: string[],
   segments: string[],
   matrix: number[][],
   kind: "weekday" | "month",
   yOf: (v: number) => number,
   xOf: (ci: number) => number,
+  partialYears: number[] = [],
 ): AverageLine | null {
   const years = segments.map(Number);
   if (years.some((y) => !Number.isFinite(y))) return null;
@@ -57,10 +65,18 @@ function typicalYearLine(
   const yearTotals = years.map((_y, yi) =>
     cats.reduce((s, _c, ci) => s + matrix[ci][yi], 0),
   );
-  const pastIdx = years.map((y, i) => (y < curYear ? i : -1)).filter((i) => i >= 0);
+  // Past years the filter covers in full. A partly covered year isn't a
+  // candidate at all—not even as a "thin" year—because it was never a
+  // whole year of viewing to begin with.
+  const partial = new Set(partialYears);
+  const pastIdx = years
+    .map((y, i) => (y < curYear && !partial.has(y) ? i : -1))
+    .filter((i) => i >= 0);
+  if (!pastIdx.length) return null;
   const refTotal = Math.max(1, ...pastIdx.map((i) => yearTotals[i]));
-  let fullIdx = pastIdx.filter((i) => yearTotals[i] >= 0.5 * refTotal);
-  if (!fullIdx.length) fullIdx = pastIdx.length ? pastIdx : years.map((_y, i) => i);
+  const fullIdx = pastIdx.filter((i) => yearTotals[i] >= 0.5 * refTotal);
+  // Every covered past year empty (refTotal floored at 1): nothing to average.
+  if (!fullIdx.length) return null;
   const typicalTotal =
     fullIdx.reduce((s, i) => s + yearTotals[i], 0) / fullIdx.length;
   const curIdx = years.findIndex((y) => y === curYear);
@@ -104,6 +120,7 @@ export function StackedBars({
   ariaLabel,
   /** Draw the typical-year reference line (temporal tiles only). */
   averageLine,
+  partialYears,
   /** Per-segment colours; defaults to the categorical palette. The
       Connected page passes the film/TV brand hues so its Film-vs-TV
       series match the dumbbell rather than reading as arbitrary categories. */
@@ -117,6 +134,10 @@ export function StackedBars({
   data: StackedMatrix;
   ariaLabel: string;
   averageLine?: "weekday" | "month";
+  /** Past years the active filter covers only in part (the rolling
+      12-month window's first year). They never count as full years for
+      the typical-year line. See `partialWatchedYears`. */
+  partialYears?: number[];
   colors?: string[];
   segmentHref?: (segment: string, index: number) => string | undefined;
 }) {
@@ -149,7 +170,7 @@ export function StackedBars({
   const colCenter = (ci: number) => ml + ci * gap + gap / 2;
 
   const avg = averageLine
-    ? typicalYearLine(cats, segments, matrix, averageLine, y, colCenter)
+    ? typicalYearLine(cats, segments, matrix, averageLine, y, colCenter, partialYears)
     : null;
   const linePoints = avg
     ? avg.points.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")

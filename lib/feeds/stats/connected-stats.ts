@@ -80,6 +80,9 @@ const mineOf = (x: Titled) => x.mine ?? 0;
 /** Film-vs-season head-to-head: counts + averages + the delta. */
 export type HeadToHead = {
   filmsLogged: number;
+  /** Films carrying a rating—the set `filmAvg` is taken over. Zero means
+      there is no film average to show (the 0 in `filmAvg` is a placeholder). */
+  filmsRated: number;
   seasonsLogged: number;
   filmAvg: number;
   seasonAvg: number;
@@ -361,9 +364,10 @@ export function computeConnectedStats(filters?: ConnectedFilters): ConnectedStat
   // vs. rated seasons. Season avg + rated-season count come from the
   // snapshot's per-level distribution.
   const snapFilms = corpus.snapFilms;
-  const filmAvg = meanOf(
-    snapFilms.map((f) => f.primaryRating).filter((r): r is number => r != null),
-  );
+  const filmRatings = snapFilms
+    .map((f) => f.primaryRating)
+    .filter((r): r is number => r != null);
+  const filmAvg = meanOf(filmRatings);
   const seasonDist = summary.ratingDistributionByLevel.season;
   const seasonsLogged = Object.values(seasonDist).reduce((a, b) => a + b, 0);
   const seasonAvg = avgFromDist(seasonDist);
@@ -402,6 +406,7 @@ export function computeConnectedStats(filters?: ConnectedFilters): ConnectedStat
   const stats: Omit<ConnectedStats, "collapse"> = {
     headToHead: {
       filmsLogged: snapFilms.length,
+      filmsRated: filmRatings.length,
       seasonsLogged,
       filmAvg,
       seasonAvg,

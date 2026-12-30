@@ -16,7 +16,9 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCompletedCardFilters,
+  cardInScope,
   firstWatchesInYearByMode,
+  showTypeLabel,
   parseShowFilters,
   rewatchesInYearByMode,
   summarizeShowsInFilter,
@@ -31,6 +33,9 @@ function makeCard(
   id: string,
   networks: string[],
   type: string,
+  // The owner's miniseries flag. Defaults the way the snapshot writer
+  // does with no override: true exactly when TMDB says "Miniseries".
+  isMiniseries: boolean = type === "Miniseries",
 ): CompletedCard {
   const review = {
     id: 1,
@@ -44,6 +49,7 @@ function makeCard(
     name: id,
     premiereYear: 2020,
     reviews: [review],
+    isMiniseries,
     tmdb: { networks, type, genres: [] },
   } as unknown as Show;
   return { show, review, cardKind: "show", seasonNumber: null };
@@ -97,6 +103,19 @@ describe("applyCompletedCardFilters — type", () => {
       types: ["Miniseries", "Reality"],
     });
     expect(result.map((c) => c.show.id).sort()).toEqual(["a", "c"]);
+  });
+
+  it("filters on the displayed type, so the owner's miniseries flag wins", () => {
+    const cards = [
+      // TMDB Scripted, flagged a miniseries → filed under Miniseries.
+      makeCard("flagged-true", ["HBO"], "Scripted", true),
+      // TMDB Miniseries, flagged not one → filed under Scripted.
+      makeCard("flagged-false", ["HBO"], "Miniseries", false),
+    ];
+    const mini = applyCompletedCardFilters(cards, { types: ["Miniseries"] });
+    expect(mini.map((c) => c.show.id)).toEqual(["flagged-true"]);
+    const scripted = applyCompletedCardFilters(cards, { types: ["Scripted"] });
+    expect(scripted.map((c) => c.show.id)).toEqual(["flagged-false"]);
   });
 });
 
@@ -285,5 +304,92 @@ describe("applyCompletedCardFilters — default sort follows watchedDate", () =>
     ];
     const ids = applyCompletedCardFilters(tied, {}, "latest-activity-desc").map((c) => c.show.id);
     expect(ids).toEqual(["written-second", "written-first"]);
+  });
+});
+
+// ─── Card-kind scope follows the counting rule ───────────────────
+// The grid's Shows / Seasons scope routes each card through
+// modesForReview, so its counts match the Seasons and Shows numbers
+// elsewhere: a miniseries card is in both scopes, a notASeason card in
+// neither (it still shows in "All"). Fictional shows.
+
+function scopeCard(
+  level: "show" | "season",
+  isMiniseries: boolean,
+  notASeason = false,
+): CompletedCard {
+  const review = {
+    id: 1,
+    level,
+    rating: 4,
+    reviewText: "Prose.",
+    reviewDate: "2026-01-01",
+    watchedDate: "2026-01-01",
+    ...(notASeason ? { overrides: { notASeason: true } } : {}),
+  } as unknown as Review;
+  const show = {
+    id: "the-quiet-meridian",
+    name: "The Quiet Meridian",
+    premiereYear: 2024,
+    reviews: [review],
+    isMiniseries,
+    tmdb: { networks: [], type: isMiniseries ? "Miniseries" : "Scripted", genres: [] },
+  } as unknown as Show;
+  return { show, review, cardKind: level, seasonNumber: level === "season" ? 1 : null };
+}
+
+describe("cardInScope — Shows / Seasons scope", () => {
+  it("puts an ordinary show card under Shows only, a season card under Seasons only", () => {
+    expect(cardInScope(scopeCard("show", false), "show")).toBe(true);
+    expect(cardInScope(scopeCard("show", false), "season")).toBe(false);
+    expect(cardInScope(scopeCard("season", false), "season")).toBe(true);
+    expect(cardInScope(scopeCard("season", false), "show")).toBe(false);
+  });
+
+  it("puts a miniseries card in both scopes", () => {
+    expect(cardInScope(scopeCard("show", true), "season")).toBe(true);
+    expect(cardInScope(scopeCard("season", true), "show")).toBe(true);
+  });
+
+  it("keeps a notASeason card out of both scopes but in the unscoped grid", () => {
+    const specials = scopeCard("season", false, true);
+    expect(cardInScope(specials, "season")).toBe(false);
+    expect(cardInScope(specials, "show")).toBe(false);
+    expect(applyCompletedCardFilters([specials], {})).toHaveLength(1);
+    expect(applyCompletedCardFilters([specials], { cardKind: "season" })).toHaveLength(0);
+  });
+
+  it("drives the grid's cardKind filter", () => {
+    const cards = [
+      scopeCard("show", false),
+      scopeCard("season", false),
+      scopeCard("show", true),
+      scopeCard("season", true),
+      scopeCard("season", false, true),
+    ];
+    expect(applyCompletedCardFilters(cards, { cardKind: "season" })).toHaveLength(3);
+    expect(applyCompletedCardFilters(cards, { cardKind: "show" })).toHaveLength(3);
+    expect(applyCompletedCardFilters(cards, {})).toHaveLength(5);
+  });
+});
+
+// ─── The displayed series type ────────────────────────────────────
+
+describe("showTypeLabel — the owner's miniseries flag wins", () => {
+  it("labels a flagged show Miniseries whatever TMDB says", () => {
+    expect(showTypeLabel(true, "Scripted")).toBe("Miniseries");
+    expect(showTypeLabel(true, "Miniseries")).toBe("Miniseries");
+    expect(showTypeLabel(true, null)).toBe("Miniseries");
+  });
+
+  it("labels a show flagged NOT a miniseries Scripted when TMDB says Miniseries", () => {
+    expect(showTypeLabel(false, "Miniseries")).toBe("Scripted");
+  });
+
+  it("otherwise passes TMDB's type through", () => {
+    expect(showTypeLabel(false, "Reality")).toBe("Reality");
+    expect(showTypeLabel(false, "Scripted")).toBe("Scripted");
+    expect(showTypeLabel(false, null)).toBeNull();
+    expect(showTypeLabel(false, undefined)).toBeNull();
   });
 });

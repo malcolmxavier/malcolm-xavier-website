@@ -172,6 +172,37 @@ export function countsAsSeason(review: Pick<Review, "level" | "overrides">): boo
 }
 
 /**
+ * The series type a show is LABELLED with everywhere the site names one:
+ * the detail header, the stats type chart, the type facet pages, and the
+ * type filter. The owner's miniseries flag (`isMiniseries`: overrides.json
+ * first, TMDB's type as the default) is authoritative over TMDB's `type`:
+ *   • flagged a miniseries → "Miniseries", whatever TMDB says (a show TMDB
+ *     calls Scripted but that reads as one complete unit);
+ *   • flagged NOT a miniseries although TMDB says "Miniseries" → "Scripted",
+ *     TMDB's own type for an ordinary scripted series (a first season of a
+ *     show that may continue);
+ *   • otherwise TMDB's type as-is (Reality, Documentary, Talk Show, …), or
+ *     null when TMDB has none.
+ * Pass the show's flag and its TMDB type; both Show and EnrichedShow carry
+ * them.
+ */
+export function showTypeLabel(
+  isMiniseries: boolean,
+  tmdbType: string | null | undefined,
+): string | null {
+  if (isMiniseries) return "Miniseries";
+  if (tmdbType === "Miniseries") return "Scripted";
+  return tmdbType ?? null;
+}
+
+/** `showTypeLabel` for a snapshot Show. */
+export function typeLabelOfShow(
+  show: Pick<Show, "isMiniseries" | "tmdb">,
+): string | null {
+  return showTypeLabel(show.isMiniseries, show.tmdb?.type);
+}
+
+/**
  * True when a Show- or Season-level review surfaces as a card on the
  * /television grid: it has prose, or overrides.json#gridWithoutProse
  * admits it without. Shared by the card builder and ShowCard's
@@ -949,8 +980,9 @@ export type ShowFilters = {
    */
   networks?: string[];
   /**
-   * Empty/undefined = no filter. Otherwise: keep show if its TMDB
-   * series type (Scripted / Miniseries / Reality / Documentary /
+   * Empty/undefined = no filter. Otherwise: keep show if its
+   * displayed series type (`typeLabelOfShow`: TMDB's type, with the
+   * owner's miniseries flag overriding it) (Scripted / Miniseries / Reality / Documentary /
    * etc.) ∈ this set. Low-cardinality facet, so a plain chip rail.
    */
   types?: string[];
@@ -1171,6 +1203,23 @@ export function compareWatchedDesc(
 }
 
 /**
+ * Newest-watched-first order for in-progress cards: the card whose latest
+ * episode was watched most recently comes first. Each card's episodes are
+ * already newest-watched first, so episodeReviews[0] is its latest viewing.
+ * Shared by the landing's “Now” strip and the /television/watching listing
+ * so the two always agree. A card with no episode reviews (not expected,
+ * but possible on drifted data) falls back to the larger episode count.
+ */
+export function compareInProgressDesc(
+  a: Pick<InProgressCard, "episodeReviews">,
+  b: Pick<InProgressCard, "episodeReviews">,
+): number {
+  return a.episodeReviews[0] && b.episodeReviews[0]
+    ? compareWatchedDesc(a.episodeReviews[0], b.episodeReviews[0])
+    : b.episodeReviews.length - a.episodeReviews.length;
+}
+
+/**
  * Build the in-progress cards from the snapshot. One card per
  * (show, in-progress season) pair. Pulls the episode reviews
  * for each card from `show.reviews` filtered by season + level.
@@ -1228,14 +1277,15 @@ export function deriveAvailableNetworks(shows: Show[]): [string, number][] {
 }
 
 /**
- * Distinct TMDB series types across a show set, frequency-sorted.
+ * Distinct series types across a show set (the displayed label from
+ * `typeLabelOfShow`, so the owner's miniseries flag wins over TMDB's type).
  * Low cardinality (Scripted / Miniseries / Reality / Documentary / …),
  * so the UI renders a plain chip rail rather than a typeahead.
  */
 export function deriveAvailableTypes(shows: Show[]): [string, number][] {
   const counts = new Map<string, number>();
   for (const show of shows) {
-    const t = show.tmdb?.type;
+    const t = typeLabelOfShow(show);
     if (t) counts.set(t, (counts.get(t) ?? 0) + 1);
   }
   // [name, count] tuples, alphabetical — see deriveAvailableNetworks.
@@ -1391,6 +1441,33 @@ function anyShowFacetActive(f: ShowFilters): boolean {
   );
 }
 
+/**
+ * True when a card belongs in the grid's Shows or Seasons scope.
+ *
+ * The scope follows the locked counting rule (`modesForReview`), not the
+ * raw review level, so the grid's “N season reviews” matches the Seasons
+ * numbers everywhere else on /television:
+ *   • a Show review on a miniseries is also a season, so it appears under
+ *     Seasons as well as Shows;
+ *   • a Season review on a miniseries is also a show, so it appears under
+ *     Shows as well as Seasons;
+ *   • a review pinned notASeason (overrides.json) counts as an episode, and
+ *     episodes aren't cards, so it sits in neither scope—it still shows in
+ *     the unscoped “All” grid.
+ * The card itself still renders by its own level (a Season card stays a
+ * Season card); only membership in the scope changes.
+ */
+export function cardInScope(
+  card: Pick<CompletedCard, "review"> & { show: Pick<Show, "isMiniseries"> },
+  scope: "show" | "season",
+): boolean {
+  return modesForReview(
+    card.review.level,
+    card.show.isMiniseries,
+    hasReviewOverride(card.review, "notASeason"),
+  ).includes(scope);
+}
+
 export function applyCompletedCardFilters(
   cards: CompletedCard[],
   filters: ShowFilters,
@@ -1413,7 +1490,7 @@ export function applyCompletedCardFilters(
     // Card-kind scope (cheapest predicate first — discriminator
     // check on a 4-byte string vs the per-show numeric / array
     // predicates below).
-    if (filters.cardKind && card.cardKind !== filters.cardKind) continue;
+    if (filters.cardKind && !cardInScope(card, filters.cardKind)) continue;
     // Per-show predicates
     if (
       filters.premiereYearMin !== undefined &&
@@ -1453,12 +1530,12 @@ export function applyCompletedCardFilters(
       if (primary && filters.excludeNetworks.includes(primary)) continue;
     }
     if (filters.types && filters.types.length > 0) {
-      const showType = card.show.tmdb?.type;
+      const showType = typeLabelOfShow(card.show);
       if (!showType || !filters.types.includes(showType)) continue;
     }
     // Type exclusion (AND NOT). A show with no type can't match an exclusion.
     if (filters.excludeTypes && filters.excludeTypes.length > 0) {
-      const showType = card.show.tmdb?.type;
+      const showType = typeLabelOfShow(card.show);
       if (showType && filters.excludeTypes.includes(showType)) continue;
     }
     // ── Wave B entity facets (enrichment-backed) ────────────
@@ -1593,6 +1670,20 @@ function sortCompletedCards(
 // ─── Filtering + sorting ──────────────────────────────────────────
 
 /**
+ * Just the watched-date part of a filter set (?watchedYear= or
+ * ?watchedWindow=12mo), everything else dropped. Used where a sentence
+ * names a slice of time—the facet ledes' “…shows in 2026”—and so must
+ * count by the date filter alone, not by every other active filter.
+ */
+export function watchedDateFilters(filters: ShowFilters): ShowFilters {
+  if (filters.watchedWindow === "12mo") return { watchedWindow: "12mo" };
+  if (filters.watchedYears && filters.watchedYears.length > 0) {
+    return { watchedYears: filters.watchedYears };
+  }
+  return {};
+}
+
+/**
  * Apply per-show and per-review filters, then sort the result.
  * Same shape as /films's applyFilters — same predicates, same
  * qualifying-review semantics, same stable-sort relying on JS's
@@ -1668,11 +1759,11 @@ export function applyShowFilters(
     }
     // Series-type include / exclude.
     if (filters.types && filters.types.length > 0) {
-      const showType = show.tmdb?.type;
+      const showType = typeLabelOfShow(show);
       if (!showType || !filters.types.includes(showType)) continue;
     }
     if (filters.excludeTypes && filters.excludeTypes.length > 0) {
-      const showType = show.tmdb?.type;
+      const showType = typeLabelOfShow(show);
       if (showType && filters.excludeTypes.includes(showType)) continue;
     }
 

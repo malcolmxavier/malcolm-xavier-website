@@ -232,7 +232,13 @@ export function InProgressCard({
               >
                 {watchedEpisodes}
                 {showDenominator ? ` of ${totalEpisodes}` : ""}{" "}
-                {watchedEpisodes === 1 ? "episode" : "episodes"} watched
+                {/* The noun agrees with the last number read: the total
+                    when there is one (“1 of 10 episodes”), otherwise the
+                    watched count (“1 episode”). */}
+                {(showDenominator ? totalEpisodes : watchedEpisodes) === 1
+                  ? "episode"
+                  : "episodes"}{" "}
+                watched
               </span>
               {lastWatchedDate ? (
                 <span

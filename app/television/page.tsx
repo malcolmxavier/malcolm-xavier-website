@@ -48,6 +48,7 @@ import { orderForTeaser } from "@/lib/feeds/list-taxonomy";
 import { getShowFeaturedPick } from "@/lib/feeds/featured-pick";
 import {
   buildInProgressCards,
+  compareInProgressDesc,
   compareWatchedDesc,
   firstWatchesInYearByMode,
   rewatchesInYearByMode,
@@ -141,13 +142,8 @@ export default function TelevisionLandingPage() {
   const exclusions = getWatchingExclusions();
   const inProgress = buildInProgressCards(shows)
     .filter((c) => !exclusions.has(c.show.serializdShowId))
-    .sort((a, b) =>
-      // Each card's episodes are already newest-watched first, so [0] is
-      // the latest viewing on that season.
-      a.episodeReviews[0] && b.episodeReviews[0]
-        ? compareWatchedDesc(a.episodeReviews[0], b.episodeReviews[0])
-        : b.episodeReviews.length - a.episodeReviews.length,
-    );
+    // Latest viewing first—the same order /television/watching uses.
+    .sort(compareInProgressDesc);
   const nowCards = inProgress.slice(0, NOW_COUNT);
   const featured = getShowFeaturedPick();
 
