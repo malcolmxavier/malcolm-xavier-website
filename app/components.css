@@ -615,6 +615,10 @@ a[data-subbrand="film"] {
     background: var(--surface-page);
     border-bottom: 1px solid var(--border-default);
     padding-bottom: 12px;
+    /* Space between the divider and the first row of cards, matching the
+       grid's own row gap (gap-6) so the first row sits the same distance
+       below the divider as each row sits below the one above it. */
+    margin-bottom: var(--scale-600);
   }
   /* Cover the gap between the pinned band and the site nav above it.
      The band pins at top:5rem (80px) but the nav bottom is ~69px, and
