@@ -56,6 +56,7 @@ import { slugifyEntity } from "@/lib/feeds/slug";
 import {
   buildCompletedCards,
   parseShowFilters,
+  type ShowFilters,
 } from "@/lib/feeds/serializd-utils";
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
 import {
@@ -149,6 +150,35 @@ const TV_TILE_LABELS: Record<string, string> = {
 };
 const tvTileLabel = (id: string) => TV_TILE_LABELS[id] ?? id;
 
+/**
+ * The name of the corpus tile, which counts every review inside the active
+ * filters. Unfiltered (or filtered on something other than when I watched)
+ * that is my whole history, so “Lifetime”. A watched-date filter narrows it
+ * to a slice of time, and the tile names that slice instead—“2026”, “2025
+ * and 2026”, or “Past 12 months” (the same wording as the filter chip)—so
+ * the title never claims a lifetime the numbers under it don't cover.
+ */
+function corpusTileTitle(filters: ShowFilters): string {
+  if (filters.watchedWindow === "12mo") return "Past 12 months";
+  const years = [...(filters.watchedYears ?? [])].sort((a, b) => a - b).map(String);
+  if (years.length === 0) return "Lifetime";
+  if (years.length === 1) return years[0];
+  if (years.length === 2) return `${years[0]} and ${years[1]}`;
+  // Three or more: the Oxford-comma list the rest of the site uses.
+  return `${years.slice(0, -1).join(", ")}, and ${years[years.length - 1]}`;
+}
+
+/**
+ * Whether the active watched-date filter can include the current calendar
+ * year: no date filter, the rolling 12-month window, or a year list that
+ * names this year. Gates the corpus tile's “this year” clause.
+ */
+function filtersIncludeThisYear(filters: ShowFilters): boolean {
+  if (filters.watchedWindow === "12mo") return true;
+  const years = filters.watchedYears ?? [];
+  return years.length === 0 || years.includes(new Date().getUTCFullYear());
+}
+
 export default async function TelevisionStatsPage({
   searchParams,
 }: {
@@ -174,7 +204,13 @@ export default async function TelevisionStatsPage({
   const bandDec = (id: string) => bandById.get(id);
   const readout = <TileReadout n={s.lifetime.shows} noun="shows" />;
   const td = (id: string) => ({ decision: dec(id), readout });
-  const bd = (label: string) => ({ band: bandDec(label), tileLabel: tvTileLabel });
+  // The corpus tile is renamed to the active watched-date slice (see
+  // corpusTileTitle), so the band footnote that names a hidden tile has to
+  // use the same name the tile itself shows.
+  const lifetimeTitle = corpusTileTitle(filters);
+  const tileLabel = (id: string) =>
+    id === "lifetime" ? lifetimeTitle : tvTileLabel(id);
+  const bd = (label: string) => ({ band: bandDec(label), tileLabel });
   const solo = (id: string) => dec(id)?.soloColumn ?? false;
 
   // The page's active filter state as query params — shared by the reviews
@@ -420,9 +456,16 @@ export default async function TelevisionStatsPage({
           <StatsSection label="The corpus" {...bd("The corpus")}>
             <Tile
               {...td("lifetime")}
-              title="Lifetime"
+              title={lifetimeTitle}
               span={12}
-              note={`Across ${s.lifetime.shows.toLocaleString()} total shows, with ${s.lifetime.thisYear} seasons watched for the first time this year.`}
+              note={
+                // The “this year” clause only makes sense when the slice
+                // can contain this year: under a 2025-only filter it would
+                // always read zero, so it is left off there.
+                filtersIncludeThisYear(filters)
+                  ? `Across ${s.lifetime.shows.toLocaleString()} total shows, with ${s.lifetime.thisYear} seasons watched for the first time this year.`
+                  : `Across ${s.lifetime.shows.toLocaleString()} total shows.`
+              }
             >
               {/* Per-level breakout: each level gets its own count + average
                   rather than mixing shows and seasons into one figure. This
@@ -432,9 +475,9 @@ export default async function TelevisionStatsPage({
                   distribution tile below. */}
               <LifetimeLevels
                 levels={[
-                  { label: "Season-level reviews", n: s.ratingByLevel.season.n, avg: s.ratingByLevel.season.avg },
-                  { label: "Show-level reviews", n: s.ratingByLevel.show.n, avg: s.ratingByLevel.show.avg },
-                  { label: "Episode-level reviews", n: s.ratingByLevel.episode.n, avg: s.ratingByLevel.episode.avg },
+                  { label: "Season-level ratings", n: s.ratingByLevel.season.n, avg: s.ratingByLevel.season.avg },
+                  { label: "Show-level ratings", n: s.ratingByLevel.show.n, avg: s.ratingByLevel.show.avg },
+                  { label: "Episode-level ratings", n: s.ratingByLevel.episode.n, avg: s.ratingByLevel.episode.avg },
                 ]}
               />
             </Tile>
@@ -708,8 +751,11 @@ export default async function TelevisionStatsPage({
 // ─── The multi-network list ───────────────────────────────────────
 
 /** Lifetime — a count + average per review level (Shows / Seasons /
-    Episodes), kept separate rather than blended. Corpus size and this-year
-    activity live in the tile caption. */
+    Episodes), kept separate rather than blended. The count is of RATED
+    reviews (the ones the average is taken over), which is why the labels
+    say “ratings”: a review logged without stars is in the review totals
+    but not here. Corpus size and this-year activity live in the tile
+    caption. */
 function LifetimeLevels({
   levels,
 }: {
@@ -721,7 +767,7 @@ function LifetimeLevels({
         <div key={l.label} style={levelCellStyle}>
           <span style={levelLabelStyle}>{l.label}</span>
           <span style={levelNumStyle}>{l.n.toLocaleString()}</span>
-          {/* The level label already says "reviews," so the sub-line just
+          {/* The level label already says "ratings," so the sub-line just
               carries the average — the big number above is the count. */}
           <span style={levelSubStyle}>{l.avg.toFixed(2)}★ avg</span>
         </div>

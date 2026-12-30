@@ -216,57 +216,55 @@ export function isFirstWatchInYear(review: Review, year: number): boolean {
 }
 
 /**
- * Seasons watched for the first time in `year`—the /television/stats
- * dashboard's headline “new this year” count. One per season-level
- * review, rewatches excluded. `reviewMatches` narrows to the dashboard's
- * active filters; omitted, every review is considered.
+ * True when a review is a REWATCH logged in `year`—the complement of
+ * `isFirstWatchInYear` within the year. Same dating rules: a review whose
+ * date is a placeholder (overrides.json#undatedReviews) has no year and
+ * never counts. Drives the /television landing's “· {n} rewatches” note,
+ * which explains the gap between a mode's total and its “new in {year}”.
  */
-export function countSeasonsFirstWatchedInYear(
-  shows: Pick<Show, "reviews">[],
-  year: number,
-  reviewMatches: (review: Review) => boolean = () => true,
-): number {
-  let count = 0;
-  for (const show of shows) {
-    for (const r of show.reviews || []) {
-      if (countsAsSeason(r) && isFirstWatchInYear(r, year) && reviewMatches(r)) {
-        count++;
-      }
-    }
-  }
-  return count;
+export function isRewatchInYear(review: Review, year: number): boolean {
+  return (
+    Boolean(review.isRewatch) &&
+    hasDatedWatch(review) &&
+    review.watchedDate.startsWith(String(year))
+  );
 }
 
 /** One number per landing scope toggle: Shows, Seasons, Episodes. */
 export type PerMode<T> = { show: T; season: T; episode: T };
 
 /**
- * The /television landing's “{n} in {year}” counts and in-year average
- * ratings, one per scope toggle (Shows, Seasons, Episodes).
+ * The “new in {year}” counts and in-year average ratings, one per scope
+ * toggle (Shows, Seasons, Episodes). This is the ONE definition of “new
+ * this year” for television: the /television landing reads every mode,
+ * and the /television/stats dashboard's “seasons watched for the first
+ * time this year” reads the Seasons count, so the two can't disagree.
  *
- * Counts FIRST watches only, through the same `isFirstWatchInYear` test
- * the stats dashboard uses, so a rewatch logged this year no longer
- * inflates the landing. The average covers the same reviews as the
- * count, so the “{n} in {year}” and “{avg}★ in {year}” pair always
- * describe one set.
+ * Counts FIRST watches only (`isFirstWatchInYear`), so a rewatch logged
+ * this year never inflates the figure. The average covers the same
+ * reviews as the count, so the “{n} in {year}” and “{avg}★ in {year}”
+ * pair always describe one set.
  *
  * Each review is routed through `modesForReview`, which applies the
  * locked miniseries double-count rule (a Show review on a miniseries
- * also counts as a Season, and vice versa)—the same rule the lifetime
- * totals beside these numbers follow. That rule is the one way the
- * Seasons figure here can differ from the dashboard's season count,
- * which reads season-level reviews only.
+ * also counts as a Season, and vice versa) and the notASeason pin—the
+ * same rule the lifetime totals beside these numbers follow.
+ *
+ * `reviewMatches` narrows to the dashboard's active filters (so a
+ * filtered page counts only reviews inside the filter); omitted, every
+ * review is considered.
  */
 export function firstWatchesInYearByMode(
   shows: Pick<Show, "reviews" | "isMiniseries">[],
   year: number,
+  reviewMatches: (review: Review) => boolean = () => true,
 ): { counts: PerMode<number>; averages: PerMode<number | null> } {
   const counts: PerMode<number> = { show: 0, season: 0, episode: 0 };
   const ratingSums: PerMode<number> = { show: 0, season: 0, episode: 0 };
   const ratingCounts: PerMode<number> = { show: 0, season: 0, episode: 0 };
   for (const show of shows) {
     for (const r of show.reviews || []) {
-      if (!isFirstWatchInYear(r, year)) continue;
+      if (!isFirstWatchInYear(r, year) || !reviewMatches(r)) continue;
       // Don't increment counts[r.level] directly—that bypasses the
       // miniseries double-count rule (and the notASeason pin).
       for (const mode of modesForReview(
@@ -290,6 +288,36 @@ export function firstWatchesInYearByMode(
     counts,
     averages: { show: avg("show"), season: avg("season"), episode: avg("episode") },
   };
+}
+
+/**
+ * Rewatches logged in `year`, one count per scope toggle—the sibling of
+ * `firstWatchesInYearByMode`. A mode's lifetime total includes rewatches
+ * while its “new in {year}” count does not, so the landing names this
+ * number beside them (“· 2 rewatches”) and the gap explains itself.
+ *
+ * Routed through `modesForReview` exactly like the first-watch counts,
+ * so a rewatched miniseries counts as both a Show and a Season rewatch,
+ * the same way it would have counted as new.
+ */
+export function rewatchesInYearByMode(
+  shows: Pick<Show, "reviews" | "isMiniseries">[],
+  year: number,
+): PerMode<number> {
+  const counts: PerMode<number> = { show: 0, season: 0, episode: 0 };
+  for (const show of shows) {
+    for (const r of show.reviews || []) {
+      if (!isRewatchInYear(r, year)) continue;
+      for (const mode of modesForReview(
+        r.level,
+        show.isMiniseries,
+        hasReviewOverride(r, "notASeason"),
+      )) {
+        counts[mode]++;
+      }
+    }
+  }
+  return counts;
 }
 
 export type Season = {
@@ -617,6 +645,30 @@ export function summarizeShows(
     totalWatchedShows: baseSummary.totalWatchedShows,
     totalWatchedOnlyShows: baseSummary.totalWatchedOnlyShows,
   };
+}
+
+/**
+ * `summarizeShows` over the reviews that themselves pass `filters`—the
+ * /television/stats filtered path. A show survives `?watchedYear=2026` on
+ * a single 2026 review, but its 2024 and 2025 reviews are not 2026
+ * viewing, so summarizing every review of a surviving show would inflate
+ * the review totals, the rating distributions, and the averages with
+ * out-of-filter history. Each show is copied with a narrowed `reviews`
+ * list, so the cached snapshot shows are never mutated.
+ */
+export function summarizeShowsInFilter(
+  shows: Show[],
+  filters: ShowFilters | undefined,
+  baseSummary: TvSummary,
+): TvSummary {
+  const reviewMatches = makeShowReviewFilter(filters);
+  return summarizeShows(
+    shows.map((show) => ({
+      ...show,
+      reviews: (show.reviews || []).filter(reviewMatches),
+    })),
+    baseSummary,
+  );
 }
 
 /**

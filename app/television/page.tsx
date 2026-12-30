@@ -49,6 +49,7 @@ import { getShowFeaturedPick } from "@/lib/feeds/featured-pick";
 import {
   buildInProgressCards,
   firstWatchesInYearByMode,
+  rewatchesInYearByMode,
   seasonNumberForReview,
   seasonShortLabel,
 } from "@/lib/feeds/serializd-utils";
@@ -116,8 +117,13 @@ export default function TelevisionLandingPage() {
   // modesForReview (inside the helper) so the miniseries double-count
   // rule matches the lifetime totals shown alongside. See
   // lib/feeds/serializd-mode-counts.mjs.
+  const currentYear = new Date().getUTCFullYear();
   const { counts: cybl, averages: currentYearAvgByLevel } =
-    firstWatchesInYearByMode(shows, new Date().getUTCFullYear());
+    firstWatchesInYearByMode(shows, currentYear);
+  // The rewatches logged this year, per mode. Each mode's lifetime total
+  // includes them and its “new in {year}” count doesn't, so the band names
+  // them beside the two numbers and the gap between them explains itself.
+  const rewatchesByLevel = rewatchesInYearByMode(shows, currentYear);
   // Routable franchise collections — drives the "Collections" landing
   // teaser + its link to the core /television/collections page. The teaser
   // shows the top-level families only (no nested subcollection like Real
@@ -335,6 +341,7 @@ export default function TelevisionLandingPage() {
             summary={summary}
             currentYearByLevel={cybl}
             currentYearAvgByLevel={currentYearAvgByLevel}
+            currentYearRewatchesByLevel={rewatchesByLevel}
           />
         </Section>
 

@@ -22,7 +22,6 @@ import { modesForReview } from "./serializd-mode-counts.mjs";
 import {
   applyCompletedCardFilters,
   buildCompletedCards,
-  countSeasonsFirstWatchedInYear,
   firstWatchesInYearByMode,
   isFirstWatchInYear,
   isSurfacedAsCard,
@@ -175,8 +174,8 @@ describe("undatedReviews", () => {
 
   it("never counts as a first watch in its placeholder year", () => {
     expect(isFirstWatchInYear(undated, 2024)).toBe(false);
-    expect(countSeasonsFirstWatchedInYear([show([undated, dated])], 2024)).toBe(0);
-    expect(countSeasonsFirstWatchedInYear([show([undated, dated])], 2026)).toBe(1);
+    expect(firstWatchesInYearByMode([show([undated, dated])], 2024).counts.season).toBe(0);
+    expect(firstWatchesInYearByMode([show([undated, dated])], 2026).counts.season).toBe(1);
     expect(firstWatchesInYearByMode([show([undated])], 2024).counts.season).toBe(0);
   });
 
@@ -236,7 +235,6 @@ describe("notASeason", () => {
   });
 
   it("is out of the first-watch season counts", () => {
-    expect(countSeasonsFirstWatchedInYear([show([specials, season])], 2026)).toBe(1);
     expect(firstWatchesInYearByMode([show([specials, season])], 2026).counts.season).toBe(1);
   });
 

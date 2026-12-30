@@ -22,12 +22,12 @@
 import { getShowsWithEnrichment } from "../review-corpus";
 import {
   applyShowFilters,
-  countSeasonsFirstWatchedInYear,
+  firstWatchesInYearByMode,
   countsAsSeason,
   hasDatedWatch,
   isFirstWatch,
   makeShowReviewFilter,
-  summarizeShows,
+  summarizeShowsInFilter,
 } from "../serializd-utils";
 import type { Show, ShowFilters, TvSummary } from "../serializd-utils";
 import { getEnrichedShows } from "../enrichment";
@@ -279,6 +279,11 @@ type TvCorpus = {
  *   `applyShowFilters` predicate (reused, not reimplemented), restrict the
  *   EnrichedShow[] to the survivors by TMDB id, and recompute the summary
  *   over the surviving shows (honouring the miniseries double-count rule).
+ *
+ * The summary counts only the reviews that themselves pass the filters
+ * (`summarizeShowsInFilter`): a show surviving `?watchedYear=2026` on one
+ * 2026 review must not bring its 2024 and 2025 reviews into the totals,
+ * the rating distributions, or the averages.
  */
 function resolveTvCorpus(filters?: ShowFilters): TvCorpus {
   if (!filters || !hasActiveFilter(filters)) {
@@ -296,7 +301,7 @@ function resolveTvCorpus(filters?: ShowFilters): TvCorpus {
   const enrichedShows = getEnrichedShows().filter((e) =>
     survivingTmdbIds.has(e.tmdbId),
   );
-  const summary = summarizeShows(surviving, baseSummary);
+  const summary = summarizeShowsInFilter(surviving, filters, baseSummary);
 
   return { enrichedShows, snapShows: surviving, summary };
 }
@@ -366,21 +371,28 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   // /films counts titles because a film has no season grain; the shared rule
   // is "count first watches of the unit," and the unit differs by cluster.
   //
-  // Same event set the cadence tiles plot (season level, first watch, inside
-  // the active filters), counted through `countSeasonsFirstWatchedInYear`,
-  // whose `isFirstWatchInYear` test the /television landing shares—so a
-  // rewatch can't count on one surface and not the other.
+  // Counted through `firstWatchesInYearByMode`—the same helper the
+  // /television landing's “{n} new in {year}” reads—restricted to the
+  // reviews inside the active filters, so the dashboard and the landing
+  // report one number. That helper applies the locked miniseries
+  // double-count rule (a Show-level review on a miniseries is also a
+  // season), so this headline intentionally does NOT share an event set
+  // with the cadence tiles above: `seasonDates` plots season-level
+  // reviews only, and a miniseries logged as a Show review is a season
+  // here but not a point on those charts. The headline answers “how many
+  // seasons were new to me,” where the rule applies; the charts plot
+  // dated season-level watch events.
   //
   // Computed here rather than in `summarizeShows` because the persisted
   // summary is written by the refresh scripts (a separate implementation),
   // so the unfiltered page would read the old number while the filtered path
   // recomputed. Computing live keeps both paths on one definition and drops
   // the staleness of a count baked at cron-write time.
-  const newSeasonsThisYear = countSeasonsFirstWatchedInYear(
+  const newSeasonsThisYear = firstWatchesInYearByMode(
     snapShows,
     new Date().getUTCFullYear(),
     reviewMatchesFilters,
-  );
+  ).counts.season;
 
   const byLevel = summary.ratingDistributionByLevel;
 

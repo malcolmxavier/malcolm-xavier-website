@@ -69,12 +69,21 @@ type Props = {
     season: number | null;
     episode: number | null;
   };
+  /**
+   * Per-level counts of REWATCH reviews logged in the current calendar
+   * year (same dating rules and miniseries routing as the counts above).
+   * The lifetime total includes rewatches and the “new in {year}” count
+   * doesn't, so naming this number beside them shows where the gap comes
+   * from. Omitted from the line when a mode has none this year.
+   */
+  currentYearRewatchesByLevel: { show: number; season: number; episode: number };
 };
 
 export function StatsBand({
   summary,
   currentYearByLevel,
   currentYearAvgByLevel,
+  currentYearRewatchesByLevel,
 }: Props) {
   // Default = Season: the highest count and the level most listing cards
   // sit at. The toggle is purely visual — no URL state.
@@ -87,6 +96,8 @@ export function StatsBand({
   const totalForMode = totalReviewsForMode(summary, mode);
   const inYearForMode = currentYearByLevel[mode];
   const inYearAvgForMode = currentYearAvgByLevel[mode];
+  const rewatchesForMode = currentYearRewatchesByLevel[mode];
+  const rewatchNoun = rewatchesForMode === 1 ? "rewatch" : "rewatches";
   const topGenres = topN(summary.genreDistribution, 3);
   const topDecade = topN(summary.decadeDistribution, 1)[0];
   const watchedYear = new Date().getUTCFullYear();
@@ -167,7 +178,7 @@ export function StatsBand({
               the level. */}
           <div
             role="group"
-            aria-label={`Lifetime ${modeReviewLabel(mode, totalForMode)}: ${totalForMode.toLocaleString()} total, ${inYearForMode.toLocaleString()} in ${watchedYear}${totalRatings > 0 ? `, average ${avgRating.toFixed(2)} stars${inYearAvgForMode !== null ? `, ${inYearAvgForMode.toFixed(2)} stars in ${watchedYear}` : ""}` : ""}`}
+            aria-label={`Lifetime ${modeReviewLabel(mode, totalForMode)}: ${totalForMode.toLocaleString()} total, ${inYearForMode.toLocaleString()} new in ${watchedYear}${rewatchesForMode > 0 ? `, ${rewatchesForMode.toLocaleString()} ${rewatchNoun}` : ""}${totalRatings > 0 ? `, average ${avgRating.toFixed(2)} stars${inYearAvgForMode !== null ? `, ${inYearAvgForMode.toFixed(2)} stars in ${watchedYear}` : ""}` : ""}`}
           >
             <p style={leadStatsStyle}>
               <strong style={emphasizedNumberStyle}>
@@ -179,8 +190,20 @@ export function StatsBand({
                 <strong style={emphasizedNumberStyle}>
                   {inYearForMode.toLocaleString()}
                 </strong>{" "}
-                in {watchedYear}
+                new in {watchedYear}
               </Link>
+              {/* Rewatches this year, when there are any: the reason the
+                  lifetime total can run ahead of “new in {year}”. Plain
+                  text, not a link—there's no rewatch filter to land on. */}
+              {rewatchesForMode > 0 ? (
+                <>
+                  {" · "}
+                  <strong style={emphasizedNumberStyle}>
+                    {rewatchesForMode.toLocaleString()}
+                  </strong>{" "}
+                  {rewatchNoun}
+                </>
+              ) : null}
             </p>
             {totalRatings > 0 ? (
               <p style={{ ...leadStatsStyle, marginTop: 4 }}>

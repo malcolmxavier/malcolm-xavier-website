@@ -28,19 +28,30 @@ import {
   type Review as FilmReview,
 } from "../letterboxd-utils";
 import {
-  countSeasonsFirstWatchedInYear,
   countsAsSeason,
   firstWatchesInYearByMode,
   hasDatedWatch,
+  hasReviewOverride,
   isFirstWatch as isFirstShowWatch,
   makeShowReviewFilter,
   type Review as ShowReview,
 } from "../serializd-utils";
+import { modesForReview } from "../serializd-mode-counts.mjs";
 import { getFilms } from "../letterboxd";
 import { getShows } from "../serializd";
 import { getEnrichedShows } from "../enrichment";
 import { computeFilmStats } from "./film-stats";
 import { computeTvStats } from "./tv-stats";
+
+/** True when a review counts as a season under the locked miniseries
+ *  double-count rule (the landing's and the dashboard's “season”). */
+const asSeason = (
+  show: { isMiniseries: boolean },
+  r: ShowReview,
+): boolean =>
+  modesForReview(r.level, show.isMiniseries, hasReviewOverride(r, "notASeason")).includes(
+    "season",
+  );
 
 // ─── Synthetic fixtures ───────────────────────────────────────────
 
@@ -355,12 +366,14 @@ describe("computeTvStats — grain against the committed fixtures", () => {
   it("“new this year” counts SEASONS first-watched this year, not shows", () => {
     const year = String(new Date().getUTCFullYear());
     // The season is TV's unit of new viewing, so the headline counts
-    // season-level first watches dated to the current year — one per season,
-    // regardless of how many distinct shows they belong to.
+    // season first watches dated to the current year — one per season,
+    // regardless of how many distinct shows they belong to. “Season” is
+    // the landing's definition: the miniseries double-count rule makes a
+    // Show-level review of a miniseries a season too (see asSeason).
     const seasonFirstWatches = shows.flatMap((s) =>
       (s.reviews || []).filter(
         (r) =>
-          countsAsSeason(r) &&
+          asSeason(s, r) &&
           hasDatedWatch(r) &&
           r.watchedDate.startsWith(year) &&
           isFirstShowWatch(r),
@@ -389,7 +402,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
     const rewatchedSeasonsThisYear = shows.flatMap((s) =>
       (s.reviews || []).filter(
         (r) =>
-          countsAsSeason(r) &&
+          asSeason(s, r) &&
           hasDatedWatch(r) &&
           r.watchedDate.startsWith(year) &&
           !isFirstShowWatch(r),
@@ -398,7 +411,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
     const allSeasonWatchesThisYear = shows.flatMap((s) =>
       (s.reviews || []).filter(
         (r) =>
-          countsAsSeason(r) && hasDatedWatch(r) && r.watchedDate.startsWith(year),
+          asSeason(s, r) && hasDatedWatch(r) && r.watchedDate.startsWith(year),
       ),
     );
     expect(stats.lifetime.thisYear).toBe(
@@ -479,10 +492,11 @@ describe("firstWatchesInYearByMode — the /television landing counts", () => {
     expect(averages.show).toBeNull();
   });
 
-  it("matches the dashboard's season count for the same shows", () => {
-    // No miniseries in play, so the two surfaces count the same set.
-    const { counts } = firstWatchesInYearByMode([plain], 2026);
-    expect(counts.season).toBe(countSeasonsFirstWatchedInYear([plain], 2026));
+  it("honours a review filter (the dashboard's filtered path)", () => {
+    // Drop every 2026 review: nothing can be new in 2026 any more.
+    const no2026 = (r: ShowReview) => !r.watchedDate.startsWith("2026");
+    const { counts } = firstWatchesInYearByMode([plain], 2026, no2026);
+    expect(counts).toEqual({ show: 0, season: 0, episode: 0 });
   });
 
   it("a show whose only watch this year is a rewatch adds nothing", () => {
@@ -494,20 +508,18 @@ describe("firstWatchesInYearByMode — the /television landing counts", () => {
     };
     const { counts } = firstWatchesInYearByMode([rewatchOnly], 2026);
     expect(counts).toEqual({ show: 0, season: 0, episode: 0 });
-    expect(countSeasonsFirstWatchedInYear([rewatchOnly], 2026)).toBe(0);
   });
 
-  it("keeps the miniseries double-count rule, the one known divergence", () => {
-    // A Show review on a miniseries counts as a Season on the landing (the
-    // locked double-count rule) but the dashboard reads season-level
-    // reviews only. Pinned so the gap is a documented choice, not drift.
+  it("keeps the miniseries double-count rule on both surfaces", () => {
+    // A Show review on a miniseries counts as a Season (the locked
+    // double-count rule). The landing and the dashboard both read this
+    // helper, so it is a season on both—no longer a divergence.
     const mini = {
       isMiniseries: true,
       reviews: [showReview({ level: "show", watchedDate: "2026-07-01" })],
     };
     const { counts } = firstWatchesInYearByMode([mini], 2026);
     expect(counts).toEqual({ show: 1, season: 1, episode: 0 });
-    expect(countSeasonsFirstWatchedInYear([mini], 2026)).toBe(0);
   });
 });
 
@@ -521,8 +533,9 @@ describe("landing ↔ dashboard wiring against the committed fixtures", () => {
     );
   });
 
-  it("the dashboard's TV “new this year” is the shared season count", () => {
-    expect(countSeasonsFirstWatchedInYear(getShows().shows, year)).toBe(
+  it("the dashboard's TV “new this year” is the landing's Seasons count", () => {
+    // app/television/page.tsx reads exactly this helper's Seasons count.
+    expect(firstWatchesInYearByMode(getShows().shows, year).counts.season).toBe(
       computeTvStats().lifetime.thisYear,
     );
   });

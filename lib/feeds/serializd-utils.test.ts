@@ -16,10 +16,14 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCompletedCardFilters,
+  firstWatchesInYearByMode,
   parseShowFilters,
+  rewatchesInYearByMode,
+  summarizeShowsInFilter,
   type CompletedCard,
   type Review,
   type Show,
+  type TvSummary,
 } from "./serializd-utils";
 
 /** Minimal completed card for the network/type predicate tests. */
@@ -110,5 +114,135 @@ describe("parseShowFilters — network + type", () => {
     const filters = parseShowFilters({});
     expect(filters.networks).toBeUndefined();
     expect(filters.types).toBeUndefined();
+  });
+});
+
+// ─── The “new this year” / rewatch / filtered-summary arithmetic ──
+//
+// The /television landing and /television/stats must report the same
+// numbers, and a filtered dashboard must count only in-filter reviews.
+// Synthetic, fictional shows; each review carries just the fields the
+// counting helpers read.
+
+/** One review with the counting fields filled in. */
+function countReview(overrides: Partial<Review>): Review {
+  return {
+    id: 1,
+    level: "season",
+    rating: 4,
+    isRewatch: false,
+    watchedDate: "2026-03-01T20:00:00Z",
+    reviewDate: "2026-03-02T20:00:00Z",
+    seasonId: 10,
+    overrides: undefined,
+    ...overrides,
+  } as unknown as Review;
+}
+
+/** A show with just what summarizeShows and the per-mode counters read. */
+function countShow(
+  name: string,
+  reviews: Review[],
+  extra: Partial<Show> = {},
+): Show {
+  return {
+    id: name,
+    name,
+    premiereYear: 2020,
+    reviews,
+    isMiniseries: false,
+    inProgressSeasonNumbers: [],
+    tmdb: null,
+    ...extra,
+  } as unknown as Show;
+}
+
+const NO_WATCHED_ONLY = { totalWatchedShows: 0, totalWatchedOnlyShows: 0 } as TvSummary;
+
+describe("summarizeShowsInFilter — the filtered dashboard's summary", () => {
+  // “The Lantern Keepers” survives a 2026 filter on its 2026 season, but
+  // it also has a 2024 and a 2025 season that are not 2026 viewing.
+  const lantern = countShow("The Lantern Keepers", [
+    countReview({ id: 1, watchedDate: "2024-05-01T20:00:00Z", rating: 1 }),
+    countReview({ id: 2, watchedDate: "2025-05-01T20:00:00Z", rating: 2 }),
+    countReview({ id: 3, watchedDate: "2026-05-01T20:00:00Z", rating: 5 }),
+    countReview({ id: 4, level: "episode", watchedDate: "2025-04-01T20:00:00Z", rating: 3 }),
+  ]);
+
+  it("counts only the reviews inside the watched-year filter", () => {
+    const summary = summarizeShowsInFilter([lantern], { watchedYears: [2026] }, NO_WATCHED_ONLY);
+    expect(summary.totalShows).toBe(1);
+    expect(summary.totalSeasonReviews).toBe(1);
+    expect(summary.totalEpisodeReviews).toBe(0);
+    // The distribution is the 2026 rating alone—no 1★/2★ from earlier years.
+    expect(summary.ratingDistributionByLevel.season).toEqual({ "5": 1 });
+    expect(summary.ratingDistribution).toEqual({ "5": 1 });
+  });
+
+  it("is the full summary with no filter, and never mutates the shows", () => {
+    const summary = summarizeShowsInFilter([lantern], undefined, NO_WATCHED_ONLY);
+    expect(summary.totalSeasonReviews).toBe(3);
+    expect(summary.totalEpisodeReviews).toBe(1);
+    expect(lantern.reviews).toHaveLength(4);
+  });
+});
+
+describe("firstWatchesInYearByMode — miniseries Show-level reviews are seasons", () => {
+  it("counts a miniseries Show-level first watch as a season (the stats “this year”)", () => {
+    const shows = [
+      // A miniseries reviewed once at the Show level: one show, one season.
+      countShow(
+        "Harbor of Glass",
+        [countReview({ id: 10, level: "show", seasonId: null })],
+        { isMiniseries: true },
+      ),
+      // An ordinary series with one season-level first watch.
+      countShow("Night Shift at Corvo", [countReview({ id: 11 })]),
+    ];
+    const { counts } = firstWatchesInYearByMode(shows, 2026);
+    expect(counts.season).toBe(2);
+    expect(counts.show).toBe(1);
+  });
+
+  it("drops reviews outside the review predicate (the filtered path)", () => {
+    const shows = [countShow("Night Shift at Corvo", [countReview({ id: 11, rating: 3 })])];
+    const onlyFive = (r: Review) => r.rating === 5;
+    expect(firstWatchesInYearByMode(shows, 2026, onlyFive).counts.season).toBe(0);
+  });
+});
+
+describe("rewatchesInYearByMode — the landing's “· {n} rewatches”", () => {
+  const shows = [
+    countShow("Night Shift at Corvo", [
+      // In-year rewatches: one episode, one season.
+      countReview({ id: 20, level: "episode", isRewatch: true }),
+      countReview({ id: 21, level: "season", isRewatch: true }),
+      // A first watch in-year—counted as new, not as a rewatch.
+      countReview({ id: 22, level: "episode" }),
+      // A rewatch from last year—out of the year.
+      countReview({ id: 23, level: "episode", isRewatch: true, watchedDate: "2025-12-31T20:00:00Z" }),
+      // An in-year rewatch whose date is a placeholder—undated, never counted.
+      countReview({
+        id: 24,
+        level: "episode",
+        isRewatch: true,
+        overrides: { undatedReviews: true },
+      } as Partial<Review>),
+    ]),
+    // A rewatched miniseries counts as both a Show and a Season rewatch.
+    countShow(
+      "Harbor of Glass",
+      [countReview({ id: 25, level: "show", seasonId: null, isRewatch: true })],
+      { isMiniseries: true },
+    ),
+  ];
+
+  it("counts in-year rewatches per mode, routed through the miniseries rule", () => {
+    expect(rewatchesInYearByMode(shows, 2026)).toEqual({ show: 1, season: 2, episode: 1 });
+  });
+
+  it("ignores out-of-year and undated rewatches", () => {
+    expect(rewatchesInYearByMode(shows, 2025)).toEqual({ show: 0, season: 0, episode: 1 });
+    expect(rewatchesInYearByMode(shows, 2024)).toEqual({ show: 0, season: 0, episode: 0 });
   });
 });

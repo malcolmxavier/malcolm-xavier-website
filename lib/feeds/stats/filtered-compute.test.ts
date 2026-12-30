@@ -12,6 +12,11 @@ import { describe, expect, it } from "vitest";
 import { computeFilmStats } from "./film-stats";
 import { computeTvStats } from "./tv-stats";
 import { computeConnectedStats } from "./connected-stats";
+import { getShows } from "../serializd";
+import {
+  firstWatchesInYearByMode,
+  rewatchesInYearByMode,
+} from "../serializd-utils";
 
 describe("computeFilmStats — narrowed corpus", () => {
   const unfiltered = computeFilmStats();
@@ -187,6 +192,21 @@ describe("computeTvStats — narrowed corpus", () => {
     const narrowed = computeTvStats({ genres: [topGenre] });
     expect(narrowed.lifetime.shows).toBeGreaterThan(0);
     expect(narrowed.lifetime.shows).toBeLessThanOrEqual(unfiltered.lifetime.shows);
+  });
+
+  it("a watched-year filter counts only that year's reviews", () => {
+    // Every in-year season review is either new or a rewatch, so the
+    // filtered season total is exactly their sum—no earlier-year reviews of
+    // a surviving show leak in. Same identity for episodes.
+    const year = new Date().getUTCFullYear();
+    const { shows } = getShows();
+    const fresh = firstWatchesInYearByMode(shows, year).counts;
+    const again = rewatchesInYearByMode(shows, year);
+    const inYear = computeTvStats({ watchedYears: [year] }).lifetime;
+    expect(inYear.seasonReviews).toBe(fresh.season + again.season);
+    expect(inYear.episodeReviews).toBe(fresh.episode + again.episode);
+    // And the headline “this year” is unchanged by filtering to this year.
+    expect(inYear.thisYear).toBe(unfiltered.lifetime.thisYear);
   });
 
   it("exclusion drops the excluded genre from the surviving distribution", () => {
