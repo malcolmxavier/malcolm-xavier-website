@@ -13,7 +13,7 @@
   "tmdbId": {},
   "posterPath": {},
   "isMiniseries": {
-    "_comment": "Triaged 2026-05-07 walkthrough. All TMDB-tagged Miniseries entries confirmed (true) except Pokémon Concierge (221301) which TMDB has wrong — season 2 was appended as additional season-1 episodes upstream, so it's actually a multi-season show. Steal (254071) overrides TMDB's Scripted tag because it reads as a single complete unit.",
+    "_comment": "Triaged 2026-05-07 walkthrough. All TMDB-tagged Miniseries entries confirmed (true) except Pokémon Concierge (221301) which TMDB has wrong — season 2 was appended as additional season-1 episodes upstream, so it's actually a multi-season show. Steal (254071) overrides TMDB's Scripted tag because it reads as a single complete unit. Triaged 2026-12-29: six TMDB Miniseries entries confirmed (true). Fool Night (326247) pinned false: a 12-episode anime adapting an ongoing manga, with a second season still possible, so it is a first season rather than a complete unit.",
     "108181": true,
     "257994": true,
     "259265": true,
@@ -48,7 +48,14 @@
     "95556": true,
     "221301": false,
     "134095": true,
-    "132016": true
+    "132016": true,
+    "270596": true,
+    "90259": true,
+    "258165": true,
+    "285322": true,
+    "332204": true,
+    "278178": true,
+    "326247": false
   },
   "watchedSeasons": {},
   "excludeFromWatching": {

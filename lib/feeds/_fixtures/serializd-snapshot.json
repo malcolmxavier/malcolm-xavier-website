@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-30T04:46:58.536Z",
+  "capturedAt": "2026-12-30T04:58:28.966Z",
   "summary": {
     "totalShows": 180,
     "totalShowReviews": 48,
@@ -165,7 +165,7 @@
       ],
       "watchedUnreviewedSeasonNumbers": [],
       "hasShowReview": false,
-      "isMiniseries": true,
+      "isMiniseries": false,
       "latestActivityDate": "2026-12-30T02:55:00Z",
       "primaryRating": 4,
       "liked": false
@@ -40157,7 +40157,7 @@
       ],
       "watchedUnreviewedSeasonNumbers": [],
       "hasShowReview": false,
-      "isMiniseries": true,
+      "isMiniseries": false,
       "latestActivityDate": "2026-12-30T02:55:00Z",
       "primaryRating": 4,
       "liked": false
