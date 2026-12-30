@@ -284,8 +284,13 @@ describe("snapshot reader — overrides applied at load", () => {
   it("keeps undated and notASeason reviews out of the season cadence series", () => {
     const stats = computeTvStats();
     const plotted = stats.temporal.seasonsByWeekday.reduce((n, [, c]) => n + c, 0);
+    // A season, for the charts, is anything the shared counting rule
+    // buckets as one—so a Show-level review on a miniseries counts too.
     const firstSeasonWatches = reviews.filter(
-      ({ r }) => r.level === "season" && r.watchedDate && !r.isRewatch,
+      ({ show, r }) =>
+        modesForReview(r.level, show.isMiniseries).includes("season") &&
+        r.watchedDate &&
+        !r.isRewatch,
     );
     const pinnedOut = firstSeasonWatches.filter(
       ({ r }) => parsed.undatedReviews.has(r.id) || parsed.notASeason.has(r.id),

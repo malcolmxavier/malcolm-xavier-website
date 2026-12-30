@@ -28,7 +28,6 @@ import {
   type Review as FilmReview,
 } from "../letterboxd-utils";
 import {
-  countsAsSeason,
   firstWatchesInYearByMode,
   hasDatedWatch,
   hasReviewOverride,
@@ -299,9 +298,19 @@ describe("computeTvStats — grain against the committed fixtures", () => {
   // subset would silently pass while shows went missing from the charts.
   const shows = getShows().shows;
   // The oracles below count season watch events through the same two
-  // predicates the compute body uses—`countsAsSeason` (notASeason pin)
-  // and `hasDatedWatch` (undatedReviews pin)—so an override in
+  // predicates the compute body uses—`asSeason` (the miniseries rule and
+  // the notASeason pin) and `hasDatedWatch` (undatedReviews pin)—so an override in
   // data/television/overrides.json moves both sides together.
+
+  // The pace line and the headline are two views of one count: the 2026
+  // curve has to end on the same number as “N seasons watched for the
+  // first time this year”, or the page contradicts itself.
+  it("ends the current year's pace line on the headline figure", () => {
+    const year = String(new Date().getUTCFullYear());
+    const curve = stats.temporal.seasonPaceByDay.find((c) => c.year === year);
+    const endpoint = curve ? curve.points[curve.points.length - 1][1] : 0;
+    expect(endpoint).toBe(stats.lifetime.thisYear);
+  });
 
   it("season cadence plots first watches only", () => {
     const plotted = stats.temporal.seasonsByWeekday.reduce((s, [, n]) => s + n, 0);
@@ -309,7 +318,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
       (n, s) =>
         n +
         (s.reviews || []).filter(
-          (r) => countsAsSeason(r) && hasDatedWatch(r) && isFirstShowWatch(r),
+          (r) => asSeason(s, r) && hasDatedWatch(r) && isFirstShowWatch(r),
         ).length,
       0,
     );
@@ -321,14 +330,14 @@ describe("computeTvStats — grain against the committed fixtures", () => {
     const seasonWatchEvents = shows.reduce(
       (n, s) =>
         n +
-        (s.reviews || []).filter((r) => countsAsSeason(r) && hasDatedWatch(r)).length,
+        (s.reviews || []).filter((r) => asSeason(s, r) && hasDatedWatch(r)).length,
       0,
     );
     const rewatched = shows.reduce(
       (n, s) =>
         n +
         (s.reviews || []).filter(
-          (r) => countsAsSeason(r) && hasDatedWatch(r) && !isFirstShowWatch(r),
+          (r) => asSeason(s, r) && hasDatedWatch(r) && !isFirstShowWatch(r),
         ).length,
       0,
     );
@@ -352,7 +361,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
         (n, s) =>
           n +
           (s.reviews || []).filter(
-            (r) => countsAsSeason(r) && hasDatedWatch(r) && isFirstShowWatch(r),
+            (r) => asSeason(s, r) && hasDatedWatch(r) && isFirstShowWatch(r),
           ).length,
         0,
       );

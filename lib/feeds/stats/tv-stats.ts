@@ -24,12 +24,14 @@ import {
   applyShowFilters,
   firstWatchesInYearByMode,
   countsAsSeason,
+  hasReviewOverride,
   hasDatedWatch,
   isFirstWatch,
   makeShowReviewFilter,
   summarizeShowsInFilter,
 } from "../serializd-utils";
 import type { Show, ShowFilters, TvSummary } from "../serializd-utils";
+import { modesForReview } from "../serializd-mode-counts.mjs";
 import { getEnrichedShows } from "../enrichment";
 import type { EnrichedShow } from "../enrichment";
 import { avgFromDist, contrastE, meanOf, rank, type Contrast } from "./shrinkage";
@@ -335,9 +337,13 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   // before the enrichment cron reaches it still belongs on a "when did I
   // watch" chart. See the TvCorpus comment.
   //
-  // The level split goes through `countsAsSeason` (a notASeason pin is no
-  // season completion), and `hasDatedWatch` drops a review whose date is a
-  // placeholder (overrides.json#undatedReviews) — it has no point to plot.
+  // The level split goes through `modesForReview`, the same rule every
+  // count on /television uses: a Show-level review on a miniseries is
+  // also a season completion, and a notASeason pin plots as an episode
+  // rather than a season. So the charts' 2026 line ends on the same
+  // number as the “new in 2026” headline. `hasDatedWatch` drops a review
+  // whose date is a placeholder (overrides.json#undatedReviews), since it
+  // has no point to plot.
   //
   // Two gates beyond the level split, matching /films:
   // - `isFirstWatch` — these are discovery tiles, so a rewatched season
@@ -352,7 +358,11 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
       (s.reviews || [])
         .filter(
           (r) =>
-            (level === "season" ? countsAsSeason(r) : r.level === level) &&
+            modesForReview(
+              r.level,
+              s.isMiniseries,
+              hasReviewOverride(r, "notASeason"),
+            ).includes(level) &&
             hasDatedWatch(r) &&
             isFirstWatch(r) &&
             reviewMatchesFilters(r),
@@ -374,14 +384,9 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   // Counted through `firstWatchesInYearByMode`—the same helper the
   // /television landing's “{n} new in {year}” reads—restricted to the
   // reviews inside the active filters, so the dashboard and the landing
-  // report one number. That helper applies the locked miniseries
-  // double-count rule (a Show-level review on a miniseries is also a
-  // season), so this headline intentionally does NOT share an event set
-  // with the cadence tiles above: `seasonDates` plots season-level
-  // reviews only, and a miniseries logged as a Show review is a season
-  // here but not a point on those charts. The headline answers “how many
-  // seasons were new to me,” where the rule applies; the charts plot
-  // dated season-level watch events.
+  // report one number. The cadence tiles above route through the same
+  // `modesForReview` rule, so this headline is also where the 2026 pace
+  // line ends.
   //
   // Computed here rather than in `summarizeShows` because the persisted
   // summary is written by the refresh scripts (a separate implementation),
