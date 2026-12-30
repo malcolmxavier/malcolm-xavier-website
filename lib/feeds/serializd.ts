@@ -18,9 +18,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import {
-  convertShowsToPacific,
-  toPacificWallClock,
-} from "./serializd-pacific-time.mjs";
+  convertShowsToLogTime,
+  toLogWallClock,
+} from "./serializd-log-time.mjs";
 import {
   parseReviewOverrides,
   stampReviewOverrides,
@@ -196,10 +196,10 @@ function loadCache(): SnapshotCache {
         `\`npm run television:bootstrap\`.`,
     );
   }
-  // Order matters: dates go to Pacific time first, so the override
+  // Order matters: dates go to local time first, so the override
   // pass below rebuilds each show's watched years and the summary
-  // from the Pacific dates rather than the raw UTC ones.
-  applyPacificTime(parsed);
+  // from the local dates rather than the raw UTC ones.
+  applyLogTime(parsed);
   applyReviewOverrides(parsed);
   cachedState = {
     snapshot: parsed,
@@ -215,7 +215,8 @@ function loadSnapshot(): SerializdSnapshot {
 }
 
 /**
- * Re-date every television log in Pacific time, in place, before
+ * Re-date every television log in the time zone he lived in when he
+ * logged it (Central until Sep 30, 2025, then Pacific), in place, before
  * anything else reads the snapshot.
  *
  * Serializd stores each log as a UTC instant; the owner's rule is
@@ -225,18 +226,18 @@ function loadSnapshot(): SerializdSnapshot {
  * hold PACIFIC WALL-CLOCK TIME WRITTEN IN UTC NOTATION
  * ("2026-03-03T22:30:00Z" for 10:30pm in LA), not a true UTC
  * instant. That lets every existing reader — `.slice(0, 10)`,
- * `startsWith(year)`, `getUTCDay()` — see the Pacific date without
- * knowing any of this. See serializd-pacific-time.mjs.
+ * `startsWith(year)`, `getUTCDay()` — see the local date without
+ * knowing any of this. See serializd-log-time.mjs.
  *
  * `showById` holds separate copies after JSON.parse, so it is
  * converted too; the helper converts each object at most once.
  * `watchedYearSet` and the summary are rebuilt from these values by
  * `applyReviewOverrides`, which runs next.
  */
-function applyPacificTime(snap: SerializdSnapshot): void {
-  convertShowsToPacific([...snap.shows, ...Object.values(snap.showById)]);
+function applyLogTime(snap: SerializdSnapshot): void {
+  convertShowsToLogTime([...snap.shows, ...Object.values(snap.showById)]);
   for (const w of snap.watchedOnlyShows ?? []) {
-    w.dateAdded = toPacificWallClock(w.dateAdded);
+    w.dateAdded = toLogWallClock(w.dateAdded);
   }
 }
 

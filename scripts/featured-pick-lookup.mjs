@@ -24,7 +24,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-import { toPacificWallClock } from "../lib/feeds/serializd-pacific-time.mjs";
+import { toLogWallClock } from "../lib/feeds/serializd-log-time.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const [kind, ...words] = process.argv.slice(2);
@@ -83,11 +83,11 @@ if (kind === "film") {
       // The value TV_PICK.showId takes.
       showId: s.serializdShowId,
       reviews: s.reviews?.length ?? 0,
-      // The fixture is raw UTC; the site dates logs in Pacific time,
+      // The fixture is raw UTC; the site dates logs in local time,
       // so convert before taking the day, to match what the page shows.
       latestWatched:
         (s.reviews ?? [])
-          .map((r) => String(toPacificWallClock(r.watchedDate ?? "")).slice(0, 10))
+          .map((r) => String(toLogWallClock(r.watchedDate ?? "")).slice(0, 10))
           .sort()
           .at(-1) ?? null,
       pageUrl: s.slug ? `/television/${s.slug}` : null,

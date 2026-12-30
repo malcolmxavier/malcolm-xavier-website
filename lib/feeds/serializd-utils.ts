@@ -100,7 +100,7 @@ export type Review = {
    * the API's `dateAdded`. Used as the secondary sort key when
    * watchedDate ties.
    *
-   * Same time-zone caveat as `watchedDate`: Pacific wall-clock time
+   * Same time-zone caveat as `watchedDate`: local wall-clock time
    * in UTC notation after load.
    */
   reviewDate: string;
@@ -545,8 +545,8 @@ export type Show = {
    * episode reviews even when no Season/Show review has been
    * written yet.
    *
-   * Rebuilt at load from the Pacific-converted `reviewDate`s, so it
-   * carries the same caveat: Pacific wall-clock time in UTC notation.
+   * Rebuilt at load from the locally converted `reviewDate`s, so it
+   * carries the same caveat: local wall-clock time in UTC notation.
    */
   latestActivityDate: string;
   /** Most-recent review's rating. Surfaced on card when no per-review filter is active. */
