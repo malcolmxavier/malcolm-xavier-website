@@ -413,12 +413,12 @@ describe("collapsesToMiniseriesLayout", () => {
   it("never collapses a show the owner flagged as multi-season", () => {
     expect(collapsesToMiniseriesLayout({ ...base, isMiniseries: false })).toBe(false);
   });
-  it("keeps the season layout when episode reviews exist", () => {
+  it("still collapses when episode reviews exist (they list under the review)", () => {
     const withEpisode = {
       ...base,
       reviews: [...base.reviews, { level: "episode", seasonId: 11 }],
     } as unknown as Show;
-    expect(collapsesToMiniseriesLayout(withEpisode)).toBe(false);
+    expect(collapsesToMiniseriesLayout(withEpisode)).toBe(true);
   });
   it("counts Specials as a season only when there's activity on them", () => {
     const quietSpecials = {

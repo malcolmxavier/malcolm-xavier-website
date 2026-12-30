@@ -1260,9 +1260,9 @@ export function buildInProgressCards(shows: Show[]): InProgressCard[] {
  * such as list pages, so a link never points at an anchor the page
  * doesn't render.
  *
- * It collapses only when the owner flagged the show a miniseries, it has
- * at most one season on the page, and no episode-level reviews exist,
- * since there would be nowhere to put them. Specials (season 0) count as
+ * It collapses when the owner flagged the show a miniseries and it has
+ * at most one season on the page. Episode reviews don't stop it: the
+ * detail page lists them under the whole-show review. Specials (season 0) count as
  * a season on the page only when there's activity on them, matching the
  * detail page's own season list.
  */
@@ -1278,7 +1278,6 @@ export function collapsesToMiniseriesLayout(
   >,
 ): boolean {
   if (!show.isMiniseries) return false;
-  if (show.reviews.some((r) => r.level === "episode")) return false;
   const specials = show.seasons.find((s) => s.seasonNumber === 0);
   const specialsShown =
     specials !== undefined &&

@@ -70,6 +70,7 @@ import {
   slugifyGenre,
   typeLabelOfShow,
   collapsesToMiniseriesLayout,
+  compareInProgressDesc,
   type CompletedCard,
   type InProgressCard as InProgressCardType,
   type Review,
@@ -366,9 +367,8 @@ export default async function TelevisionDetailPage({
   const listPlacements = showListPlacements(show.serializdShowId);
   // Miniseries: a single "season" that IS the whole show. Drop the
   // redundant "Season by season" block and give the whole-show review
-  // room. Guarded off when episode-level reviews exist (nothing to fold
-  // them into) so we never hide content. Decided by the owner's flag
-  // (`show.isMiniseries`), which overrides TMDB's type either way.
+  // room, with any episode notes listed under it. Decided by the owner's
+  // flag (`show.isMiniseries`), which overrides TMDB's type either way.
   // Shared with list pages via collapsesToMiniseriesLayout, so a list's
   // #season link and this page always agree on whether the anchor exists.
   const isMiniseries = collapsesToMiniseriesLayout(show);
@@ -384,6 +384,13 @@ export default async function TelevisionDetailPage({
       : miniSeasonReview
         ? [miniSeasonReview]
         : [];
+  // A miniseries' episode notes move up with its review: the season block
+  // they normally live in isn't rendered, so they list under the
+  // whole-show take instead and nothing is hidden.
+  const miniEpisodeReviews =
+    isMiniseries && orderedSeasons[0]
+      ? (episodeReviewsByNum.get(orderedSeasons[0].seasonNumber) ?? [])
+      : [];
   // The hero share bakes in the whole-show take's card. Its flat index
   // into show.reviews keys the review-image route; undefined when the
   // show has no show-level (or promoted miniseries) review — a
@@ -746,7 +753,9 @@ export default async function TelevisionDetailPage({
             (whose single-season review is promoted here so the whole show
             reads as one piece — no redundant "Season by season" block).
             Also home to show-level / miniseries ranked-list placements. */}
-        {wholeShowReviews.length > 0 || wholeShowPlacements.length > 0 ? (
+        {wholeShowReviews.length > 0 ||
+        wholeShowPlacements.length > 0 ||
+        miniEpisodeReviews.length > 0 ? (
           <Section padding="md" bordered>
             <div
               id="show-review"
@@ -774,6 +783,30 @@ export default async function TelevisionDetailPage({
                       enableShareBreakout={false}
                     />
                   ))}
+                  {/* Episode notes for a miniseries, the same list the
+                      season block shows on a multi-season show. */}
+                  {miniEpisodeReviews.length > 0 ? (
+                    <Stack gap="300">
+                      <Kicker>Episode notes</Kicker>
+                      <ul
+                        role="list"
+                        style={{ listStyle: "none", padding: 0, margin: 0 }}
+                      >
+                        {miniEpisodeReviews.map((r) => (
+                          <li
+                            key={r.id}
+                            style={{
+                              paddingTop: 12,
+                              paddingBottom: 12,
+                              borderTop: "1px solid var(--border-default)",
+                            }}
+                          >
+                            <EpisodeRow review={r} />
+                          </li>
+                        ))}
+                      </ul>
+                    </Stack>
+                  ) : null}
                   <ListPlacements placements={wholeShowPlacements} />
                 </Stack>
               </div>
@@ -1605,11 +1638,9 @@ function findContextualNeighbors(
   let orderedShows: Show[];
   if (pathname === "/television/watching") {
     const cards = buildInProgressCards(shows);
-    cards.sort((a, b) => {
-      const aDate = a.episodeReviews[0]?.reviewDate ?? "";
-      const bDate = b.episodeReviews[0]?.reviewDate ?? "";
-      return bDate.localeCompare(aDate);
-    });
+    // Same order as the /television/watching page itself (newest watch
+    // first), so the previous/next links follow the grid.
+    cards.sort(compareInProgressDesc);
     orderedShows = uniqueShowsInOrder(cards.map((c: InProgressCardType) => c.show));
   } else if (pathname.startsWith("/television/genre/")) {
     const slug = pathname.slice("/television/genre/".length);
