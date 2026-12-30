@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-29T23:45:36.235Z",
+  "capturedAt": "2026-12-30T00:45:36.254Z",
   "meta": {
     "films": 852,
-    "shows": 175,
+    "shows": 177,
     "collections": 82
   },
   "films": {
@@ -97247,6 +97247,147 @@
         }
       ]
     },
+    "81723": {
+      "ratings": {
+        "imdb": 8.1,
+        "metacritic": 71,
+        "metacriticUser": 5.9,
+        "tomatoes": 91,
+        "rtAudience": 71,
+        "letterboxd": null,
+        "trakt": 83
+      },
+      "country": "US",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 0
+        },
+        {
+          "n": 1
+        },
+        {
+          "n": 2
+        },
+        {
+          "n": 3
+        },
+        {
+          "n": 4
+        },
+        {
+          "n": 5
+        }
+      ],
+      "cast": [
+        {
+          "id": 1308445,
+          "name": "Carrie Coon",
+          "eps": 33
+        },
+        {
+          "id": 937913,
+          "name": "Morgan Spector",
+          "eps": 33
+        },
+        {
+          "id": 2527631,
+          "name": "Louisa Jacobson",
+          "eps": 33
+        },
+        {
+          "id": 1631771,
+          "name": "Denée Benton",
+          "eps": 33
+        },
+        {
+          "id": 77264,
+          "name": "Ashlie Atkinson",
+          "eps": 23
+        },
+        {
+          "id": 2645830,
+          "name": "Ben Ahlers",
+          "eps": 33
+        },
+        {
+          "id": 2424217,
+          "name": "Kelley Curran",
+          "eps": 23
+        },
+        {
+          "id": 2432948,
+          "name": "Jordan Donica",
+          "eps": 16
+        },
+        {
+          "id": 527313,
+          "name": "Taissa Farmiga",
+          "eps": 33
+        },
+        {
+          "id": 77023,
+          "name": "Jack Gilpin",
+          "eps": 33
+        },
+        {
+          "id": 37891,
+          "name": "Simon Jones",
+          "eps": 33
+        },
+        {
+          "id": 49827,
+          "name": "Michael Cerveris",
+          "eps": 15
+        },
+        {
+          "id": 1473142,
+          "name": "Celia Keenan-Bolger",
+          "eps": 33
+        },
+        {
+          "id": 1263515,
+          "name": "Thomas Cocquerel",
+          "eps": 9
+        },
+        {
+          "id": 1173231,
+          "name": "Ben Lamb",
+          "eps": 20
+        },
+        {
+          "id": 10386,
+          "name": "Debra Monk",
+          "eps": 33
+        },
+        {
+          "id": 2517,
+          "name": "Donna Murphy",
+          "eps": 27
+        },
+        {
+          "id": 163730,
+          "name": "Kristine Nielsen",
+          "eps": 32
+        },
+        {
+          "id": 45651,
+          "name": "Kelli O'Hara",
+          "eps": 33
+        },
+        {
+          "id": 1436106,
+          "name": "Patrick Page",
+          "eps": 24
+        }
+      ],
+      "creators": [
+        {
+          "id": 10747,
+          "name": "Julian Fellowes"
+        }
+      ]
+    },
     "82596": {
       "ratings": {
         "imdb": 6.8,
@@ -98238,6 +98379,139 @@
         {
           "id": 1215681,
           "name": "Alison Schapker"
+        }
+      ]
+    },
+    "90259": {
+      "ratings": {
+        "imdb": 6.4,
+        "metacritic": 70,
+        "metacriticUser": 6.9,
+        "tomatoes": 79,
+        "rtAudience": 55,
+        "letterboxd": 3.5,
+        "trakt": 63
+      },
+      "country": "us",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 0
+        },
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 9642,
+          "name": "Jude Law",
+          "eps": 6
+        },
+        {
+          "id": 77795,
+          "name": "Katherine Waterston",
+          "eps": 6
+        },
+        {
+          "id": 2146942,
+          "name": "Freya Allan",
+          "eps": 6
+        },
+        {
+          "id": 1240353,
+          "name": "John Dagleish",
+          "eps": 6
+        },
+        {
+          "id": 185460,
+          "name": "Mark Lewis Jones",
+          "eps": 6
+        },
+        {
+          "id": 1513856,
+          "name": "Börje Lundberg",
+          "eps": 6
+        },
+        {
+          "id": 14887,
+          "name": "Paddy Considine",
+          "eps": 6
+        },
+        {
+          "id": 1639,
+          "name": "Emily Watson",
+          "eps": 6
+        },
+        {
+          "id": 2033398,
+          "name": "Jessie Ross",
+          "eps": 3
+        },
+        {
+          "id": 19903,
+          "name": "Richard Bremmer",
+          "eps": 3
+        },
+        {
+          "id": 2185259,
+          "name": "Tai Golding",
+          "eps": 1
+        },
+        {
+          "id": 2798731,
+          "name": "Tabitha Byron",
+          "eps": 1
+        },
+        {
+          "id": 2787570,
+          "name": "Mani Lad",
+          "eps": 2
+        },
+        {
+          "id": 2778633,
+          "name": "Stanley Auckland",
+          "eps": 4
+        },
+        {
+          "id": 2787569,
+          "name": "Lauren Byrne",
+          "eps": 4
+        },
+        {
+          "id": 2412223,
+          "name": "Sonera Angel",
+          "eps": 3
+        },
+        {
+          "id": 2064124,
+          "name": "Nico Parker",
+          "eps": 3
+        },
+        {
+          "id": 2805160,
+          "name": "Charlotte Gairdner-Mihell",
+          "eps": 3
+        },
+        {
+          "id": 71281,
+          "name": "Paul Kaye",
+          "eps": 3
+        },
+        {
+          "id": 87096,
+          "name": "George Potts",
+          "eps": 3
+        }
+      ],
+      "creators": [
+        {
+          "id": 1246154,
+          "name": "Dennis Kelly"
+        },
+        {
+          "id": 2537254,
+          "name": "Felix Barrett"
         }
       ]
     },
