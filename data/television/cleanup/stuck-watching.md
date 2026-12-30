@@ -1,13 +1,15 @@
 # Stuck Watching
 
 **Severity:** non-blocking
-**Unresolved:** 0
+**Unresolved:** 3
 **Accepted (won't-fix):** 0
-**Last regenerated:** 2026-07-15T23:49:15.196Z
+**Last regenerated:** 2026-12-30T04:46:58.542Z
 
 Seasons with episode entries but no Season-level review where the most-recent episode entry is >180 days old. Likely finished IRL but missing the Season write-up. Either write the Season review or accept perpetual /television/watching placement.
 
----
+## Active rows
 
-_No active rows. Either nothing matches this category, or every match is in the Accepted block._
+- `250220#s1`  **The Miniature Wife** S1 235d stale 1 ep reviews
+- `257519#s1`  **Bait** S1 258d stale 3 ep reviews
+- `1667#s51`  **Saturday Night Live** S51 290d stale 1 ep reviews
 
