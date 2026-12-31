@@ -144,3 +144,17 @@ canonical .docx edit does not reach it (see "Why a dual source of truth").
 marketplace fulfillment metric". Summaries and role context lines are
 slightly more formal and keep their articles, because they are sentences
 rather than compressed claims.
+
+## Line breaks on desktop
+
+A wrapped bullet or context line may break anywhere, as long as its last
+line fills at least a fifth of the column. When it wouldn't, the line
+breaks between phrases instead: wrap the smallest whole phrase that holds
+the overflow in `<Keep>` (defined in `resume-data.tsx`), and it moves down
+together while line one stays full. Never split a preposition from its
+object. `text-wrap: balance` was tried and rejected: evened lines look
+worse than a full first line.
+
+`npm run resume:wrap` checks the rule at 1280, 1440, and 1664px against a
+running site and names any line that fails. Line length in the
+downloadable files is a separate rule, measured in the docx.

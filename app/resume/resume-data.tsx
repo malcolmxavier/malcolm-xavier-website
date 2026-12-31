@@ -25,6 +25,26 @@
 import { Link, type LinkAccent } from "@/components/primitives/Link";
 import type { SubBrand } from "@/lib/sub-brands";
 
+/**
+ * Keep — marks the closing phrase of a résumé line as one unit that
+ * cannot break inside, from desktop width (1280px) up.
+ *
+ * The rule it carries (Malcolm's, 2026-12-31): a wrapped line may break
+ * anywhere so long as its second line fills at least a fifth of the
+ * column. When it would not, the line breaks between phrases instead:
+ * the smallest whole phrase that contains the overflow moves down
+ * together, and line one stays as full as it can. Marking that phrase
+ * is how the rule becomes something the browser can execute, because
+ * a phrase that cannot break either fits on line one or drops whole.
+ *
+ * Below xl the span is ordinary text, so a phrase wider than a narrow
+ * column can still wrap. `npm run resume:wrap` reports any line that
+ * breaks the rule at desktop widths.
+ */
+export function Keep({ children }: { children: React.ReactNode }) {
+  return <span className="xl:whitespace-nowrap">{children}</span>;
+}
+
 export type ResumeContact = {
   email: string;
   phone: string;
@@ -54,8 +74,9 @@ export type ResumeRole = {
   title: string;
   /** Human-readable date span, e.g. "Feb 2024 – Oct 2025". */
   dates: string;
-  /** One-line context: what the company is + what Malcolm did. */
-  context: string;
+  /** One-line context: what the company is + what Malcolm did.
+   *  ReactNode so a closing phrase can be wrapped in <Keep>. */
+  context: React.ReactNode;
   /** Achievement bullets, written in past-tense action voice.
    *  React.ReactNode (not just string) so individual bullets can
    *  embed inline <Link>s for orgs / projects mentioned in the
@@ -77,7 +98,7 @@ export type ResumeEducation = {
   dates: string;
   credential: string;
   honors?: string;
-  context?: string;
+  context?: React.ReactNode;
   /**
    * Education detail lines. Typed as React.ReactNode (not just string)
    * so a line can embed an inline <Link> — e.g. a presentation title
@@ -212,10 +233,10 @@ export const ROLES: ResumeRole[] = [
     context:
       "Independent product practice for growth, data, and AI work.",
     bullets: [
-      <>Build <Link href="/booth">The Booth</Link>, my own product operating system on Claude Code: one prioritized day across everything I’m working on, scheduled agents, and every automated write logged and reversible</>,
+      <>Build <Link href="/booth">The Booth</Link>, my own product operating system on Claude Code: one prioritized day across everything I’m working on, scheduled agents, <Keep>and every automated write logged and reversible</Keep></>,
       "Manage privacy rules for The Booth’s automation: jobs with internet access can’t reach PII",
       <><strong><Link href="https://www.fleetai.com">Fleet</Link></strong> (2026): trained agents by writing prompts and completing workflows in simulated environments</>,
-      <><strong><Link href="https://www.dataannotation.tech">DataAnnotation</Link></strong> (2023–2026): designed prompts, criteria, and rubrics for LLM and agent evaluation using chain of thought (CoT) and meta-prompting; graded model output</>,
+      <><strong><Link href="https://www.dataannotation.tech">DataAnnotation</Link></strong> (2023–2026): designed prompts, criteria, and rubrics for LLM and agent evaluation <Keep>using chain of thought (CoT) and meta-prompting; graded model output</Keep></>,
       <><strong><Link href="https://www.artistgrowth.com">Artist Growth</Link></strong> (2022): audited GDPR/CCPA compliance for music-industry SaaS platform</>,
     ],
   },
@@ -227,14 +248,14 @@ export const ROLES: ResumeRole[] = [
     title: "Senior Product Manager, Audience Relationships",
     dates: "Feb 2024 – Oct 2025",
     context:
-      "“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth program and MarTech platform for 40+ brands and 22M+ users.",
+      <>“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth program and MarTech platform <Keep>for 40+ brands and 22M+ users.</Keep></>,
     bullets: [
       <><strong>Tripled network’s email revenue growth rate</strong> with growth programs built on reusable components</>,
       <>Architected registration and notifications for user commenting, <strong>new $2.2M+ annual revenue channel</strong></>,
       <>Launched Follow This Topic, topical newsletters with <strong>3x open rates and 2x user LTV</strong> vs. flagship</>,
       "Owned newsletter preference center and its roadmap into user accounts and personalization",
       "Architected consent data across CDP and MarTech stack, from schema and flow to access and deletion",
-      "Sized AI-based personalization strategy with models in SQL, BigQuery, and Connected Sheets, and operationalized experiments to test it",
+      <>Sized AI-based personalization strategy with models in SQL, BigQuery, and Connected Sheets, <Keep>and operationalized experiments to test it</Keep></>,
       <>Enabled onsite print subscription sales, <strong>growing that revenue 115% YoY</strong></>,
       <>Partnered with data science and operations to scale recipe recommendation service and drive <strong>2x traffic</strong></>,
       <>Facilitated <strong>80+ member community of practice</strong> on product discovery</>,
@@ -254,7 +275,7 @@ export const ROLES: ResumeRole[] = [
       <><strong>Scaled ingestion 350% YoY</strong>, enabling downstream ML classification, search, and reporting</>,
       <>Prioritized parsing and content-type models with data engineering, <strong>cutting reported parsing errors 45% YoY</strong></>,
       <><strong>Expanded historical coverage 500%</strong> with backfill, closing volume-parity gap with legacy competitors</>,
-      "Made pipeline health visible in Grafana, then led decomposition of ingestion monolith, improving ETL cost, scalability, and reliability",
+      <>Made pipeline health visible in Grafana, then led decomposition of ingestion monolith, <Keep>improving ETL cost, scalability, and reliability</Keep></>,
       "Evaluated and scoped content vendor integrations with partnerships and legal, one later acquired outright",
       "Liaised with external content vendors and developers to ensure data-processing compliance",
       "Specced third-party content and data integrations over APIs, SFTP, and feeds",
@@ -270,10 +291,10 @@ export const ROLES: ResumeRole[] = [
     title: "Product Manager",
     dates: "Sep 2020 – Feb 2022",
     context:
-      "SaaS UXR tool and marketplace for researchers and participants. Led researcher‑side Core pod, then Matching, the platform pod behind the marketplace.",
+      <>SaaS UXR tool and marketplace for researchers and participants. Led researcher‑side Core pod, then Matching, <Keep>the platform pod behind the marketplace.</Keep></>,
     bullets: [
-      <><strong>Grew re-recruitment usage 135%</strong> by diagnosing feature comprehension gap and rewriting UX copy and iconography</>,
-      <>Launched occupation and skills targeting and tuned invitation batch size, cadence, and composition, <strong>lifting core marketplace fulfillment metric 15%</strong></>,
+      <><strong>Grew re-recruitment usage 135%</strong> by diagnosing feature comprehension gap <Keep>and rewriting UX copy and iconography</Keep></>,
+      <>Launched occupation and skills targeting and tuned invitation batch size, cadence, and composition, <Keep><strong>lifting core marketplace fulfillment metric 15%</strong></Keep></>,
       "Built SQL queries and dashboards in Mode to monitor and report on marketplace operations",
       "Led update to self-serve pricing, including pay-per-session option, onsite creative, and purchase flow",
     ],
@@ -287,12 +308,12 @@ export const ROLES: ResumeRole[] = [
     title: "Admissions Lead, Project Manager",
     dates: "Jun 2018 – Feb 2020",
     context:
-      "Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end for 5,000+ applicants a year.",
+      <>Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end <Keep>for 5,000+ applicants a year.</Keep></>,
     bullets: [
       <>Scaled enrollment funnel to <strong>$30M+ in annual revenue, up 170% YoY</strong></>,
       "Partnered with engineering to automate applicant flow across HubSpot, HackerRank, and Zapier",
       "Built enrollment dashboards in HubSpot for live visibility into funnel performance",
-      <>Screened every applicant’s code in HackerRank; trained and managed <strong>~40 contract interviewers</strong> for those who passed</>,
+      <>Screened every applicant’s code in HackerRank; <Keep>trained and managed <strong>~40 contract interviewers</strong> for those who passed</Keep></>,
     ],
   },
   {
@@ -344,7 +365,8 @@ export const EDUCATION: ResumeEducation[] = [
         Presentation:{" "}
         <Link href="/research/ethics-video-sharing-apps">
           “When You Hear Some Feedback, Keep Going Take It Higher: Legal,
-          Technical, and Ethical Notes for the Future of Video-Sharing Apps”
+          Technical, and Ethical Notes{" "}
+          <Keep>for the Future of Video-Sharing Apps”</Keep>
         </Link>
       </>,
     ],
