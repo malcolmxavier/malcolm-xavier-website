@@ -207,31 +207,16 @@ export const ROLES: ResumeRole[] = [
     // Remote-only for the practice; the LA reference stays on the top-level
     // contact block, not the role, so the entry reads as location-agnostic.
     location: "Remote",
-    title: "Principal Consultant",
+    title: "Senior Product Manager",
     dates: "Feb 2022 – Present",
     context:
-      "Independent product, data, and content-strategy practice—growth systems, MarTech and customer data platforms, privacy-aware data governance, AI-native operations, and AI training and evaluation.",
+      "Independent product practice for growth, data, and AI work.",
     bullets: [
-      <>Build and operate <Link href="/booth">The Booth</Link> on Claude Code, the AI-native system I plan and ship my own work from, this site and my published writing included: six workstreams merged into one prioritized day, agents that run unattended on a schedule, and every automated write logged with an undo</>,
-      <>Set the privacy rules for The Booth’s automation: the jobs that can reach the internet can’t reach personal data</>,
-      <><strong><Link href="https://www.fleetai.com">Fleet</Link></strong> (2026–present): AI training data for agent research—prompt development, and sessions in simulated environments that logged every change</>,
-      <><strong><Link href="https://www.dataannotation.tech">DataAnnotation</Link></strong> (2023–2026): LLM and agent training and evaluation—wrote prompts, criteria, and rubrics using CoT and meta-prompting, adversarial prompts included; graded model responses and peer-reviewed other contributors’ work</>,
-      <>
-        <strong>
-          <Link href="https://www.artistgrowth.com">Artist Growth</Link>
-        </strong>{" "}
-        (2022): product operations and GDPR/CCPA compliance for
-        music-industry SaaS
-      </>,
-      <>
-        <strong>
-          <Link href="https://www.nefa.org">
-            New England Foundation for the Arts
-          </Link>
-        </strong>{" "}
-        (2022): content strategy
-      </>,
-      "Analytics architecture and data strategy for a private client (2022)",
+      <>Build <Link href="/booth">The Booth</Link>, my own product operating system on Claude Code: one prioritized day across everything I’m working on, scheduled agents, and every automated write logged and reversible</>,
+      "Manage privacy rules for The Booth’s automation: jobs with internet access can’t reach PII",
+      <><strong><Link href="https://www.fleetai.com">Fleet</Link></strong> (2026): trained agents by writing prompts and completing workflows in simulated environments</>,
+      <><strong><Link href="https://www.dataannotation.tech">DataAnnotation</Link></strong> (2023–2026): designed prompts, criteria, and rubrics for LLM and agent evaluation using chain of thought (CoT) and meta-prompting; graded model output</>,
+      <><strong><Link href="https://www.artistgrowth.com">Artist Growth</Link></strong> (2022): audited GDPR/CCPA compliance for music-industry SaaS platform</>,
     ],
   },
   {
@@ -242,18 +227,17 @@ export const ROLES: ResumeRole[] = [
     title: "Senior Product Manager, Audience Relationships",
     dates: "Feb 2024 – Oct 2025",
     context:
-      "“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth and MarTech platform for 40+ brands and 22M+ users.",
+      "“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth program and MarTech platform for 40+ brands and 22M+ users.",
     bullets: [
-      <><strong>Grew email revenue 33% YoY</strong> with reusable components and lifecycle marketing playbooks</>,
+      <><strong>Tripled network’s email revenue growth rate</strong> with growth programs built on reusable components</>,
+      <>Architected registration and notifications for user commenting, <strong>new $2.2M+ annual revenue channel</strong></>,
+      <>Launched Follow This Topic, topical newsletters with <strong>3x open rates and 2x user LTV</strong> vs. flagship</>,
+      "Owned newsletter preference center and its roadmap into user accounts and personalization",
+      "Architected consent data across CDP and MarTech stack, from schema and flow to access and deletion",
+      "Sized AI-based personalization strategy with models in SQL, BigQuery, and Connected Sheets, and operationalized experiments to test it",
+      <>Enabled onsite print subscription sales, <strong>growing that revenue 115% YoY</strong></>,
       <>Partnered with data science and operations to scale recipe recommendation service and drive <strong>2x traffic</strong></>,
-      <>Introduced a content-specific newsletter program with <strong>3x open rates and 2x user LTV</strong></>,
-      "Owned the newsletter preference center and its roadmap into user accounts and personalization",
-      "Architected consent data schema, flow, access, and deletion across the CDP and MarTech stack",
-      <>Established <strong>new $2.2M+ annual revenue channel</strong> by supporting launch of user commenting</>,
-      "Operationalized experiments to enable AI-based personalized acquisition and engagement",
-      "Built models in SQL, BigQuery, and Connected Sheets to size achievable outcomes that informed the AI-based personalization strategy",
-      <>Facilitated <strong>80+ member community of practice</strong> focused on product discovery skills</>,
-      <>Enabled onsite transactions to <strong>increase print subscription revenue 115% YoY</strong></>,
+      <>Facilitated <strong>80+ member community of practice</strong> on product discovery</>,
     ],
     relatedCaseStudies: ["people-inc"],
   },
@@ -268,10 +252,10 @@ export const ROLES: ResumeRole[] = [
       "SaaS reporting tool for PR professionals. Scaled the content platform behind search and monitoring.",
     bullets: [
       <><strong>Scaled ingestion 350% YoY</strong>, enabling downstream ML classification, search, and reporting</>,
-      <>Improved core AI/ML model accuracy, <strong>reducing parsing errors by 45% YoY</strong></>,
-      <>Backfilled content and data to achieve a <strong>500% increase in historical coverage</strong></>,
-      "Led the initiative to decompose the ingestion monolith, improving ETL cost, scalability, and reliability",
-      "Collaborated with partnerships, legal, and GTM to establish strategy for content and data solutions",
+      <>Prioritized parsing and content-type models with data engineering, <strong>cutting reported parsing errors 45% YoY</strong></>,
+      <><strong>Expanded historical coverage 500%</strong> with backfill, closing volume-parity gap with legacy competitors</>,
+      "Made pipeline health visible in Grafana, then led decomposition of ingestion monolith, improving ETL cost, scalability, and reliability",
+      "Evaluated and scoped content vendor integrations with partnerships and legal, one later acquired outright",
       "Liaised with external content vendors and developers to ensure data-processing compliance",
       "Specced third-party content and data integrations over APIs, SFTP, and feeds",
     ],
@@ -286,13 +270,12 @@ export const ROLES: ResumeRole[] = [
     title: "Product Manager",
     dates: "Sep 2020 – Feb 2022",
     context:
-      "SaaS UXR tool and marketplace for researchers and participants. Led core and platform teams.",
+      "SaaS UXR tool and marketplace for researchers and participants. Led researcher-side Core pod, then Matching, the platform pod behind the marketplace.",
     bullets: [
-      <>Improved marketplace management by driving a <strong>135% increase in participant re-recruitment</strong></>,
-      <>Implemented participant targeting that <strong>improved core marketplace fulfillment metric by 15%</strong></>,
-      "Designed, analyzed, and reported on A/B tests for email-notification system model updates",
+      <><strong>Grew re-recruitment usage 135%</strong> by diagnosing feature comprehension gap and rewriting UX copy and iconography</>,
+      <>Launched occupation and skills targeting and tuned invitation batch size, cadence, and composition, <strong>lifting core marketplace fulfillment metric 15%</strong></>,
       "Built SQL queries and dashboards in Mode to monitor and report on marketplace operations",
-      "Led update to product pricing, including onsite creative and purchase flow",
+      "Led update to self-serve pricing, including pay-per-session option, onsite creative, and purchase flow",
     ],
     relatedCaseStudies: ["user-interviews"],
   },
@@ -304,13 +287,12 @@ export const ROLES: ResumeRole[] = [
     title: "Admissions Lead, Project Manager",
     dates: "Jun 2018 – Feb 2020",
     context:
-      "Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end, scaling it past growth targets.",
+      "Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end for 5,000+ applicants a year.",
     bullets: [
-      <>Generated <strong>$30M+ in annual revenue (170% YoY increase)</strong> by operationalizing enrollment</>,
-      "Partnered with engineering to optimize integrations, automations, and system architecture",
-      "Built enrollment dashboards in HubSpot to give the business live visibility into funnel performance",
-      <>Trained and managed <strong>~40 rotating contract technical interviewers</strong> as part of enrollment operations</>,
-      "Performed code review for all applicants in HackerRank",
+      <>Scaled enrollment funnel to <strong>$30M+ in annual revenue, up 170% YoY</strong></>,
+      "Partnered with engineering to automate applicant flow across HubSpot, HackerRank, and Zapier",
+      "Built enrollment dashboards in HubSpot for live visibility into funnel performance",
+      <>Screened every applicant’s code in HackerRank; trained and managed <strong>~40 contract interviewers</strong> for those who passed</>,
     ],
   },
   {
@@ -323,15 +305,10 @@ export const ROLES: ResumeRole[] = [
     context:
       "SaaS arts-administration tool. Provided administrative support to end users.",
     bullets: [
-      "Tracked and reported on user analytics as inputs for roadmap prioritization",
+      "Tracked and reported user analytics to inform roadmap prioritization",
       "Conducted quality-assurance testing of new features and bug fixes",
-      <>
-        Ideated and produced{" "}
-        <Link href="https://podcasts.apple.com/us/podcast/createquity-podcast/id1095803147">
-          podcast with Createquity
-        </Link>{" "}
-        to establish institutional thought leadership
-      </>,
+      "Led focus groups that shaped product vision for new crowdfunding platform",
+      <>Produced <Link href="https://podcasts.apple.com/us/podcast/createquity-podcast/id1095803147">podcast with Createquity</Link>, from format and guest booking to story development and editing</>,
     ],
   },
 ];
@@ -346,7 +323,7 @@ export const EDUCATION: ResumeEducation[] = [
     credential: "Master of Science in Law",
     honors: "Honors",
     context:
-      "Applied privacy law and IP strategy frameworks to PM work in data platforms, AI personalization, and user-data governance.",
+      "Focused on data privacy and IP licensing: the law behind how products collect, use, and license data and content.",
     details: [
       "Teaching Assistant: Negotiations Skills and Strategies (Professor Lynn Cohn)",
       "Relevant courses: Privacy Law and Regulation; IP Strategy and Management",
