@@ -230,12 +230,13 @@ function RoleBlock({ role }: { role: ResumeRole }) {
 
         {/* Italic single-line context, like the resume PDF.
             --measure-scan, not the reading measure: a resume is scanned
-            rather than read start to finish, and it was a literal 70ch
-            at this and three other sites until 2026-09-28. The number is
-            measured rather than guessed — see the note above the token in
-            scripts/build-tokens.mjs for the bullet-length data that keeps
-            it at 70 — and the other three sites are the work bullet, the
-            education context line, and the education detail line. */}
+            rather than read start to finish, so this text fills the
+            column like the summary above it (the token's value is
+            `none`). It has to be set here rather than left off, because
+            <Body> clamps itself to 60ch. See the note above the token in
+            scripts/build-tokens.mjs for the measurements behind it. The
+            other three sites are the work bullet, the education context
+            line, and the education detail line. */}
         <Body
           size="md"
           className="italic-kern"

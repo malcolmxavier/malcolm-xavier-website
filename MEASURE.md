@@ -119,7 +119,7 @@ somebody wrote is a product decision and needs an owner.
 | Header block | `--measure-header` | `90ch` | Eyebrow / headline / deck groups |
 | Page geometry | `--container-page` | `104rem` | Grids, tables, cards, data |
 | *(exception)* | `--measure-panel` | `52ch` | A dashboard panel's lede—see §4 |
-| *(exception)* | `--measure-scan` | `70ch` | Text that is scanned, not read—`/resume` |
+| *(exception)* | `--measure-scan` | `none` | Text that is scanned, not read—`/resume`; fills the column, see §4 |
 | Essay column | `--column-essay` | `52rem` | The whole `/essays` article—rem, not ch; see §3 |
 
 `--measure-header` was set by reasoning rather than by looking: wide enough
@@ -171,6 +171,19 @@ measure, 4 do. Converging would push **nine bullets onto a second line** on the
 most recruiter-facing page on the site. That is the kind of fact that should be
 in the token's own comment, because it is what stops the next person re-opening
 the decision on the general principle.
+
+**The same measurement later moved it to the full column** (Malcolm's call,
+2026-12-31). The 2026-09-28 comparison was 70ch against the reading measure,
+and on that comparison 70ch was right. The next question was whether to stop
+at 70ch at all: the summary above the bullets has no measure and fills the
+column, so at 70ch the bullets ended about 140px short of it, and the only
+argument for a cap, keeping the eye's place across a long paragraph, does not
+apply to a one- or two-line bullet. With the value at `none`, 40 bullet and
+detail lines went from 28 single lines to **32 at 1280px and 38 at 1664px**;
+375px and 768px are unchanged, because the column there is already narrower
+than 70ch. It stays a token because two of its four sites render through
+`<Body>`, which clamps itself to 60ch and needs the override to reach the
+column.
 
 An exception is fine. **A silent exception is not.** To add one:
 

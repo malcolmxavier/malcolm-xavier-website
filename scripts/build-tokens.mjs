@@ -563,13 +563,24 @@ out.push("  --container-page: 104rem; /* 1664px */");
 // buys is not in play, while the thing it costs is.
 //
 // The cost was measured rather than argued, on 2026-09-28 across the 41
-// bullets the page actually renders: median 87 characters, mean 98. At 70ch
-// (roughly 78-84 rendered characters) 13 of them fit on one line. At the
-// reading measure, 4 do. Converging would therefore push nine bullets onto a
-// second line on the most recruiter-facing page on the site, and getting
-// bullets onto single lines is work Malcolm does by hand on the printable
-// resume. The number is recorded here so the next person does not re-open
-// this on the general principle and quietly spend those nine lines.
+// bullets the page then rendered: median 87 characters, mean 98. At 70ch
+// 13 of them fit on one line; at the reading measure, 4 did. So the page
+// kept a wider line than prose, and 70ch was the value.
+//
+// On 2026-12-31 the same reasoning was carried one step further: if the
+// point is getting bullets onto one line, nothing is gained by stopping
+// short of the column. At 70ch the bullets ended about 140px before the
+// summary above them, which fills the column, so the right edge of the
+// page was ragged by design. The value is now `none`: scanned text fills
+// the column like the summary and case-study prose. At 1280px that moved
+// the page from 28 of 40 lines on one line to the count recorded in
+// MEASURE.md section 4.
+//
+// It stays a token rather than four deleted declarations for two reasons.
+// The four sites (work context, work bullet, education context, education
+// detail) keep one switch. And two of them render through <Body>, which
+// clamps itself to 60ch, so they need an explicit override to reach the
+// column at all.
 
 // --measure-panel is a named exception under MEASURE.md section 4, not a
 // third general state. A dashboard panel's lede spans the full width of
@@ -584,7 +595,7 @@ out.push("  /* Text measure — see MEASURE.md */");
 out.push("  --measure-read: 60ch;");
 out.push("  --measure-header: 90ch;");
 out.push("  --measure-panel: 52ch;");
-out.push("  --measure-scan: 70ch;");
+out.push("  --measure-scan: none;");
 out.push("  --column-essay: 52rem;");
 out.push("}");
 out.push("");

@@ -16,7 +16,7 @@
      - Responsive/desktop.json
      - Responsive/mobile.json
      - Responsive/tablet.json
-   Built:        2026-09-29T01:52:54.936Z
+   Built:        2026-12-31T06:04:40.714Z
    Regenerate:   npm run tokens:build
    ────────────────────────────────────────────────────────── */
 
@@ -1117,7 +1117,7 @@
   --measure-read: 60ch;
   --measure-header: 90ch;
   --measure-panel: 52ch;
-  --measure-scan: 70ch;
+  --measure-scan: none;
   --column-essay: 52rem;
 }
 
