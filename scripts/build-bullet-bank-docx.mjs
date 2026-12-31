@@ -205,9 +205,8 @@ const ROLES = [
       "Managed shared audience and engagement growth platform for network of 40+ brands",
       "Built reusable lifecycle marketing strategies/systems to drive personalization experiences",
       [
-        { text: "Grew " },
-        { text: "email revenue 33% YoY", bold: true },
-        { text: " with reusable components and lifecycle marketing playbooks" },
+        { text: "Tripled network’s email revenue growth rate", bold: true },
+        { text: " with growth programs built on reusable components" },
       ],
       [
         { text: "Established new " },
