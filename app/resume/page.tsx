@@ -236,19 +236,12 @@ function RoleBlock({ role }: { role: ResumeRole }) {
             <Body> clamps itself to 60ch. See the note above the token in
             scripts/build-tokens.mjs for the measurements behind it. The
             other three sites are the work bullet, the education context
-            line, and the education detail line.
-            textWrap: balance is set at all four for the same reason as
-            in CriticDisclaimer: at the full column, a line that runs a
-            few words past the edge left those words alone on line two.
-            Balancing evens the two lines instead of hand-placing breaks,
-            which would only hold at one window width. Single-line items
-            are unaffected. */}
+            line, and the education detail line. */}
         <Body
           size="md"
           className="italic-kern"
           style={{
             maxWidth: "var(--measure-scan)",
-            textWrap: "balance",
             color: "var(--text-caption)",
             fontStyle: "italic",
           }}
@@ -281,7 +274,6 @@ function RoleBlock({ role }: { role: ResumeRole }) {
                   color: "var(--text-body)",
                   marginBlockEnd: "var(--scale-200)",
                   maxWidth: "var(--measure-scan)",
-                  textWrap: "balance",
                 }}
               >
                 {bullet}
@@ -433,7 +425,6 @@ function EducationBlock({ entry }: { entry: ResumeEducation }) {
             className="italic-kern"
             style={{
               maxWidth: "var(--measure-scan)",
-              textWrap: "balance",
               color: "var(--text-caption)",
               fontStyle: "italic",
             }}
@@ -457,7 +448,6 @@ function EducationBlock({ entry }: { entry: ResumeEducation }) {
                   color: "var(--text-body)",
                   marginBlockEnd: "var(--scale-100)",
                   maxWidth: "var(--measure-scan)",
-                  textWrap: "balance",
                 }}
               >
                 {d}
