@@ -69,7 +69,7 @@ const ContactSchema = z.object({
 const BASE_CONTACT = {
   name: "Malcolm Xavier",
   headline:
-    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI-Native Operations",
+    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
   email: "malcolm@malxavi.com",
   phone: "(774) 262-2606",
   location: "Los Angeles, CA",

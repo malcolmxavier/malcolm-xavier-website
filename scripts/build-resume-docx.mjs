@@ -159,7 +159,7 @@ const ContactSchema = z.object({
 const BASE_CONTACT = {
   name: "Malcolm Xavier",
   headline:
-    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI-Native Operations",
+    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
   email: "malcolm@malxavi.com",
   phone: "(774) 262-2606",
   location: "Los Angeles, CA",
@@ -172,7 +172,7 @@ const BASE_CONTACT = {
 };
 
 const BASE_SUMMARY =
-  "Senior Product Manager with 8+ years scaling growth, marketing, and data platforms in media, publishing, and B2B SaaS. Built and operated MarTech infrastructure for 22M+ users across 40+ brands, driving 33% YoY email revenue growth. Applied an MS in Law (focused on data privacy and IP) to data governance and compliance-related roadmap tradeoffs. Architects AI-native discovery and delivery loops, with three years of hands-on LLM and agent training and evaluation.";
+  "8+ years leading growth and MarTech platform work in media, publishing, and B2B SaaS. 3+ years of hands-on LLM and agent training and evaluation. Find where workflows and systems have the most room to grow by architecting the data flow, designing human-in-the-loop workflows, and listening to the people using them. Build with Claude Code and Cursor.";
 
 // Each role: company, optional company URL, location, title, dates,
 // context (string OR array of {text, url?} segments via contextSegments),
@@ -190,23 +190,24 @@ const CANONICAL_ROLES = [
   {
     // Consolidated practice entry — mirrors the site's Malcolm Xavier
     // Consulting role (replaces the former Freelance / Prompt Engineer
-    // and Independent Consulting entries). Org names are linked but not
-    // bold: the docx reserves bold for metric phrases, so an
-    // engagement list with no hero metrics carries no bold runs.
+    // and Independent Consulting entries). Engagement names are linked
+    // but not bold, although the site bolds them: the docx reserves bold
+    // for metric phrases, so an engagement list carries no bold runs.
     id: "consulting",
     company: "Malcolm Xavier Consulting",
     // Remote-only for the practice; matches the site. LA stays on the
     // top-level contact block, not the role.
     location: "Remote",
-    title: "Principal Consultant",
+    title: "Senior Product Manager",
     dates: "Feb 2022 – Present",
-    context:
-      "Independent product, data, and content-strategy practice—growth systems, MarTech and customer data platforms, privacy-aware data governance, AI-native operations, and AI training and evaluation.",
+    context: "Independent product practice for growth, data, and AI work.",
     bullets: [
+      // "The Booth" links to its page on malxavi.com. The site links it
+      // to the internal /booth route; a printed file needs the full URL.
       { id: "consulting-own-products", text: [
-        { text: "Build and operate the " },
-        { text: "AI-native system", url: "https://malxavi.com/booth" },
-        { text: " I plan and ship my work from, on Claude Code: one prioritized day across six workstreams, scheduled agents, and every automated write logged and reversible" },
+        { text: "Build " },
+        { text: "The Booth", url: "https://malxavi.com/booth" },
+        { text: ", my own product operating system on Claude Code: one prioritized day across everything I’m working on, scheduled agents, and every automated write logged and reversible" },
       ] },
       // REGISTER PAIR. This is the judgment version of the privacy
       // decision; `consulting-privacy-boundary` in _bases/shared.mjs is
@@ -218,18 +219,18 @@ const CANONICAL_ROLES = [
       // judgment: a rule written, its loopholes found, and closed. Same
       // adjudication as the Anthropic letter's method-over-mechanism
       // rule. Pick one; never carry both.
-      { id: "consulting-privacy-rules", text: "Set the privacy rules for its automation: the jobs that can reach the internet can’t reach personal data" },
+      { id: "consulting-privacy-rules", text: "Manage privacy rules for The Booth’s automation: jobs with internet access can’t reach PII" },
       { id: "consulting-fleet", text: [
         { text: "Fleet", url: "https://www.fleetai.com" },
-        { text: " (2026–present): AI training data—prompt development and change-logged sessions in simulated environments" },
+        { text: " (2026): trained agents by writing prompts and completing workflows in simulated environments" },
       ] },
       { id: "consulting-dataannotation", text: [
         { text: "DataAnnotation", url: "https://www.dataannotation.tech" },
-        { text: " (2023–2026): LLM and agent evaluation—prompts, including adversarial ones, plus criteria, rubrics, response grading, and peer review" },
+        { text: " (2023–2026): designed prompts, criteria, and rubrics for LLM and agent evaluation using chain of thought (CoT) and meta-prompting; graded model output" },
       ] },
       { id: "consulting-artist-growth", text: [
         { text: "Artist Growth", url: "https://www.artistgrowth.com" },
-        { text: " (2022): product operations and GDPR/CCPA compliance for music-industry SaaS" },
+        { text: " (2022): audited GDPR/CCPA compliance for music-industry SaaS platform" },
       ] },
     ],
   },
@@ -241,22 +242,31 @@ const CANONICAL_ROLES = [
     title: "Senior Product Manager, Audience Relationships",
     dates: "Feb 2024 – Oct 2025",
     context:
-      "“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth and MarTech platform for 40+ brands and 22M+ users.",
+      "“America’s largest publisher” (formerly Dotdash Meredith). Scaled the growth program and MarTech platform for 40+ brands and 22M+ users.",
+    // The first six of the site's nine bullets, in the site's order. The
+    // print-subscription, recipe, and community-of-practice lines stay
+    // site-only for length.
     bullets: [
       { id: "people-email-revenue", text: [
-        { text: "Grew email revenue 33% YoY", bold: true },
-        { text: " with reusable components and lifecycle marketing playbooks" },
+        { text: "Tripled network’s email revenue growth rate", bold: true },
+        { text: " with growth programs built on reusable components" },
       ] },
-      { id: "people-recipes", text: [
-        { text: "Partnered with data science and operations to scale recipe recommendation service and drive " },
-        { text: "2x traffic", bold: true },
+      // Same claim as the shared layer's `people-new-channel`, in the
+      // site's newer wording; a distinct id because the two coexist.
+      { id: "people-commenting", text: [
+        { text: "Architected registration and notifications for user commenting, " },
+        { text: "new $2.2M+ annual revenue channel", bold: true },
       ] },
       { id: "people-newsletter-program", text: [
-        { text: "Introduced a content-specific newsletter program with " },
+        { text: "Launched Follow This Topic, topical newsletters with " },
         { text: "3x open rates and 2x user LTV", bold: true },
+        { text: " vs. flagship" },
       ] },
-      { id: "people-experiments", text: "Operationalized experiments to enable AI-based personalized acquisition and engagement" },
-      { id: "people-sql-models", text: "Built models in SQL, BigQuery, and Connected Sheets to size achievable outcomes that informed the AI-based personalization strategy" },
+      { id: "people-preference-center", text: "Owned newsletter preference center and its roadmap into user accounts and personalization" },
+      { id: "people-consent-data", text: "Architected consent data across CDP and MarTech stack, from schema and flow to access and deletion" },
+      // Merges the former sizing and experimentation bullets into one
+      // line; it keeps the sizing bullet's id because sizing leads.
+      { id: "people-sql-models", text: "Sized AI-based personalization strategy with models in SQL, BigQuery, and Connected Sheets, and operationalized experiments to test it" },
     ],
     caseStudy: {
       title: "Infrastructure enables personalization",
@@ -272,20 +282,22 @@ const CANONICAL_ROLES = [
     dates: "Sep 2022 – Feb 2024",
     context:
       "SaaS reporting tool for PR professionals. Scaled the content platform behind search and monitoring.",
+    // The site's first six bullets; the integrations line stays
+    // site-only for length.
     bullets: [
       { id: "muckrack-ingestion", text: [
         { text: "Scaled ingestion 350% YoY", bold: true },
         { text: ", enabling downstream ML classification, search, and reporting" },
       ] },
       { id: "muckrack-parsing", text: [
-        { text: "Improved core AI/ML model accuracy, " },
-        { text: "reducing parsing errors by 45% YoY", bold: true },
+        { text: "Prioritized parsing and content-type models with data engineering, " },
+        { text: "cutting reported parsing errors 45% YoY", bold: true },
       ] },
       { id: "muckrack-backfill", text: [
-        { text: "Backfilled content and data to achieve a " },
-        { text: "500% increase in historical coverage", bold: true },
+        { text: "Expanded historical coverage 500%", bold: true },
+        { text: " with backfill, closing volume-parity gap with legacy competitors" },
       ] },
-      { id: "muckrack-monolith", text: "Led the initiative to decompose the ingestion monolith, improving ETL cost, scalability, and reliability" },
+      { id: "muckrack-monolith", text: "Made pipeline health visible in Grafana, then led decomposition of ingestion monolith, improving ETL cost, scalability, and reliability" },
       { id: "muckrack-vendors", text: "Liaised with external content vendors and developers to ensure data-processing compliance" },
     ],
     caseStudy: {
@@ -300,19 +312,23 @@ const CANONICAL_ROLES = [
     location: "Remote",
     title: "Product Manager",
     dates: "Sep 2020 – Feb 2022",
+    // "researcher‑side" uses a non-breaking hyphen (U+2011), as on the
+    // site, so the compound never splits across a line.
     context:
-      "SaaS UXR tool and marketplace for researchers and participants. Led core and platform teams.",
+      "SaaS UXR tool and marketplace for researchers and participants. Led researcher‑side Core pod, then Matching, the platform pod behind the marketplace.",
     bullets: [
       { id: "userinterviews-re-recruitment", text: [
-        { text: "Improved marketplace management by driving a " },
-        { text: "135% increase in participant re-recruitment", bold: true },
+        { text: "Grew re-recruitment usage 135%", bold: true },
+        { text: " by diagnosing feature comprehension gap and rewriting UX copy and iconography" },
       ] },
       { id: "userinterviews-targeting", text: [
-        { text: "Implemented participant targeting that " },
-        { text: "improved core marketplace fulfillment metric by 15%", bold: true },
+        { text: "Launched occupation and skills targeting and tuned invitation batch size, cadence, and composition, " },
+        { text: "lifting core marketplace fulfillment metric 15%", bold: true },
       ] },
-      { id: "userinterviews-ab-tests", text: "Designed, analyzed, and reported on A/B tests for email-notification system model updates" },
       { id: "userinterviews-mode-dashboards", text: "Built SQL queries and dashboards in Mode to monitor and report on marketplace operations" },
+      // Same claim as the shared layer's `userinterviews-pricing`, in the
+      // site's newer wording; a distinct id because the two coexist.
+      { id: "userinterviews-self-serve-pricing", text: "Led update to self-serve pricing, including pay-per-session option, onsite creative, and purchase flow" },
     ],
     caseStudy: {
       title: "Steering leading indicators",
@@ -327,14 +343,13 @@ const CANONICAL_ROLES = [
     title: "Admissions Lead, Project Manager",
     dates: "Jun 2018 – Feb 2020",
     context:
-      "Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end, scaling it past growth targets.",
+      "Web-development bootcamp (and The Grace Hopper Program). Owned the enrollment funnel end to end for 5,000+ applicants a year.",
     bullets: [
       { id: "fullstack-revenue", text: [
-        { text: "Generated " },
-        { text: "$30M+ in annual revenue (170% YoY increase)", bold: true },
-        { text: " by operationalizing enrollment" },
+        { text: "Scaled enrollment funnel to " },
+        { text: "$30M+ in annual revenue, up 170% YoY", bold: true },
       ] },
-      { id: "fullstack-integrations", text: "Partnered with engineering to optimize integrations, automations, and system architecture" },
+      { id: "fullstack-integrations", text: "Partnered with engineering to automate applicant flow across HubSpot, HackerRank, and Zapier" },
     ],
   },
   {
@@ -347,7 +362,7 @@ const CANONICAL_ROLES = [
     context:
       "SaaS arts-administration tool. Provided administrative support to end users.",
     bullets: [
-      { id: "fracturedatlas-analytics", text: "Tracked and reported on user analytics as inputs for roadmap prioritization" },
+      { id: "fracturedatlas-analytics", text: "Tracked and reported user analytics to inform roadmap prioritization" },
       { id: "fracturedatlas-qa", text: "Conducted quality-assurance testing of new features and bug fixes" },
     ],
   },
@@ -362,14 +377,14 @@ const CANONICAL_EDUCATION = [
     credential: "Master of Science in Law",
     honors: "Honors",
     context:
-      "Applied privacy law frameworks to PM work in data platforms, AI personalization, and user-data governance.",
+      "Focused on data privacy and IP licensing: the law behind how products collect, use, and license data and content.",
     details: [
       "Teaching Assistant: Negotiations Skills and Strategies (Professor Lynn Cohn)",
       // Presentation title links to its project detail page on malxavi.com.
       [
         { text: "Presentation: " },
         {
-          text: '"The Revolution Will Not Be Live Streamed: Privacy Law in the Social Media Era"',
+          text: "“The Revolution Will Not Be Live Streamed: Privacy Law in the Social Media Era”",
           url: "https://malxavi.com/research/privacy-law-social-media-era",
         },
       ],
@@ -388,51 +403,36 @@ const CANONICAL_EDUCATION = [
       [
         { text: "Presentation: " },
         {
-          text: '"Oceans Rise, Properties Fall"',
+          text: "“Oceans Rise, Properties Fall”",
           url: "https://malxavi.com/research/sea-level-rise-florida",
         },
       ],
     ],
   },
   {
-    id: "yandex",
-    institution: "Yandex Practicum",
-    location: "Online",
-    dates: "Mar 2020 – Sep 2020",
-    credential: "Web Development Certificate",
-    details: [
-      "Relevant technologies: HTML, CSS, JavaScript, React, Node, Visual Studio Code, GitHub",
-    ],
+    // The bachelor's degree, mirroring the site. It used to live only in
+    // the shared layer; it is on the standard résumé because an automated
+    // screen checking for a bachelor's degree may not infer one from the
+    // master's above it. Yandex Practicum's certificate made room for it.
+    id: "trinity",
+    institution: "Trinity College",
+    location: "Hartford, CT",
+    dates: "Sep 2009 – May 2013",
+    credential: "Bachelor of Arts in Theater & Dance, Minor in Studio Arts",
+    details: [],
   },
 ];
 
 // ─── Case studies ─────────────────────────────────────────────────
-// Each entry: title (linked), body text. No CTA — the underlined
-// title carries the affordance. Order and copy mirror the website
-// case-study card grid in app/resume/resume-data.tsx so the printed
-// resume reads consistently with the live recruiter view; both
-// titles link to the canonical malxavi.com case-study URLs.
-//
-// Dual-source acknowledgement: the web copy lives in resume-data.tsx
-// (it's .tsx so bullets can embed inline JSX). This script hardcodes
-// its own parallel copy. Bridging them would require a TS compiler
-// step plus a React-element walker for an artifact regenerated maybe
-// once a month — accepted dual source of truth, kept in sync by
-// hand. When updating one, update the other.
-const BASE_CASE_STUDIES = [
-  {
-    title: "Building my personal website, malxavi.com",
-    url: "https://malxavi.com/case-studies/building-this-site",
-    description:
-      "Shipping this site with Claude Code as build partner—architecture bets, production incidents, and what AI-native PM work looks like with a human in the loop.",
-  },
-  {
-    title: "Architecture under contract",
-    url: "https://malxavi.com/case-studies/architecture-under-contract",
-    description:
-      "One architectural rule that keeps three integrations online when their upstreams break—polite-client posture for the one with no API, enrichment for the rest.",
-  },
-];
+// The standard résumé prints no case-studies section (2026-12-31). The
+// roles that have a case study already link it under their own bullets,
+// and the two site-building studies this section carried argue the same
+// point as the Booth bullet, which links to its own page. Cutting it also
+// brought the file back to two pages. A cut that wants the section, an
+// AI-native or builder cut, exports its own CASE_STUDIES block: each entry
+// is { title, url, description }, with the copy taken from the site's
+// card grid in app/resume/resume-data.tsx.
+const BASE_CASE_STUDIES = [];
 
 // ─── Variant overlay ──────────────────────────────────────────────
 // A tailored one-off (a resume cut for a single application) is the
@@ -511,7 +511,7 @@ const BASE_CASE_STUDIES = [
 //   export const ROLE_EDITS = {
 //     muckrack: { remove: ["muckrack-evaluation", "muckrack-vendors"] },
 //     userinterviews: {
-//       insert: [{ after: "userinterviews-ab-tests", add: ["userinterviews-pricing"] }],
+//       insert: [{ after: "userinterviews-mode-dashboards", add: ["userinterviews-pricing"] }],
 //     },
 //   };
 //

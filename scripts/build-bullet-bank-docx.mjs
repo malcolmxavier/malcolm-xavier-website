@@ -123,7 +123,7 @@ const CONTACT = {
   // PDF source had a two-line title + tagline treatment; collapsed
   // here to match the resume's single-line positioning.
   headline:
-    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI-Native Operations",
+    "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
   email: "malcolm@malxavi.com",
   phone: "(774) 262-2606",
   location: "Los Angeles, CA",
@@ -132,7 +132,7 @@ const CONTACT = {
 };
 
 const SUMMARY =
-  "Senior Product Manager with 8+ years scaling growth, marketing, and data platforms in media, publishing, and B2B SaaS. Built and operated MarTech infrastructure for 22M+ users across 40+ brands, driving 33% YoY email revenue growth. Applied an MS in Law (focused on data privacy and IP) to data governance and compliance-related roadmap tradeoffs. Architects AI-native discovery and delivery loops, with three years of hands-on LLM and agent training and evaluation.";
+  "8+ years leading growth and MarTech platform work in media, publishing, and B2B SaaS. 3+ years of hands-on LLM and agent training and evaluation. Find where workflows and systems have the most room to grow by architecting the data flow, designing human-in-the-loop workflows, and listening to the people using them. Build with Claude Code and Cursor.";
 
 // Each role mirrors the resume script's shape:
 //   { company, url?, location?, title, dates, context?, bullets[] }
@@ -155,7 +155,7 @@ const ROLES = [
     // reserved for metric phrases per the bank convention.
     company: "Malcolm Xavier Consulting",
     location: "Los Angeles, CA · Remote",
-    title: "Principal Consultant",
+    title: "Senior Product Manager",
     dates: "Feb 2022 – Present",
     bullets: [
       [
@@ -357,7 +357,7 @@ const EDUCATION = [
     details: [
       "Teaching Assistant: Negotiations Skills and Strategies; Professor Lynn Cohn",
       "Relevant Courses: Privacy Law and Regulation, IP Strategy and Management",
-      'Presentation: "The Revolution Will Not Be Live Streamed: Privacy Law in the Social Media Era"',
+      "Presentation: “The Revolution Will Not Be Live Streamed: Privacy Law in the Social Media Era”",
     ],
   },
   {
@@ -370,7 +370,7 @@ const EDUCATION = [
     honors: "Honors · Johnson & Johnson Distinguished Scholar",
     details: [
       "Relevant technologies: Python, Pandas, Jupyter Notebook, Google Data Studio",
-      'Presentation: "Oceans Rise, Properties Fall"',
+      "Presentation: “Oceans Rise, Properties Fall”",
     ],
   },
   {

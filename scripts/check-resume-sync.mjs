@@ -59,18 +59,13 @@ const FIELDS = [
     // regardless, because the summary directly beneath opens "in media,
     // publishing, and B2B SaaS". LinkedIn is the one surface that does carry
     // the longer form; it is manually maintained and out of this check.
+    // The site moved first, on 2026-12-24, as the canonical surface of the
+    // résumé rework, and the three docx surfaces followed on 2026-12-31, so
+    // the site and docx entries are one check again.
     label: "Headline",
     value:
-      "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · AI-Native Operations",
-    in: ["resumeDocx", "bulletBank", "coverLetter"],
-  },
-  {
-    // The site moved first, on 2026-12-24, as the canonical surface of the
-    // résumé rework; the three docx surfaces follow in the propagation step,
-    // and when they do this and the entry above collapse back into one.
-    label: "Headline (site)",
-    value: "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
-    in: ["site"],
+      "Senior Product Manager · Growth, MarTech, and Customer Data Platforms · MS in Law, Data Privacy",
+    in: ["site", "resumeDocx", "bulletBank", "coverLetter"],
   },
 
   {
@@ -80,21 +75,13 @@ const FIELDS = [
     // three places ("growth, experimentation, and data platforms",
     // "growth infrastructure", "Applied MS in Law").
     //
-    // The closing sentence is the one deliberate divergence (2026-09-10):
-    // the site keeps the full "roadmapping, outcome measurement, and
-    // documentation" list, and the two docx surfaces drop it for length. So
-    // the site is checked on its own and the two docx surfaces are checked
-    // against each other.
-    label: "Summary (site)",
+    // From 2026-09-10 the site and the two docx surfaces carried different
+    // closing sentences, so they were checked separately. The 2026-12-31
+    // rework gave all three the same summary, so it is one check again.
+    label: "Summary",
     value:
       "8+ years leading growth and MarTech platform work in media, publishing, and B2B SaaS. 3+ years of hands-on LLM and agent training and evaluation. Find where workflows and systems have the most room to grow by architecting the data flow, designing human-in-the-loop workflows, and listening to the people using them. Build with Claude Code and Cursor.",
-    in: ["site"],
-  },
-  {
-    label: "Summary (docx)",
-    value:
-      "Senior Product Manager with 8+ years scaling growth, marketing, and data platforms in media, publishing, and B2B SaaS. Built and operated MarTech infrastructure for 22M+ users across 40+ brands, driving 33% YoY email revenue growth. Applied an MS in Law (focused on data privacy and IP) to data governance and compliance-related roadmap tradeoffs. Architects AI-native discovery and delivery loops, with three years of hands-on LLM and agent training and evaluation.",
-    in: ["resumeDocx", "bulletBank"],
+    in: ["site", "resumeDocx", "bulletBank"],
   },
 
   // ─── Contact block ───────────────────────────────────────────────
@@ -140,6 +127,21 @@ const FIELDS = [
   // Roles appear on the site, the docx resume, and the bullet bank.
   // The cover letter has no roles. We check title and date pairs so
   // a stale title in one file or a wrong date span gets flagged.
+  {
+    // The consulting title is a prefix of People Inc.'s, so the bare
+    // quoted string would match People's declaration on every surface
+    // and pass even if the consulting entry said something else. The
+    // trailing comma closes the value, so `title: "Senior Product
+    // Manager",` matches only a declaration whose whole title is that.
+    label: "Malcolm Xavier Consulting title",
+    value: 'title: "Senior Product Manager",',
+    in: ["site", "resumeDocx", "bulletBank"],
+  },
+  {
+    label: "Malcolm Xavier Consulting dates",
+    value: "Feb 2022 – Present",
+    in: ["site", "resumeDocx", "bulletBank"],
+  },
   {
     label: "People Inc. title",
     value: '"Senior Product Manager, Audience Relationships"',
