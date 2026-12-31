@@ -440,7 +440,7 @@ const BASE_CASE_STUDIES = [
     title: "Building my personal website, malxavi.com",
     url: "https://malxavi.com/case-studies/building-this-site",
     description:
-      "Shipping this site with Claude Code as build partner—architecture bets, production incidents, and what AI-native PM work looks like with a human in the loop.",
+      "Shipping my site with Claude Code as build partner—architecture bets, production incidents, and what AI-native PM work looks like with a human in the loop.",
   },
   {
     title: "Architecture under contract",
