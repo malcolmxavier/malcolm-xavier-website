@@ -49,7 +49,6 @@ import {
   Packer,
   Paragraph,
   TextRun,
-  Header,
   ExternalHyperlink,
   PageOrientation,
   convertInchesToTwip,
@@ -424,15 +423,32 @@ const CANONICAL_EDUCATION = [
 ];
 
 // ─── Case studies ─────────────────────────────────────────────────
-// The standard résumé prints no case-studies section (2026-12-31). The
-// roles that have a case study already link it under their own bullets,
-// and the two site-building studies this section carried argue the same
-// point as the Booth bullet, which links to its own page. Cutting it also
-// brought the file back to two pages. A cut that wants the section, an
-// AI-native or builder cut, exports its own CASE_STUDIES block: each entry
-// is { title, url, description }, with the copy taken from the site's
-// card grid in app/resume/resume-data.tsx.
-const BASE_CASE_STUDIES = [];
+// Each entry: title (linked), body text. No CTA — the underlined
+// title carries the affordance. Order and copy mirror the website
+// case-study card grid in app/resume/resume-data.tsx so the printed
+// resume reads consistently with the live recruiter view; both
+// titles link to the canonical malxavi.com case-study URLs.
+//
+// Dual-source acknowledgement: the web copy lives in resume-data.tsx
+// (it's .tsx so bullets can embed inline JSX). This script hardcodes
+// its own parallel copy. Bridging them would require a TS compiler
+// step plus a React-element walker for an artifact regenerated maybe
+// once a month — accepted dual source of truth, kept in sync by
+// hand. When updating one, update the other.
+const BASE_CASE_STUDIES = [
+  {
+    title: "Building my personal website, malxavi.com",
+    url: "https://malxavi.com/case-studies/building-this-site",
+    description:
+      "Shipping this site with Claude Code as build partner—architecture bets, production incidents, and what AI-native PM work looks like with a human in the loop.",
+  },
+  {
+    title: "Architecture under contract",
+    url: "https://malxavi.com/case-studies/architecture-under-contract",
+    description:
+      "One architectural rule that keeps three integrations online when their upstreams break—polite-client posture for the one with no API, enrichment for the rest.",
+  },
+];
 
 // ─── Variant overlay ──────────────────────────────────────────────
 // A tailored one-off (a resume cut for a single application) is the
@@ -489,9 +505,11 @@ const BASE_CASE_STUDIES = [];
 //                      a whole block, replaced outright, exactly as before.
 //                      A cut that is genuinely a different document (the
 //                      one-page hospitality cut) keeps working this way.
-//   PAGE_HEADER        false leaves out the running header on pages 2+
-//                      (name, headline, and contact repeated). Absent,
-//                      the header prints as before.
+//   PAGE_HEADER        accepted and ignored. It used to turn off the
+//                      running header on pages 2+; since 2026-12-31 no
+//                      résumé has one (most are read on screen, and it
+//                      cost three or four lines on page 2), so the cuts
+//                      that set it still build.
 //   SUMMARY_HEADING    a label to print as a section header above the
 //                      summary (e.g. "Professional Summary"). Absent, the
 //                      summary runs straight under the contact block.
@@ -1780,108 +1798,6 @@ if (REVIEW) {
   }
 }
 
-// ─── Page header (pages 2+) ────────────────────────────────────────
-// Print resilience: if the resume gets printed and the pages are
-// physically separated, page 2+ still carries identifying info.
-// Page 1 has the full hero (name, headline, contact, summary) in
-// the body, so it doesn't need this header — `titlePage: true` on
-// the section properties below suppresses the default header on
-// page 1.
-//
-// ATS note: ATS that skip page headers will miss this block, but
-// every piece of contact info AND the headline is also present in
-// the page-1 body — so ATS extraction is unaffected.
-
-// Header sizes, smaller than body so the header reads as
-// secondary chrome rather than competing with content.
-const HEADER_SIZE = {
-  name: 20, // 10pt
-  headline: 18, // 9pt
-  contact: 18, // 9pt
-};
-
-function headerRun(text, opts = {}) {
-  return new TextRun({
-    text,
-    font: FONT,
-    color: COLOR.black,
-    size: opts.size ?? HEADER_SIZE.contact,
-    bold: opts.bold ?? false,
-    italics: opts.italics ?? false,
-  });
-}
-
-function headerLink(text, url) {
-  return new ExternalHyperlink({
-    link: url,
-    children: [
-      new TextRun({
-        text,
-        font: FONT,
-        color: COLOR.link,
-        size: HEADER_SIZE.contact,
-        underline: { type: "single", color: COLOR.link },
-      }),
-    ],
-  });
-}
-
-function headerSep() {
-  return headerRun(" · ");
-}
-
-const pageHeader = new Header({
-  children: [
-    paragraph({
-      spacing: { before: 0, after: 0 },
-      children: [
-        headerRun(CONTACT.name, { size: HEADER_SIZE.name, bold: true }),
-      ],
-    }),
-    paragraph({
-      spacing: { before: 0, after: 0 },
-      children: [
-        headerRun(CONTACT.headline, {
-          size: HEADER_SIZE.headline,
-          italics: true,
-        }),
-      ],
-    }),
-    paragraph({
-      spacing: { before: 40, after: 80 },
-      border: {
-        bottom: {
-          color: COLOR.black,
-          space: 4,
-          style: BorderStyle.SINGLE,
-          size: 4, // 0.5pt thin rule under the header block
-        },
-      },
-      children: [
-        headerLink(CONTACT.email, `mailto:${CONTACT.email}`),
-        headerSep(),
-        headerLink(
-          CONTACT.phone,
-          `tel:${CONTACT.phone.trim().startsWith("+") ? CONTACT.phone.replace(/[^0-9+]/g, "") : "+1" + CONTACT.phone.replace(/[^0-9]/g, "")}`,
-        ),
-        headerSep(),
-        headerRun(CONTACT.location),
-        // Same optionality as the body contact block above: a variant
-        // supplying no profile links gets no separators trailing off the
-        // end of the running header either.
-        ...(CONTACT.linkedinUrl
-          ? [headerSep(), headerLink("LinkedIn", CONTACT.linkedinUrl)]
-          : []),
-        ...(CONTACT.githubUrl
-          ? [headerSep(), headerLink("GitHub", CONTACT.githubUrl)]
-          : []),
-        ...(CONTACT.websiteUrl
-          ? [headerSep(), headerLink("Personal Website", CONTACT.websiteUrl)]
-          : []),
-      ],
-    }),
-  ],
-});
 
 // ─── Document assembly ────────────────────────────────────────────
 
@@ -1899,10 +1815,6 @@ const doc = new Document({
   sections: [
     {
       properties: {
-        // titlePage enables a different (or empty) first-page
-        // header. We provide only `default` below, so page 1 gets
-        // no header and pages 2+ get the header above.
-        titlePage: true,
         page: {
           size: {
             orientation: PageOrientation.PORTRAIT,
@@ -1917,10 +1829,6 @@ const doc = new Document({
           },
         },
       },
-      // A cut can set PAGE_HEADER = false to drop the running header
-      // on pages 2+, for a reader who wants the second page to be all
-      // content. Page 1 never has one either way.
-      ...(cut.PAGE_HEADER === false ? {} : { headers: { default: pageHeader } }),
       children,
     },
   ],
