@@ -270,7 +270,7 @@ export const ROLES: ResumeRole[] = [
     title: "Product Manager",
     dates: "Sep 2020 – Feb 2022",
     context:
-      "SaaS UXR tool and marketplace for researchers and participants. Led researcher-side Core pod, then Matching, the platform pod behind the marketplace.",
+      "SaaS UXR tool and marketplace for researchers and participants. Led researcher‑side Core pod, then Matching, the platform pod behind the marketplace.",
     bullets: [
       <><strong>Grew re-recruitment usage 135%</strong> by diagnosing feature comprehension gap and rewriting UX copy and iconography</>,
       <>Launched occupation and skills targeting and tuned invitation batch size, cadence, and composition, <strong>lifting core marketplace fulfillment metric 15%</strong></>,
