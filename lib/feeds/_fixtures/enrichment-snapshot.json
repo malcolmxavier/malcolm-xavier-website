@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2027-01-01T09:45:36.243Z",
+  "capturedAt": "2027-01-01T17:45:36.315Z",
   "meta": {
-    "films": 868,
+    "films": 869,
     "shows": 183,
-    "collections": 83
+    "collections": 84
   },
   "films": {
     "18": {
@@ -56599,6 +56599,130 @@
         }
       ],
       "collection": null
+    },
+    "1003596": {
+      "ratings": {
+        "imdb": 6.6,
+        "metacritic": null,
+        "metacriticUser": null,
+        "tomatoes": 39,
+        "rtAudience": 79,
+        "letterboxd": 2.8,
+        "trakt": 71
+      },
+      "studios": [
+        "Marvel Studios",
+        "Kevin Feige Productions",
+        "AGBO"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": 400000000,
+      "revenue": 1681636133,
+      "cast": [
+        {
+          "id": 3223,
+          "name": "Robert Downey Jr."
+        },
+        {
+          "id": 16828,
+          "name": "Chris Evans"
+        },
+        {
+          "id": 74568,
+          "name": "Chris Hemsworth"
+        },
+        {
+          "id": 1253360,
+          "name": "Pedro Pascal"
+        },
+        {
+          "id": 22226,
+          "name": "Paul Rudd"
+        },
+        {
+          "id": 53650,
+          "name": "Anthony Mackie"
+        },
+        {
+          "id": 1373737,
+          "name": "Florence Pugh"
+        },
+        {
+          "id": 556356,
+          "name": "Vanessa Kirby"
+        },
+        {
+          "id": 21042,
+          "name": "Ebon Moss-Bachrach"
+        },
+        {
+          "id": 38673,
+          "name": "Channing Tatum"
+        },
+        {
+          "id": 1489211,
+          "name": "Simu Liu"
+        },
+        {
+          "id": 11006,
+          "name": "James Marsden"
+        },
+        {
+          "id": 1597365,
+          "name": "Joseph Quinn"
+        },
+        {
+          "id": 60898,
+          "name": "Sebastian Stan"
+        },
+        {
+          "id": 35029,
+          "name": "David Harbour"
+        },
+        {
+          "id": 1327,
+          "name": "Ian McKellen"
+        },
+        {
+          "id": 2387,
+          "name": "Patrick Stewart"
+        },
+        {
+          "id": 986808,
+          "name": "Wyatt Russell"
+        },
+        {
+          "id": 39459,
+          "name": "Hayley Atwell"
+        },
+        {
+          "id": 91606,
+          "name": "Tom Hiddleston"
+        }
+      ],
+      "writers": [
+        {
+          "id": 5552,
+          "name": "Stephen McFeely"
+        },
+        {
+          "id": 2094567,
+          "name": "Michael Waldron"
+        }
+      ],
+      "collection": {
+        "id": 86311,
+        "name": "The Avengers Collection",
+        "total": 6
+      },
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": false,
+        "gap": null
+      }
     },
     "1004683": {
       "ratings": {
@@ -117898,6 +118022,48 @@
           "title": "TRON: Ares",
           "year": "2025",
           "watched": true
+        }
+      ]
+    },
+    "86311": {
+      "name": "The Avengers Collection",
+      "total": 6,
+      "parts": [
+        {
+          "id": 24428,
+          "title": "The Avengers",
+          "year": "2012",
+          "watched": false
+        },
+        {
+          "id": 99861,
+          "title": "Avengers: Age of Ultron",
+          "year": "2015",
+          "watched": false
+        },
+        {
+          "id": 299536,
+          "title": "Avengers: Infinity War",
+          "year": "2018",
+          "watched": false
+        },
+        {
+          "id": 299534,
+          "title": "Avengers: Endgame",
+          "year": "2019",
+          "watched": false
+        },
+        {
+          "id": 1003596,
+          "title": "Avengers: Doomsday",
+          "year": "2026",
+          "watched": true
+        },
+        {
+          "id": 1003598,
+          "title": "Avengers: Secret Wars",
+          "year": "2027",
+          "watched": false
         }
       ]
     },
