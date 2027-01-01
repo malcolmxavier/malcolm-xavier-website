@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-30T06:45:36.235Z",
+  "capturedAt": "2027-01-01T07:45:37.140Z",
   "meta": {
-    "films": 852,
-    "shows": 181,
+    "films": 858,
+    "shows": 183,
     "collections": 82
   },
   "films": {
@@ -69977,6 +69977,133 @@
       ],
       "collection": null
     },
+    "1153576": {
+      "ratings": {
+        "imdb": 5.8,
+        "metacritic": 43,
+        "metacriticUser": null,
+        "tomatoes": 42,
+        "rtAudience": 77,
+        "letterboxd": 2.7,
+        "trakt": 63
+      },
+      "studios": [
+        "CAPCOM",
+        "Legendary Entertainment"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": 82000000,
+      "revenue": 102586573,
+      "cast": [
+        {
+          "id": 1658375,
+          "name": "Andrew Koji"
+        },
+        {
+          "id": 1253353,
+          "name": "Noah Centineo"
+        },
+        {
+          "id": 3775598,
+          "name": "Callina Liang"
+        },
+        {
+          "id": 83854,
+          "name": "David Dastmalchian"
+        },
+        {
+          "id": 1880755,
+          "name": "Andrew Schulz"
+        },
+        {
+          "id": 222912,
+          "name": "Cody Rhodes"
+        },
+        {
+          "id": 2637828,
+          "name": "Mel Jarnson"
+        },
+        {
+          "id": 1170011,
+          "name": "Joe Anoa'i"
+        },
+        {
+          "id": 934159,
+          "name": "Eric André"
+        },
+        {
+          "id": 117642,
+          "name": "Jason Momoa"
+        },
+        {
+          "id": 62644,
+          "name": "50 Cent"
+        },
+        {
+          "id": 1024395,
+          "name": "Don Lee"
+        },
+        {
+          "id": 3135936,
+          "name": "Orville Peck"
+        },
+        {
+          "id": 1281805,
+          "name": "Hirooki Goto"
+        },
+        {
+          "id": 1118194,
+          "name": "Vidyut Jammwal"
+        },
+        {
+          "id": 2074238,
+          "name": "Olivier Richters"
+        },
+        {
+          "id": 1180698,
+          "name": "Kyle Mooney"
+        },
+        {
+          "id": 1828987,
+          "name": "Rayna Vallandingham"
+        },
+        {
+          "id": 1917297,
+          "name": "Alexander Volkanovski"
+        },
+        {
+          "id": 3064714,
+          "name": "Antonio Alvarez"
+        }
+      ],
+      "writers": [
+        {
+          "id": 1437638,
+          "name": "Dalan Musson"
+        },
+        {
+          "id": 1338249,
+          "name": "Gary Dauberman"
+        },
+        {
+          "id": 1355889,
+          "name": "T.J. Fixman"
+        },
+        {
+          "id": 922344,
+          "name": "Kitao Sakurai"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 46
+      }
+    },
     "1153714": {
       "ratings": {
         "imdb": 5.8,
@@ -81893,6 +82020,132 @@
       ],
       "collection": null
     },
+    "1284186": {
+      "ratings": {
+        "imdb": 5.1,
+        "metacritic": 48,
+        "metacriticUser": null,
+        "tomatoes": 35,
+        "rtAudience": 33,
+        "letterboxd": 2.6,
+        "trakt": 53
+      },
+      "studios": [
+        "Iconoclast",
+        "Mid-March Media",
+        "Heretic",
+        "Film4 Productions",
+        "Head Gear Films",
+        "Metrol Technology",
+        "Solent",
+        "Rocket Science Inc.",
+        "EPT"
+      ],
+      "country": "FR",
+      "language": "en",
+      "certification": "MA 15+",
+      "budget": null,
+      "revenue": 500013,
+      "cast": [
+        {
+          "id": 16828,
+          "name": "Chris Evans"
+        },
+        {
+          "id": 1397778,
+          "name": "Anya Taylor-Joy"
+        },
+        {
+          "id": 1925,
+          "name": "Vincent Cassel"
+        },
+        {
+          "id": 3136,
+          "name": "Salma Hayek Pinault"
+        },
+        {
+          "id": 6949,
+          "name": "John Malkovich"
+        },
+        {
+          "id": 1529997,
+          "name": "Charli xcx"
+        },
+        {
+          "id": 1429453,
+          "name": "Sam Richardson"
+        },
+        {
+          "id": 2500622,
+          "name": "Zarene Dallas"
+        },
+        {
+          "id": 1920166,
+          "name": "Yung Lean"
+        },
+        {
+          "id": 1303071,
+          "name": "Jade Croot"
+        },
+        {
+          "id": 2537213,
+          "name": "Miriam Silverman"
+        },
+        {
+          "id": 1650331,
+          "name": "Jeremy O. Harris"
+        },
+        {
+          "id": 3640013,
+          "name": "Tarek Haddaji"
+        },
+        {
+          "id": 1940747,
+          "name": "Dali Benssalah"
+        },
+        {
+          "id": 3163471,
+          "name": "Sami Slimane"
+        },
+        {
+          "id": 47335,
+          "name": "Ouassini Embarek"
+        },
+        {
+          "id": 6557067,
+          "name": "Nefeli Kalantzi"
+        },
+        {
+          "id": 1812100,
+          "name": "Anton Trendafilov"
+        },
+        {
+          "id": 2628278,
+          "name": "Sofia Priovolou"
+        },
+        {
+          "id": 6557068,
+          "name": "Spyros Ntantanidis"
+        }
+      ],
+      "writers": [
+        {
+          "id": 2716440,
+          "name": "Will Arbery"
+        },
+        {
+          "id": 78207,
+          "name": "Romain Gavras"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": false,
+        "gap": null
+      }
+    },
     "1284460": {
       "ratings": {
         "imdb": 5.9,
@@ -91623,6 +91876,121 @@
       ],
       "collection": null
     },
+    "1458099": {
+      "ratings": {
+        "imdb": 7,
+        "metacritic": 82,
+        "metacriticUser": null,
+        "tomatoes": 97,
+        "rtAudience": 90,
+        "letterboxd": 3.5,
+        "trakt": 73
+      },
+      "studios": [
+        "MRC",
+        "T-Street"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": null,
+      "revenue": 6484070,
+      "cast": [
+        {
+          "id": 1241,
+          "name": "John Turturro"
+        },
+        {
+          "id": 4808,
+          "name": "Giancarlo Esposito"
+        },
+        {
+          "id": 2348730,
+          "name": "Will Price"
+        },
+        {
+          "id": 61134,
+          "name": "Tatiana Maslany"
+        },
+        {
+          "id": 884,
+          "name": "Steve Buscemi"
+        },
+        {
+          "id": 171743,
+          "name": "Lori Tan Chinn"
+        },
+        {
+          "id": 19980,
+          "name": "Kelvin Han Yee"
+        },
+        {
+          "id": 18282,
+          "name": "Karina Arroyave"
+        },
+        {
+          "id": 17487,
+          "name": "John Gallagher Jr."
+        },
+        {
+          "id": 1491255,
+          "name": "Victoria Moroles"
+        },
+        {
+          "id": 2725448,
+          "name": "Jack Mulhern"
+        },
+        {
+          "id": 1657834,
+          "name": "Michael Hsu Rosen"
+        },
+        {
+          "id": 2240342,
+          "name": "Mark Cayne"
+        },
+        {
+          "id": 8944,
+          "name": "Jamie Lee Curtis"
+        },
+        {
+          "id": 6563727,
+          "name": "Delaney Grace Coyle"
+        },
+        {
+          "id": 10689,
+          "name": "Rob Brown"
+        },
+        {
+          "id": 2455524,
+          "name": "Echaka Agba"
+        },
+        {
+          "id": 1915018,
+          "name": "Ethan Herschenfeld"
+        },
+        {
+          "id": 32029,
+          "name": "Bill Sage"
+        },
+        {
+          "id": 2503394,
+          "name": "Rafael Silva"
+        }
+      ],
+      "writers": [
+        {
+          "id": 48312,
+          "name": "Noah Segan"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 46
+      }
+    },
     "1468108": {
       "ratings": {
         "imdb": 6.9,
@@ -92057,6 +92425,123 @@
         "wide": false,
         "ltd": false,
         "gap": null
+      }
+    },
+    "1503762": {
+      "ratings": {
+        "imdb": 7.1,
+        "metacritic": 71,
+        "metacriticUser": null,
+        "tomatoes": 78,
+        "rtAudience": 88,
+        "letterboxd": 3.9,
+        "trakt": 76
+      },
+      "studios": [
+        "Focus Features",
+        "Working Title Films",
+        "November Pictures",
+        "Kiddo Films"
+      ],
+      "country": "GB",
+      "language": "en",
+      "certification": "PG",
+      "budget": 25000000,
+      "revenue": 45637909,
+      "cast": [
+        {
+          "id": 2230991,
+          "name": "Daisy Edgar-Jones"
+        },
+        {
+          "id": 79510,
+          "name": "Esmé Creed-Miles"
+        },
+        {
+          "id": 147056,
+          "name": "Caitríona Balfe"
+        },
+        {
+          "id": 146750,
+          "name": "George MacKay"
+        },
+        {
+          "id": 1083266,
+          "name": "Herbert Nordrum"
+        },
+        {
+          "id": 964834,
+          "name": "Frank Dillane"
+        },
+        {
+          "id": 10981,
+          "name": "Fiona Shaw"
+        },
+        {
+          "id": 4088089,
+          "name": "Bodhi Rae Breathnach"
+        },
+        {
+          "id": 1137823,
+          "name": "Stacy Martin"
+        },
+        {
+          "id": 75066,
+          "name": "Tom Brooke"
+        },
+        {
+          "id": 1474032,
+          "name": "Turlough Convery"
+        },
+        {
+          "id": 1125581,
+          "name": "Chloe Pirrie"
+        },
+        {
+          "id": 3247625,
+          "name": "Forrest Bothwell"
+        },
+        {
+          "id": 4246724,
+          "name": "Ceara Coveney"
+        },
+        {
+          "id": 1586573,
+          "name": "Eliot Sumner"
+        },
+        {
+          "id": 2880253,
+          "name": "Bethany Slater"
+        },
+        {
+          "id": 2113751,
+          "name": "Ross Cullum"
+        },
+        {
+          "id": 3740938,
+          "name": "Sophie McGibbon"
+        },
+        {
+          "id": 1901586,
+          "name": "Matt Green"
+        },
+        {
+          "id": 1945792,
+          "name": "James Carcaterra"
+        }
+      ],
+      "writers": [
+        {
+          "id": 6451202,
+          "name": "Diana Reid"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 18
       }
     },
     "1514026": {
@@ -92595,6 +93080,123 @@
       ],
       "collection": null
     },
+    "1585239": {
+      "ratings": {
+        "imdb": 7.9,
+        "metacritic": 81,
+        "metacriticUser": null,
+        "tomatoes": 98,
+        "rtAudience": 96,
+        "letterboxd": 4.4,
+        "trakt": 83
+      },
+      "studios": [
+        "Stay Gold Features",
+        "Topic Studios",
+        "TWIN",
+        "Rapt Films"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "MA 15+",
+      "budget": 5000000,
+      "revenue": 14657857,
+      "cast": [
+        {
+          "id": 1760947,
+          "name": "Jordan Firstman"
+        },
+        {
+          "id": 5171095,
+          "name": "Reggie Absolom"
+        },
+        {
+          "id": 1289968,
+          "name": "Cara Delevingne"
+        },
+        {
+          "id": 1413390,
+          "name": "Diego Calva"
+        },
+        {
+          "id": 1532312,
+          "name": "Kirby Howell-Baptiste"
+        },
+        {
+          "id": 13023,
+          "name": "Colleen Camp"
+        },
+        {
+          "id": 1248292,
+          "name": "Vicki Pepperdine"
+        },
+        {
+          "id": 2061080,
+          "name": "Nigil Whyte"
+        },
+        {
+          "id": 5857295,
+          "name": "Eldar Isgandarov"
+        },
+        {
+          "id": 4786524,
+          "name": "Saturn Risin9"
+        },
+        {
+          "id": 1670961,
+          "name": "Miss Benny"
+        },
+        {
+          "id": 6459226,
+          "name": "Alaska Riley"
+        },
+        {
+          "id": 1891712,
+          "name": "Jamil Zraikat"
+        },
+        {
+          "id": 6558718,
+          "name": "Travis Jackson"
+        },
+        {
+          "id": 5616123,
+          "name": "Ben Hannon Hubley"
+        },
+        {
+          "id": 6558719,
+          "name": "Michael Cuby"
+        },
+        {
+          "id": 6218591,
+          "name": "Tanner Devore"
+        },
+        {
+          "id": 6558723,
+          "name": "Linux Wilkinson"
+        },
+        {
+          "id": 2240311,
+          "name": "Sam Wilkes"
+        },
+        {
+          "id": 6558725,
+          "name": "Paris Petitjean"
+        }
+      ],
+      "writers": [
+        {
+          "id": 1760947,
+          "name": "Jordan Firstman"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 46
+      }
+    },
     "1596248": {
       "ratings": {
         "imdb": 7.3,
@@ -92702,6 +93304,115 @@
       "release": {
         "cls": "theatrical",
         "wide": true,
+        "ltd": true,
+        "gap": null
+      }
+    },
+    "1596300": {
+      "ratings": {
+        "imdb": 7.5,
+        "metacritic": 96,
+        "metacriticUser": null,
+        "tomatoes": 99,
+        "rtAudience": 95,
+        "letterboxd": 4,
+        "trakt": 76
+      },
+      "studios": [
+        "William Greaves Productions"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "PG-13",
+      "budget": null,
+      "revenue": 575675,
+      "cast": [
+        {
+          "id": 1435843,
+          "name": "Aaron Douglas"
+        },
+        {
+          "id": 5953977,
+          "name": "Richard Bruce Nugent"
+        },
+        {
+          "id": 5953980,
+          "name": "Ernest Crichlow"
+        },
+        {
+          "id": 1036469,
+          "name": "Eubie Blake"
+        },
+        {
+          "id": 130217,
+          "name": "Leigh Whipper"
+        },
+        {
+          "id": 5953987,
+          "name": "Arna Bontemps"
+        },
+        {
+          "id": 131468,
+          "name": "William Greaves"
+        },
+        {
+          "id": 2497229,
+          "name": "James Van Der Zee"
+        },
+        {
+          "id": 5980959,
+          "name": "Ida Mae Cullen"
+        },
+        {
+          "id": 1168634,
+          "name": "Noble Sissle"
+        },
+        {
+          "id": 5980961,
+          "name": "Romare Bearden"
+        },
+        {
+          "id": 6674036,
+          "name": "Louise Thompson Patterson"
+        },
+        {
+          "id": 6674041,
+          "name": "George Schuyler"
+        },
+        {
+          "id": 6674050,
+          "name": "Richard B. Moore"
+        },
+        {
+          "id": 2663895,
+          "name": "Irvin C. Miller"
+        },
+        {
+          "id": 6674056,
+          "name": "Regina Andrews"
+        },
+        {
+          "id": 6674061,
+          "name": "Gerri Major"
+        },
+        {
+          "id": 6674068,
+          "name": "Thomas Harvey"
+        },
+        {
+          "id": 6674069,
+          "name": "Nathan Huggins"
+        },
+        {
+          "id": 6674070,
+          "name": "Ruth Hill"
+        }
+      ],
+      "writers": [],
+      "collection": null,
+      "release": {
+        "cls": "limited",
+        "wide": false,
         "ltd": true,
         "gap": null
       }
@@ -98093,6 +98804,132 @@
         {
           "id": 1491139,
           "name": "Adam DiVello"
+        }
+      ]
+    },
+    "88166": {
+      "ratings": {
+        "imdb": 8.1,
+        "metacritic": 66,
+        "metacriticUser": 7.4,
+        "tomatoes": 74,
+        "rtAudience": 87,
+        "letterboxd": 4.2,
+        "trakt": 76
+      },
+      "country": "us",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 103,
+          "name": "Mark Ruffalo",
+          "eps": 6
+        },
+        {
+          "id": 6832,
+          "name": "Melissa Leo",
+          "eps": 6
+        },
+        {
+          "id": 12929,
+          "name": "Rosie O'Donnell",
+          "eps": 6
+        },
+        {
+          "id": 128645,
+          "name": "Archie Panjabi",
+          "eps": 6
+        },
+        {
+          "id": 17696,
+          "name": "Kathryn Hahn",
+          "eps": 6
+        },
+        {
+          "id": 1370819,
+          "name": "John Procaccino",
+          "eps": 6
+        },
+        {
+          "id": 80595,
+          "name": "Rob Huebel",
+          "eps": 6
+        },
+        {
+          "id": 154647,
+          "name": "Michael Greyeyes",
+          "eps": 6
+        },
+        {
+          "id": 1129833,
+          "name": "Gabe Fazio",
+          "eps": 6
+        },
+        {
+          "id": 1166,
+          "name": "Harris Yulin",
+          "eps": 1
+        },
+        {
+          "id": 21089,
+          "name": "Bruce Greenwood",
+          "eps": 2
+        },
+        {
+          "id": 1699129,
+          "name": "Marcello Fonte",
+          "eps": 2
+        },
+        {
+          "id": 1455770,
+          "name": "Sue Jean Kim",
+          "eps": 1
+        },
+        {
+          "id": 1371012,
+          "name": "Michael Simon Hall",
+          "eps": 1
+        },
+        {
+          "id": 1592218,
+          "name": "Gina Costigan",
+          "eps": 1
+        },
+        {
+          "id": 1700101,
+          "name": "Steven Cox",
+          "eps": 1
+        },
+        {
+          "id": 1591305,
+          "name": "MorningStar Angeline",
+          "eps": 1
+        },
+        {
+          "id": 1781694,
+          "name": "Al Linea",
+          "eps": 1
+        },
+        {
+          "id": 1554274,
+          "name": "Richard Fitch",
+          "eps": 1
+        },
+        {
+          "id": 1506493,
+          "name": "Amy Lynn Stewart",
+          "eps": 1
+        }
+      ],
+      "creators": [
+        {
+          "id": 139098,
+          "name": "Derek Cianfrance"
         }
       ]
     },
@@ -114135,6 +114972,132 @@
         {
           "id": 1976054,
           "name": "Rachel Sennott"
+        }
+      ]
+    },
+    "292741": {
+      "ratings": {
+        "imdb": 7.1,
+        "metacritic": 70,
+        "metacriticUser": 5.7,
+        "tomatoes": 83,
+        "rtAudience": 52,
+        "letterboxd": 3.4,
+        "trakt": 81
+      },
+      "country": "US",
+      "language": "en",
+      "seasons": [
+        {
+          "n": 1
+        }
+      ],
+      "cast": [
+        {
+          "id": 1115,
+          "name": "Stephen Graham",
+          "eps": 10
+        },
+        {
+          "id": 23626,
+          "name": "Liev Schreiber",
+          "eps": 10
+        },
+        {
+          "id": 1545693,
+          "name": "Zazie Beetz",
+          "eps": 10
+        },
+        {
+          "id": 1655001,
+          "name": "Chrissy Metz",
+          "eps": 10
+        },
+        {
+          "id": 1255388,
+          "name": "Gary Carr",
+          "eps": 10
+        },
+        {
+          "id": 28042,
+          "name": "Rory Culkin",
+          "eps": 10
+        },
+        {
+          "id": 428440,
+          "name": "Poorna Jagannathan",
+          "eps": 10
+        },
+        {
+          "id": 3095169,
+          "name": "Landon Valentin",
+          "eps": 10
+        },
+        {
+          "id": 121718,
+          "name": "Bill Camp",
+          "eps": 10
+        },
+        {
+          "id": 1359352,
+          "name": "Gameela Wright",
+          "eps": 5
+        },
+        {
+          "id": 149724,
+          "name": "Winsome Brown",
+          "eps": 4
+        },
+        {
+          "id": 176822,
+          "name": "Luke Robertson",
+          "eps": 1
+        },
+        {
+          "id": 1911072,
+          "name": "Anne Windsland",
+          "eps": 6
+        },
+        {
+          "id": 1684414,
+          "name": "Rae Gray",
+          "eps": 1
+        },
+        {
+          "id": 2480707,
+          "name": "Michael Camp",
+          "eps": 6
+        },
+        {
+          "id": 3653205,
+          "name": "Angela Nicole Hunt",
+          "eps": 3
+        },
+        {
+          "id": 2662828,
+          "name": "Carlos Andrickson",
+          "eps": 1
+        },
+        {
+          "id": 4204897,
+          "name": "Bill Manolis",
+          "eps": 1
+        },
+        {
+          "id": 1451355,
+          "name": "Manny Galan",
+          "eps": 1
+        },
+        {
+          "id": 4562553,
+          "name": "Chris Blunt",
+          "eps": 6
+        }
+      ],
+      "creators": [
+        {
+          "id": 17608,
+          "name": "Rowan Joffé"
         }
       ]
     },
