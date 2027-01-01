@@ -1,19 +1,19 @@
 {
-  "capturedAt": "2026-12-30T18:31:28.033Z",
+  "capturedAt": "2027-01-01T07:31:24.108Z",
   "summary": {
-    "totalShows": 181,
-    "totalShowReviews": 48,
-    "totalSeasonReviews": 296,
-    "totalEpisodeReviews": 1334,
+    "totalShows": 183,
+    "totalShowReviews": 49,
+    "totalSeasonReviews": 298,
+    "totalEpisodeReviews": 1350,
     "ratingDistribution": {
       "1": 4,
       "2": 52,
-      "3": 463,
-      "4": 325,
+      "3": 467,
+      "4": 328,
       "5": 25,
-      "3.5": 508,
+      "3.5": 515,
+      "4.5": 96,
       "2.5": 157,
-      "4.5": 92,
       "1.5": 13,
       "0.5": 1
     },
@@ -24,9 +24,9 @@
         "3": 11,
         "4": 5,
         "5": 1,
+        "4.5": 2,
         "3.5": 15,
-        "2.5": 5,
-        "4.5": 1
+        "2.5": 5
       },
       "season": {
         "1": 3,
@@ -34,30 +34,30 @@
         "3": 69,
         "4": 58,
         "5": 9,
+        "3.5": 85,
+        "4.5": 16,
         "2.5": 27,
-        "3.5": 84,
-        "4.5": 15,
         "1.5": 6,
         "0.5": 1
       },
       "episode": {
         "1": 1,
         "2": 28,
-        "3": 391,
-        "4": 265,
+        "3": 395,
+        "4": 268,
         "5": 15,
-        "3.5": 421,
+        "3.5": 427,
+        "4.5": 80,
         "2.5": 129,
-        "4.5": 77,
         "1.5": 7
       }
     },
     "genreDistribution": {
-      "Drama": 111,
-      "Crime": 35,
+      "Crime": 36,
+      "Drama": 113,
+      "Mystery": 40,
       "Reality": 33,
       "Sci-Fi & Fantasy": 29,
-      "Mystery": 39,
       "Animation": 6,
       "Comedy": 59,
       "Talk": 1,
@@ -68,17 +68,421 @@
       "War & Politics": 2
     },
     "decadeDistribution": {
-      "2020s": 149,
+      "2020s": 151,
       "2000s": 6,
       "2010s": 24,
       "1970s": 1,
       "1990s": 1
     },
     "showsInProgressCount": 18,
-    "totalWatchedShows": 367,
+    "totalWatchedShows": 369,
     "totalWatchedOnlyShows": 186
   },
   "shows": [
+    {
+      "id": "tmdb-tv-292741",
+      "serializdShowId": 292741,
+      "slug": "nocturne-2026",
+      "name": "Nocturne",
+      "premiereYear": 2026,
+      "premiereDate": "2026-10-29",
+      "serializdUrl": "https://serializd.com/show/292741",
+      "tmdb": {
+        "id": 292741,
+        "name": "Nocturne",
+        "posterPath": "/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+        "backdropPath": "/sWahRDCekZhfmLfO6N9CAgRHuWz.jpg",
+        "genres": [
+          "Crime",
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Apple TV"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 10
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+      "seasons": [
+        {
+          "serializdId": 458731,
+          "showId": 292741,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+          "episodeCount": 10
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103591874,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "I liked this so much more than expected. Zazie and Stephen ate down. Could’ve used more Ken Leung and Poorna Jaganathan. And the last few episodes could’ve been one longer one. But still. Gandras!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:51:36Z",
+          "seasonId": 458731,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103591715,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:48:31Z",
+          "seasonId": 458731,
+          "episodeNumber": 10,
+          "episodeName": "No Good Deed",
+          "tags": []
+        },
+        {
+          "id": 103591687,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-16T12:00:00Z",
+          "reviewDate": "2027-01-01T06:48:05Z",
+          "seasonId": 458731,
+          "episodeNumber": 9,
+          "episodeName": "Reunion",
+          "tags": []
+        },
+        {
+          "id": 103591677,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-09T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:55Z",
+          "seasonId": 458731,
+          "episodeNumber": 8,
+          "episodeName": "Under and Alone",
+          "tags": []
+        },
+        {
+          "id": 103591661,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-02T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:44Z",
+          "seasonId": 458731,
+          "episodeNumber": 7,
+          "episodeName": "Grey Skies",
+          "tags": []
+        },
+        {
+          "id": 103591643,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:31Z",
+          "seasonId": 458731,
+          "episodeNumber": 6,
+          "episodeName": "Only Connect",
+          "tags": []
+        },
+        {
+          "id": 103591629,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:20Z",
+          "seasonId": 458731,
+          "episodeNumber": 5,
+          "episodeName": "Solitude",
+          "tags": []
+        },
+        {
+          "id": 103591621,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-24T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:06Z",
+          "seasonId": 458731,
+          "episodeNumber": 4,
+          "episodeName": "The Courier",
+          "tags": []
+        },
+        {
+          "id": 103591608,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:53Z",
+          "seasonId": 458731,
+          "episodeNumber": 3,
+          "episodeName": "Eyes on the Inside",
+          "tags": []
+        },
+        {
+          "id": 103591595,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:36Z",
+          "seasonId": 458731,
+          "episodeNumber": 2,
+          "episodeName": "For Such a Time as This",
+          "tags": []
+        },
+        {
+          "id": 103591590,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-20T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:27Z",
+          "seasonId": 458731,
+          "episodeNumber": 1,
+          "episodeName": "Lazarus, Come Forth!",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-01T06:51:36Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-88166",
+      "serializdShowId": 88166,
+      "slug": "i-know-this-much-is-true-2020",
+      "name": "I Know This Much Is True",
+      "premiereYear": 2020,
+      "premiereDate": "2020-05-09",
+      "serializdUrl": "https://serializd.com/show/88166",
+      "tmdb": {
+        "id": 88166,
+        "name": "I Know This Much Is True",
+        "posterPath": "/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+        "backdropPath": "/YIxBXMVqEb6KdqHHB7636Gc9yr.jpg",
+        "genres": [
+          "Drama"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "HBO"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+      "seasons": [
+        {
+          "serializdId": 121637,
+          "showId": 88166,
+          "seasonNumber": 1,
+          "name": "Miniseries",
+          "posterPath": "/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103589488,
+          "level": "season",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "Watching this the week of Thanksgiving was a choice. So emotionally draining (complimentary) that I feel like watching it weekly would’ve served me better. Never seen Mark Ruffalo hotter by the way.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-29T12:00:00Z",
+          "reviewDate": "2027-01-01T06:02:47Z",
+          "seasonId": 121637,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103589413,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-29T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:58Z",
+          "seasonId": 121637,
+          "episodeNumber": 6,
+          "episodeName": "Episode Six",
+          "tags": []
+        },
+        {
+          "id": 103589407,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-28T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:49Z",
+          "seasonId": 121637,
+          "episodeNumber": 5,
+          "episodeName": "Episode Five",
+          "tags": []
+        },
+        {
+          "id": 103589402,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-27T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:39Z",
+          "seasonId": 121637,
+          "episodeNumber": 4,
+          "episodeName": "Episode Four",
+          "tags": []
+        },
+        {
+          "id": 103589394,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:30Z",
+          "seasonId": 121637,
+          "episodeNumber": 3,
+          "episodeName": "Episode Three",
+          "tags": []
+        },
+        {
+          "id": 103589385,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-24T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:22Z",
+          "seasonId": 121637,
+          "episodeNumber": 2,
+          "episodeName": "Episode Two",
+          "tags": []
+        },
+        {
+          "id": 103589377,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:13Z",
+          "seasonId": 121637,
+          "episodeNumber": 1,
+          "episodeName": "Episode One",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4,
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2027-01-01T06:02:47Z",
+      "primaryRating": 4.5,
+      "liked": false
+    },
     {
       "id": "tmdb-tv-270596",
       "serializdShowId": 270596,
@@ -8043,7 +8447,7 @@
       "tmdb": {
         "id": 110381,
         "name": "The Real Housewives of Salt Lake City",
-        "posterPath": "/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+        "posterPath": "/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
         "backdropPath": "/atyPW8lAPcahHbiaPVE5iPtNHkq.jpg",
         "genres": [
           "Reality"
@@ -8056,8 +8460,8 @@
         "numberOfSeasons": 7,
         "numberOfEpisodes": 131
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
       "seasons": [
         {
           "serializdId": 163614,
@@ -40258,6 +40662,410 @@
     }
   ],
   "showById": {
+    "tmdb-tv-292741": {
+      "id": "tmdb-tv-292741",
+      "serializdShowId": 292741,
+      "slug": "nocturne-2026",
+      "name": "Nocturne",
+      "premiereYear": 2026,
+      "premiereDate": "2026-10-29",
+      "serializdUrl": "https://serializd.com/show/292741",
+      "tmdb": {
+        "id": 292741,
+        "name": "Nocturne",
+        "posterPath": "/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+        "backdropPath": "/sWahRDCekZhfmLfO6N9CAgRHuWz.jpg",
+        "genres": [
+          "Crime",
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Apple TV"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 10
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+      "seasons": [
+        {
+          "serializdId": 458731,
+          "showId": 292741,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+          "episodeCount": 10
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103591874,
+          "level": "season",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "I liked this so much more than expected. Zazie and Stephen ate down. Could’ve used more Ken Leung and Poorna Jaganathan. And the last few episodes could’ve been one longer one. But still. Gandras!",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:51:36Z",
+          "seasonId": 458731,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103591715,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:48:31Z",
+          "seasonId": 458731,
+          "episodeNumber": 10,
+          "episodeName": "No Good Deed",
+          "tags": []
+        },
+        {
+          "id": 103591687,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-16T12:00:00Z",
+          "reviewDate": "2027-01-01T06:48:05Z",
+          "seasonId": 458731,
+          "episodeNumber": 9,
+          "episodeName": "Reunion",
+          "tags": []
+        },
+        {
+          "id": 103591677,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-09T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:55Z",
+          "seasonId": 458731,
+          "episodeNumber": 8,
+          "episodeName": "Under and Alone",
+          "tags": []
+        },
+        {
+          "id": 103591661,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-02T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:44Z",
+          "seasonId": 458731,
+          "episodeNumber": 7,
+          "episodeName": "Grey Skies",
+          "tags": []
+        },
+        {
+          "id": 103591643,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:31Z",
+          "seasonId": 458731,
+          "episodeNumber": 6,
+          "episodeName": "Only Connect",
+          "tags": []
+        },
+        {
+          "id": 103591629,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:20Z",
+          "seasonId": 458731,
+          "episodeNumber": 5,
+          "episodeName": "Solitude",
+          "tags": []
+        },
+        {
+          "id": 103591621,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-24T12:00:00Z",
+          "reviewDate": "2027-01-01T06:47:06Z",
+          "seasonId": 458731,
+          "episodeNumber": 4,
+          "episodeName": "The Courier",
+          "tags": []
+        },
+        {
+          "id": 103591608,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:53Z",
+          "seasonId": 458731,
+          "episodeNumber": 3,
+          "episodeName": "Eyes on the Inside",
+          "tags": []
+        },
+        {
+          "id": 103591595,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-21T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:36Z",
+          "seasonId": 458731,
+          "episodeNumber": 2,
+          "episodeName": "For Such a Time as This",
+          "tags": []
+        },
+        {
+          "id": 103591590,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-20T12:00:00Z",
+          "reviewDate": "2027-01-01T06:46:27Z",
+          "seasonId": 458731,
+          "episodeNumber": 1,
+          "episodeName": "Lazarus, Come Forth!",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-01T06:51:36Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    "tmdb-tv-88166": {
+      "id": "tmdb-tv-88166",
+      "serializdShowId": 88166,
+      "slug": "i-know-this-much-is-true-2020",
+      "name": "I Know This Much Is True",
+      "premiereYear": 2020,
+      "premiereDate": "2020-05-09",
+      "serializdUrl": "https://serializd.com/show/88166",
+      "tmdb": {
+        "id": 88166,
+        "name": "I Know This Much Is True",
+        "posterPath": "/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+        "backdropPath": "/YIxBXMVqEb6KdqHHB7636Gc9yr.jpg",
+        "genres": [
+          "Drama"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "HBO"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 6
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+      "seasons": [
+        {
+          "serializdId": 121637,
+          "showId": 88166,
+          "seasonNumber": 1,
+          "name": "Miniseries",
+          "posterPath": "/y6bjZiYZa1U8UJ2KxgJuU0B8M5K.jpg",
+          "episodeCount": 6
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103589488,
+          "level": "season",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "Watching this the week of Thanksgiving was a choice. So emotionally draining (complimentary) that I feel like watching it weekly would’ve served me better. Never seen Mark Ruffalo hotter by the way.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-29T12:00:00Z",
+          "reviewDate": "2027-01-01T06:02:47Z",
+          "seasonId": 121637,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        },
+        {
+          "id": 103589413,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-29T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:58Z",
+          "seasonId": 121637,
+          "episodeNumber": 6,
+          "episodeName": "Episode Six",
+          "tags": []
+        },
+        {
+          "id": 103589407,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-28T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:49Z",
+          "seasonId": 121637,
+          "episodeNumber": 5,
+          "episodeName": "Episode Five",
+          "tags": []
+        },
+        {
+          "id": 103589402,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-27T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:39Z",
+          "seasonId": 121637,
+          "episodeNumber": 4,
+          "episodeName": "Episode Four",
+          "tags": []
+        },
+        {
+          "id": 103589394,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-25T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:30Z",
+          "seasonId": 121637,
+          "episodeNumber": 3,
+          "episodeName": "Episode Three",
+          "tags": []
+        },
+        {
+          "id": 103589385,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-24T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:22Z",
+          "seasonId": 121637,
+          "episodeNumber": 2,
+          "episodeName": "Episode Two",
+          "tags": []
+        },
+        {
+          "id": 103589377,
+          "level": "episode",
+          "rating": 4.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-11-23T12:00:00Z",
+          "reviewDate": "2027-01-01T06:00:13Z",
+          "seasonId": 121637,
+          "episodeNumber": 1,
+          "episodeName": "Episode One",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4,
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ],
+      "reviewedSeasonNumbers": [
+        1
+      ],
+      "inProgressSeasonNumbers": [],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": true,
+      "latestActivityDate": "2027-01-01T06:02:47Z",
+      "primaryRating": 4.5,
+      "liked": false
+    },
     "tmdb-tv-270596": {
       "id": "tmdb-tv-270596",
       "serializdShowId": 270596,
@@ -48222,7 +49030,7 @@
       "tmdb": {
         "id": 110381,
         "name": "The Real Housewives of Salt Lake City",
-        "posterPath": "/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+        "posterPath": "/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
         "backdropPath": "/atyPW8lAPcahHbiaPVE5iPtNHkq.jpg",
         "genres": [
           "Reality"
@@ -48235,8 +49043,8 @@
         "numberOfSeasons": 7,
         "numberOfEpisodes": 131
       },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1vPMpYPSsPmViNDibnjrPTYEWrV.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/57DhzlJaKkkx2RlbH7Epb8P8YFJ.jpg",
       "seasons": [
         {
           "serializdId": 163614,
