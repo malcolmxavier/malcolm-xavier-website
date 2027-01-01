@@ -1,35 +1,35 @@
 {
-  "capturedAt": "2026-10-19T16:00:44.679Z",
+  "capturedAt": "2027-01-01T07:00:45.482Z",
   "summary": {
-    "totalFilms": 852,
-    "totalReviews": 855,
+    "totalFilms": 860,
+    "totalReviews": 863,
     "ratingDistribution": {
       "1": 40,
-      "2": 141,
-      "3": 160,
-      "4": 117,
-      "5": 16,
-      "4.5": 57,
-      "3.5": 167,
+      "2": 142,
+      "3": 162,
+      "4": 118,
+      "5": 17,
+      "3.5": 168,
+      "1.5": 40,
+      "4.5": 58,
       "2.5": 108,
-      "1.5": 39,
       "0.5": 10
     },
     "genreDistribution": {
-      "Comedy": 241,
-      "Documentary": 60,
-      "Drama": 396,
-      "Thriller": 252,
+      "Drama": 399,
+      "Comedy": 244,
+      "Adventure": 100,
+      "Action": 142,
+      "Documentary": 62,
+      "Thriller": 253,
+      "Crime": 117,
+      "Fantasy": 64,
+      "Romance": 95,
       "History": 45,
       "Mystery": 89,
       "Horror": 140,
       "Science Fiction": 141,
-      "Action": 140,
-      "Crime": 116,
-      "Adventure": 99,
       "Family": 22,
-      "Romance": 93,
-      "Fantasy": 62,
       "Music": 50,
       "War": 17,
       "Animation": 43,
@@ -37,7 +37,7 @@
       "Western": 3
     },
     "decadeDistribution": {
-      "2020s": 632,
+      "2020s": 640,
       "2010s": 145,
       "1990s": 18,
       "2000s": 36,
@@ -47,6 +47,359 @@
     }
   },
   "films": [
+    {
+      "id": "tmdb-1585239",
+      "letterboxdSlug": "club-kid",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/club-kid/",
+      "title": "Club Kid",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-11-07",
+      "latestWatchedDate": "2026-11-07",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 4,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670807841",
+          "watchedDate": "2026-11-07",
+          "reviewDate": "2027-01-01",
+          "rating": 4,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Hilarious with a ton to work on, particularly its deployment of Black characters. But hey, a little Charlie, a little Kirk. It was nice to see my community for the first time in a while since leaving the city.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1585239,
+        "posterPath": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+        "backdropPath": "/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
+        "genres": [
+          "Drama",
+          "Comedy"
+        ],
+        "runtime": 122,
+        "director": "Jordan Firstman"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "ratingSet": [
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1284186",
+      "letterboxdSlug": "sacrifice",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/sacrifice-2025/",
+      "title": "Sacrifice",
+      "releaseYear": 2025,
+      "firstWatchedDate": "2026-11-02",
+      "latestWatchedDate": "2026-11-02",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 2,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670805420",
+          "watchedDate": "2026-11-02",
+          "reviewDate": "2027-01-01",
+          "rating": 2,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "This just never really found its footing. A potentially interesting commentary with nothing to say, in the end. Just Anya being a little freak. Fun, I guess.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1284186,
+        "posterPath": "/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+        "backdropPath": "/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
+        "genres": [
+          "Adventure",
+          "Comedy",
+          "Action"
+        ],
+        "runtime": 100,
+        "director": "Romain Gavras"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+      "ratingSet": [
+        2
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1596300",
+      "letterboxdSlug": "once-upon-a-time-in-harlem",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/once-upon-a-time-in-harlem/",
+      "title": "Once Upon a Time in Harlem",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-30",
+      "latestWatchedDate": "2026-10-30",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670802491",
+          "watchedDate": "2026-10-30",
+          "reviewDate": "2027-01-01",
+          "rating": 5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Like being at a family reunion in many ways.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1596300,
+        "posterPath": "/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+        "backdropPath": "/wk9dLaji3CXpl5FxIYBXR5ojcY6.jpg",
+        "genres": [
+          "Documentary"
+        ],
+        "runtime": 100,
+        "director": "David Greaves"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+      "ratingSet": [
+        5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1458099",
+      "letterboxdSlug": "the-only-living-pickpocket-in-new-york",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/the-only-living-pickpocket-in-new-york/",
+      "title": "The Only Living Pickpocket in New York",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-29",
+      "latestWatchedDate": "2026-10-29",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670764672",
+          "watchedDate": "2026-10-29",
+          "reviewDate": "2027-01-01",
+          "rating": 3.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Jamie Lee Curtis jump scare.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1458099,
+        "posterPath": "/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+        "backdropPath": "/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
+        "genres": [
+          "Drama",
+          "Thriller",
+          "Crime"
+        ],
+        "runtime": 89,
+        "director": "Noah Segan"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+      "ratingSet": [
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1153576",
+      "letterboxdSlug": "street-fighter",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/street-fighter-2026/",
+      "title": "Street Fighter",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-29",
+      "latestWatchedDate": "2026-10-29",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 1.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670763784",
+          "watchedDate": "2026-10-29",
+          "reviewDate": "2027-01-01",
+          "rating": 1.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "A fever dream (derogatory).",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1153576,
+        "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+        "backdropPath": "/bNKtktq3pXiMiQ8Io0mFY0UG3uW.jpg",
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "runtime": 120,
+        "director": "Kitao Sakurai"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "ratingSet": [
+        1.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1503762",
+      "letterboxdSlug": "sense-and-sensibility",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/sense-and-sensibility-2026/",
+      "title": "Sense and Sensibility",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-28",
+      "latestWatchedDate": "2026-10-28",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670763238",
+          "watchedDate": "2026-10-28",
+          "reviewDate": "2027-01-01",
+          "rating": 3,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Not my type of content, but it’s always nice to see Fiona Shaw.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1503762,
+        "posterPath": "/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+        "backdropPath": "/tIcONOFK9D3F89ETK8DBS1hIwVF.jpg",
+        "genres": [
+          "Drama",
+          "Romance"
+        ],
+        "runtime": 132,
+        "director": "Georgia Oakley"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+      "ratingSet": [
+        3
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1195803",
+      "letterboxdSlug": "wicker",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/wicker/",
+      "title": "Wicker",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-22",
+      "latestWatchedDate": "2026-10-22",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670762306",
+          "watchedDate": "2026-10-22",
+          "reviewDate": "2027-01-01",
+          "rating": 3,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "More earnest and less horny than expected.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1195803,
+        "posterPath": "/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+        "backdropPath": "/9vVJCgiUJXbUSFOz1P4QOxHYnUU.jpg",
+        "genres": [
+          "Romance",
+          "Comedy",
+          "Fantasy"
+        ],
+        "runtime": 105,
+        "director": "Eleanor Wilson"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+      "ratingSet": [
+        3
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    {
+      "id": "tmdb-1765072",
+      "letterboxdSlug": "you-can-see-everything",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/you-can-see-everything/",
+      "title": "You Can See Everything",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-18",
+      "latestWatchedDate": "2026-10-18",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 4.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670761158",
+          "watchedDate": "2026-10-18",
+          "reviewDate": "2027-01-01",
+          "rating": 4.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "A great documentary in that it leaves you with more questions than answers. Separately, a fantastic Fielder comedy entry. It’s interesting to be seeing this in the context of <i>Primetime</i> and all the Iñárritu films I watched recently. What’s real and what isn’t? And isn’t the fake it’s own sort of real? Billy is so evil. I need to know if he’s spoken to Jen Shah.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1765072,
+        "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+        "backdropPath": "/9rPqDhrZu82mI3ckisMWIKKJod8.jpg",
+        "genres": [
+          "Documentary"
+        ],
+        "runtime": 175,
+        "director": "Nathan Fielder"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "ratingSet": [
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
     {
       "id": "tmdb-1771844",
       "letterboxdSlug": "kate-berlant-parmesan",
@@ -37185,6 +37538,359 @@
     }
   ],
   "filmById": {
+    "tmdb-1585239": {
+      "id": "tmdb-1585239",
+      "letterboxdSlug": "club-kid",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/club-kid/",
+      "title": "Club Kid",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-11-07",
+      "latestWatchedDate": "2026-11-07",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 4,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670807841",
+          "watchedDate": "2026-11-07",
+          "reviewDate": "2027-01-01",
+          "rating": 4,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Hilarious with a ton to work on, particularly its deployment of Black characters. But hey, a little Charlie, a little Kirk. It was nice to see my community for the first time in a while since leaving the city.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1585239,
+        "posterPath": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+        "backdropPath": "/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
+        "genres": [
+          "Drama",
+          "Comedy"
+        ],
+        "runtime": 122,
+        "director": "Jordan Firstman"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "ratingSet": [
+        4
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1284186": {
+      "id": "tmdb-1284186",
+      "letterboxdSlug": "sacrifice",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/sacrifice-2025/",
+      "title": "Sacrifice",
+      "releaseYear": 2025,
+      "firstWatchedDate": "2026-11-02",
+      "latestWatchedDate": "2026-11-02",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 2,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670805420",
+          "watchedDate": "2026-11-02",
+          "reviewDate": "2027-01-01",
+          "rating": 2,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "This just never really found its footing. A potentially interesting commentary with nothing to say, in the end. Just Anya being a little freak. Fun, I guess.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1284186,
+        "posterPath": "/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+        "backdropPath": "/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
+        "genres": [
+          "Adventure",
+          "Comedy",
+          "Action"
+        ],
+        "runtime": 100,
+        "director": "Romain Gavras"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/aq09lGYP1rK0tzse4dJRvYK87od.jpg",
+      "ratingSet": [
+        2
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1596300": {
+      "id": "tmdb-1596300",
+      "letterboxdSlug": "once-upon-a-time-in-harlem",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/once-upon-a-time-in-harlem/",
+      "title": "Once Upon a Time in Harlem",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-30",
+      "latestWatchedDate": "2026-10-30",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670802491",
+          "watchedDate": "2026-10-30",
+          "reviewDate": "2027-01-01",
+          "rating": 5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Like being at a family reunion in many ways.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1596300,
+        "posterPath": "/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+        "backdropPath": "/wk9dLaji3CXpl5FxIYBXR5ojcY6.jpg",
+        "genres": [
+          "Documentary"
+        ],
+        "runtime": 100,
+        "director": "David Greaves"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qHYA58sAbkHCGAztm5EZgSozQSZ.jpg",
+      "ratingSet": [
+        5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1458099": {
+      "id": "tmdb-1458099",
+      "letterboxdSlug": "the-only-living-pickpocket-in-new-york",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/the-only-living-pickpocket-in-new-york/",
+      "title": "The Only Living Pickpocket in New York",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-29",
+      "latestWatchedDate": "2026-10-29",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670764672",
+          "watchedDate": "2026-10-29",
+          "reviewDate": "2027-01-01",
+          "rating": 3.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Jamie Lee Curtis jump scare.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1458099,
+        "posterPath": "/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+        "backdropPath": "/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
+        "genres": [
+          "Drama",
+          "Thriller",
+          "Crime"
+        ],
+        "runtime": 89,
+        "director": "Noah Segan"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+      "ratingSet": [
+        3.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1153576": {
+      "id": "tmdb-1153576",
+      "letterboxdSlug": "street-fighter",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/street-fighter-2026/",
+      "title": "Street Fighter",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-29",
+      "latestWatchedDate": "2026-10-29",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 1.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670763784",
+          "watchedDate": "2026-10-29",
+          "reviewDate": "2027-01-01",
+          "rating": 1.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "A fever dream (derogatory).",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1153576,
+        "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+        "backdropPath": "/bNKtktq3pXiMiQ8Io0mFY0UG3uW.jpg",
+        "genres": [
+          "Action",
+          "Fantasy"
+        ],
+        "runtime": 120,
+        "director": "Kitao Sakurai"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "ratingSet": [
+        1.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1503762": {
+      "id": "tmdb-1503762",
+      "letterboxdSlug": "sense-and-sensibility",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/sense-and-sensibility-2026/",
+      "title": "Sense and Sensibility",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-28",
+      "latestWatchedDate": "2026-10-28",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670763238",
+          "watchedDate": "2026-10-28",
+          "reviewDate": "2027-01-01",
+          "rating": 3,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "Not my type of content, but it’s always nice to see Fiona Shaw.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1503762,
+        "posterPath": "/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+        "backdropPath": "/tIcONOFK9D3F89ETK8DBS1hIwVF.jpg",
+        "genres": [
+          "Drama",
+          "Romance"
+        ],
+        "runtime": 132,
+        "director": "Georgia Oakley"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/ySkfsMQxSVokn5zYavQByFDrzsy.jpg",
+      "ratingSet": [
+        3
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1195803": {
+      "id": "tmdb-1195803",
+      "letterboxdSlug": "wicker",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/wicker/",
+      "title": "Wicker",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-22",
+      "latestWatchedDate": "2026-10-22",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 3,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670762306",
+          "watchedDate": "2026-10-22",
+          "reviewDate": "2027-01-01",
+          "rating": 3,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "More earnest and less horny than expected.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1195803,
+        "posterPath": "/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+        "backdropPath": "/9vVJCgiUJXbUSFOz1P4QOxHYnUU.jpg",
+        "genres": [
+          "Romance",
+          "Comedy",
+          "Fantasy"
+        ],
+        "runtime": 105,
+        "director": "Eleanor Wilson"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+      "ratingSet": [
+        3
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
+    "tmdb-1765072": {
+      "id": "tmdb-1765072",
+      "letterboxdSlug": "you-can-see-everything",
+      "letterboxdUrl": "https://letterboxd.com/malxavi/film/you-can-see-everything/",
+      "title": "You Can See Everything",
+      "releaseYear": 2026,
+      "firstWatchedDate": "2026-10-18",
+      "latestWatchedDate": "2026-10-18",
+      "firstReviewDate": "2027-01-01",
+      "latestReviewDate": "2027-01-01",
+      "primaryRating": 4.5,
+      "liked": false,
+      "reviews": [
+        {
+          "guid": "letterboxd-review-1670761158",
+          "watchedDate": "2026-10-18",
+          "reviewDate": "2027-01-01",
+          "rating": 4.5,
+          "rewatch": false,
+          "containsSpoilers": false,
+          "reviewText": "A great documentary in that it leaves you with more questions than answers. Separately, a fantastic Fielder comedy entry. It’s interesting to be seeing this in the context of <i>Primetime</i> and all the Iñárritu films I watched recently. What’s real and what isn’t? And isn’t the fake it’s own sort of real? Billy is so evil. I need to know if he’s spoken to Jen Shah.",
+          "tags": []
+        }
+      ],
+      "tmdb": {
+        "id": 1765072,
+        "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+        "backdropPath": "/9rPqDhrZu82mI3ckisMWIKKJod8.jpg",
+        "genres": [
+          "Documentary"
+        ],
+        "runtime": 175,
+        "director": "Nathan Fielder"
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "ratingSet": [
+        4.5
+      ],
+      "watchedYearSet": [
+        2026
+      ]
+    },
     "tmdb-1771844": {
       "id": "tmdb-1771844",
       "letterboxdSlug": "kate-berlant-parmesan",
