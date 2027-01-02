@@ -7,8 +7,10 @@
 // page ledes (“…comedy shows in 2026”). One implementation, so the two
 // can never word the same filter differently.
 //
-// Client-safe, zero deps.
+// Client-safe; its one import (current-year) is client-safe too.
 // ─────────────────────────────────────────────────────────────────
+
+import { currentLocalYear } from "./current-year";
 
 /** The two watched-date dimensions of a filter set (TV and film share them). */
 export type WatchedRange = {
@@ -56,5 +58,24 @@ export function watchedRangePhrase(f: WatchedRange): string | null {
  */
 export function partialWatchedYears(f: WatchedRange, now: Date = new Date()): number[] {
   if (f.watchedWindow !== "12mo") return [];
-  return [now.getUTCFullYear() - 1];
+  return [currentLocalYear(now) - 1];
+}
+
+/**
+ * Whether a stats dashboard should show its “new this year” figure
+ * under this filter. Only when the number tells the reader something:
+ * with no date filter, the rolling 12-month window, or several years
+ * that include this one. Filtered to this year alone it just restates
+ * the total beside it, and filtered to years that leave this one out it
+ * would always read zero, so both drop it. One rule for /films/stats
+ * and /television/stats, so the two dashboards can't disagree.
+ */
+export function showsThisYearFigure(
+  f: WatchedRange,
+  now: Date = new Date(),
+): boolean {
+  if (f.watchedWindow === "12mo") return true;
+  const years = f.watchedYears ?? [];
+  if (years.length === 0) return true;
+  return years.length > 1 && years.includes(currentLocalYear(now));
 }

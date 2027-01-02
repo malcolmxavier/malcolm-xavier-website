@@ -53,7 +53,11 @@ import {
 } from "@/lib/feeds/stats/filter-url-state";
 import type { Contrast } from "@/lib/feeds/stats/shrinkage";
 import { slugifyEntity } from "@/lib/feeds/slug";
-import { partialWatchedYears, watchedRangeLabel } from "@/lib/feeds/watched-range";
+import {
+  partialWatchedYears,
+  showsThisYearFigure,
+  watchedRangeLabel,
+} from "@/lib/feeds/watched-range";
 import {
   buildCompletedCards,
   parseShowFilters,
@@ -164,21 +168,6 @@ function corpusTileTitle(filters: ShowFilters): string {
   // Shared wording (lib/feeds/watched-range.ts), so the facet ledes name
   // the same filter the same way.
   return watchedRangeLabel(filters) ?? "Lifetime";
-}
-
-/**
- * Whether the corpus tile's caption should add “with N seasons watched for
- * the first time this year.” Only when that number tells the reader
- * something the tile doesn't: with no date filter, the rolling 12-month
- * window, or several years that include this one. Filtered to this year
- * alone it just restates the season total above it, and filtered to years
- * that leave this one out it would always read zero, so both drop it.
- */
-function showsThisYearClause(filters: ShowFilters): boolean {
-  if (filters.watchedWindow === "12mo") return true;
-  const years = filters.watchedYears ?? [];
-  if (years.length === 0) return true;
-  return years.length > 1 && years.includes(new Date().getUTCFullYear());
 }
 
 export default async function TelevisionStatsPage({
@@ -464,9 +453,9 @@ export default async function TelevisionStatsPage({
               title={lifetimeTitle}
               span={12}
               note={
-                // See showsThisYearClause for when the second half earns
-                // its place.
-                showsThisYearClause(filters)
+                // See showsThisYearFigure (lib/feeds/watched-range.ts) for
+                // when the second half earns its place.
+                showsThisYearFigure(filters)
                   ? `Across ${s.lifetime.shows.toLocaleString()} total shows, with ${s.lifetime.thisYear} seasons watched for the first time this year.`
                   : `Across ${s.lifetime.shows.toLocaleString()} total shows.`
               }
@@ -491,7 +480,7 @@ export default async function TelevisionStatsPage({
               title="Rating distribution by level"
               span={12}
               linkDimension="rating"
-              note="Seasons, shows, and episodes are rated and counted separately with the exception of miniseries, which are double-counted (season and show). Episode logging only began this year."
+              note="Seasons, shows, and episodes are rated and counted separately with the exception of miniseries, which are double-counted (season and show). Episode logging began in 2026."
             >
               <RatingByLevelTabs data={s.ratingByLevel} ratingHrefs={ratingHrefs} />
             </Tile>
@@ -721,7 +710,7 @@ export default async function TelevisionStatsPage({
               {...td("episodes-by-month")}
               title="Episodes logged by month"
               span={12}
-              note="Standalone episode reviews by month—episode-level logging only began this year."
+              note="Standalone episode reviews by month—episode-level logging began in 2026."
             >
               <ColumnChart
                 columns={s.temporal.episodesByMonth}

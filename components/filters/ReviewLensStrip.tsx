@@ -2,7 +2,8 @@
 // ReviewLensStrip — the "Start here" row of curated lenses above the
 // reviews grid. Each lens is a one-tap chip that applies a bundle of
 // filter/sort params (a named view). Reuses the shared Chip for visual
-// consistency with the filter rails; the active lens reads pressed.
+// consistency with the filter rails; the active lens reads pressed. A
+// lens marked unavailable renders as inert text in the same shape.
 //
 // Presentational only — the shell computes the active lens id from the
 // URL and handles applying / clearing on select.
@@ -13,6 +14,7 @@
 import { useId } from "react";
 import { Kicker } from "@/components/typography/Kicker";
 import { Chip } from "./Chip";
+import { chipBaseStyle } from "./filter-styles";
 import type { ReviewLens } from "@/lib/feeds/review-lenses";
 
 export type ReviewLensStripProps = {
@@ -47,17 +49,41 @@ export function ReviewLensStrip({
           marginTop: "var(--scale-200)", // kicker-to-row gap; --scale-200 = 8px
         }}
       >
-        {lenses.map((lens) => (
-          <Chip
-            key={lens.id}
-            isActive={lens.id === activeId}
-            onClick={() => onSelect(lens)}
-            ariaLabel={lens.description}
-            chipClassName={chipClassName}
-          >
-            {lens.label}
-          </Chip>
-        ))}
+        {lenses.map((lens) =>
+          lens.available ? (
+            <Chip
+              key={lens.id}
+              isActive={lens.id === activeId}
+              onClick={() => onSelect(lens)}
+              ariaLabel={lens.description}
+              chipClassName={chipClassName}
+            >
+              {lens.label}
+            </Chip>
+          ) : (
+            // An unavailable lens (e.g. "Best of 2027" before anything is
+            // logged in 2027) keeps its place in the row but is plain
+            // text, not a button: nothing to focus, nothing to press, and
+            // a screen reader hears the label plus why it's inert instead
+            // of a control that leads nowhere. Dashed and dimmed so it
+            // doesn't read as a chip you can tap.
+            <span
+              key={lens.id}
+              style={{
+                ...chipBaseStyle,
+                cursor: "default",
+                borderStyle: "dashed",
+                borderColor: "var(--border-disabled)",
+                color: "var(--text-disabled)",
+              }}
+            >
+              {lens.label}
+              <span className="sr-only">
+                {` (${lens.description})`}
+              </span>
+            </span>
+          ),
+        )}
       </div>
     </div>
   );

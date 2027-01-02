@@ -60,16 +60,22 @@ type Props = {
    * page-level derivation comment for why.
    */
   currentYearCount: number;
+  /**
+   * The calendar year that count is for—the owner's year in Los Angeles
+   * (lib/feeds/current-year.ts), computed once in page.tsx so the label
+   * and the number can never describe two different years.
+   */
+  currentYear: number;
 };
 
-export function StatsBand({ summary, currentYearCount }: Props) {
+export function StatsBand({ summary, currentYearCount, currentYear }: Props) {
   const dist = summary.ratingDistribution;
   const ratingValues = Object.values(dist);
   const totalRatings = ratingValues.reduce((a, b) => a + b, 0);
   const avgRating = computeAverageRating(dist);
   const topGenres = topN(summary.genreDistribution, 3);
   const topDecade = topN(summary.decadeDistribution, 1)[0];
-  const watchedYear = new Date().getUTCFullYear();
+  const watchedYear = currentYear;
 
   // [label, value] pairs for the chart, in ascending rating order.
   const columns: Column[] = RATING_KEYS.map((k) => [k, dist[k] ?? 0]);
@@ -99,19 +105,29 @@ export function StatsBand({ summary, currentYearCount }: Props) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-12">
         <Stack gap="300">
           {/* Lead stats line — total, this-year (linked to that year's
-              filtered reviews), and the lifetime average. */}
+              filtered reviews), and the lifetime average. A zero this
+              year is plain text, not a link: a link would land on an
+              empty grid, so a count is clickable only when it has
+              something behind it. */}
           <p style={leadStatsStyle}>
             <strong style={emphasizedNumberStyle}>
               {summary.totalFilms.toLocaleString()}
             </strong>{" "}
             films
             {" · "}
-            <Link href={`/films/reviews?watchedYear=${watchedYear}`}>
-              <strong style={emphasizedNumberStyle}>
-                {currentYearCount.toLocaleString()}
-              </strong>{" "}
-              in {watchedYear}
-            </Link>
+            {currentYearCount > 0 ? (
+              <Link href={`/films/reviews?watchedYear=${watchedYear}`}>
+                <strong style={emphasizedNumberStyle}>
+                  {currentYearCount.toLocaleString()}
+                </strong>{" "}
+                in {watchedYear}
+              </Link>
+            ) : (
+              <>
+                <strong style={emphasizedNumberStyle}>0</strong> in{" "}
+                {watchedYear}
+              </>
+            )}
             {totalRatings > 0 ? (
               <>
                 {" · Avg "}

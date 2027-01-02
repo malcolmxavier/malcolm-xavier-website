@@ -18,6 +18,10 @@
 // ─────────────────────────────────────────────────────────────────
 
 import type { CSSProperties } from "react";
+import {
+  currentLocalMonth,
+  currentLocalYear,
+} from "@/lib/feeds/current-year";
 import type { StackedMatrix } from "@/lib/feeds/stats/chart-data";
 import { paletteColor } from "./palette";
 import { LegendSwatches } from "./Legend";
@@ -56,8 +60,10 @@ export function typicalYearLine(
   // is nothing to compare it against, so drop the line entirely — returning
   // null makes the caller omit the polyline, dots, legend entry, and caption.
   if (years.length < 2) return null;
-  const curYear = new Date().getUTCFullYear();
-  const curMonth = new Date().getUTCMonth();
+  // "Now" on the owner's calendar (Los Angeles), not UTC's, so the
+  // in-progress year and month match every other "this year" on the site.
+  const curYear = currentLocalYear();
+  const curMonth = currentLocalMonth();
   // A column counts as "elapsed" if its period has already happened this
   // year: every weekday has; only months before the current one have.
   const elapsed = cats.map((_c, ci) => (kind === "weekday" ? true : ci < curMonth));

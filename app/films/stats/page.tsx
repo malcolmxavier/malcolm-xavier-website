@@ -51,7 +51,11 @@ import { StatsFilterControls } from "@/components/filters/StatsFilterControls";
 import type { Contrast } from "@/lib/feeds/stats/shrinkage";
 import type { DeskewContrast } from "@/lib/feeds/stats/franchise";
 import { slugifyEntity } from "@/lib/feeds/slug";
-import { partialWatchedYears } from "@/lib/feeds/watched-range";
+import {
+  partialWatchedYears,
+  showsThisYearFigure,
+} from "@/lib/feeds/watched-range";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 import { parseFilmFilters } from "@/lib/feeds/letterboxd-utils";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
@@ -378,7 +382,7 @@ export default async function FilmStatsPage({
     indexableFilmCollectionNames(
       films,
       getCollectionDetails(),
-      new Date().getUTCFullYear(),
+      currentLocalYear(),
     ),
   );
   const franchiseHref = (name: string) =>
@@ -509,8 +513,13 @@ export default async function FilmStatsPage({
                   // Discovery, not activity: films seen for the first
                   // time this year. Labelled "new this year" so it can't
                   // read as "films logged this year" beside the counter
-                  // to its left.
-                  { n: s.lifetime.thisYear, label: "new this year" },
+                  // to its left. Shown only when the filter leaves room
+                  // for it to say something (see showsThisYearFigure, the
+                  // rule /television/stats uses too): under
+                  // ?watchedYear=2026 it would only ever read zero.
+                  ...(showsThisYearFigure(filters)
+                    ? [{ n: s.lifetime.thisYear, label: "new this year" }]
+                    : []),
                   { n: s.lifetime.hours.toLocaleString(), label: "hours watched" },
                   // No rated films in scope → no average (not “0.00★”).
                   ...(Object.values(s.ratingDistribution).some((c) => c > 0)

@@ -77,6 +77,7 @@ import {
 } from "./collapse";
 import { sumMatrix, versus, one } from "./survival-helpers";
 import { hasActiveFilter } from "./filter-url-state";
+import { currentLocalYear } from "../current-year";
 
 /**
  * True when a review is a SEASON observation for the analytics' season
@@ -470,7 +471,7 @@ export function computeTvStats(filters?: ShowFilters): TvStats {
   // the staleness of a count baked at cron-write time.
   const newSeasonsThisYear = firstWatchesInYearByMode(
     snapShows,
-    new Date().getUTCFullYear(),
+    currentLocalYear(),
     reviewMatchesFilters,
   ).counts.season;
 

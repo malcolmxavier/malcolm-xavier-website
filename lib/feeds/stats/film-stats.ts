@@ -78,6 +78,7 @@ import {
 } from "./collapse";
 import { sumMatrix, sumHeat, versus, one } from "./survival-helpers";
 import { hasActiveFilter } from "./filter-url-state";
+import { currentLocalYear } from "../current-year";
 
 /** The rating each film contributes (never null in the enriched set). */
 const mineOf = (f: EnrichedFilm) => f.mine ?? 0;
@@ -598,7 +599,8 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
   // Film prior = the corpus-wide average rating (over all 766 films).
   const fAvg = avgFromDist(summary.ratingDistribution);
 
-  const currentYear = new Date().getUTCFullYear();
+  // The owner's calendar year (Los Angeles), not UTC's: see current-year.ts.
+  const currentYear = currentLocalYear();
 
   // The corpus's watch events feed three numbers that deliberately
   // count DIFFERENT things:

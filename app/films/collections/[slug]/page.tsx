@@ -34,6 +34,7 @@ import { ELSEWHERE } from "@/lib/elsewhere";
 import { SITE_URL } from "@/lib/site-config";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 import { slugifyEntity, findEntityBySlug } from "@/lib/feeds/slug";
 import {
   indexableFilmCollections,
@@ -53,7 +54,7 @@ function resolveCollection(
 ): { key: string; name: string; count: number } | null {
   const { films } = getFilmsWithEnrichment();
   const collectionDetails = getCollectionDetails();
-  const currentYear = new Date().getUTCFullYear();
+  const currentYear = currentLocalYear();
   const routable = indexableFilmCollections(films, collectionDetails, currentYear);
   const name = findEntityBySlug(routable.map((c) => c.name), slug);
   if (!name) return null;
@@ -63,7 +64,7 @@ function resolveCollection(
 export function generateStaticParams() {
   const { films } = getFilmsWithEnrichment();
   const collectionDetails = getCollectionDetails();
-  const currentYear = new Date().getUTCFullYear();
+  const currentYear = currentLocalYear();
   return indexableFilmCollections(films, collectionDetails, currentYear).map(
     (c) => ({ slug: slugifyEntity(c.name) }),
   );

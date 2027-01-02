@@ -31,9 +31,12 @@ the only artifact that gets committed.
 
 The Letterboxd export is the **bulk seed** source. Refresh `films:refresh`
 will detect when `diary.csv` mtime is newer than the current snapshot
-capture and re-seed from CSV; otherwise it pulls the last ~50 entries
-via RSS. So you only need a fresh export when:
+capture and re-seed from CSV; otherwise it pulls the 10 most recent
+reviews via RSS. So you only need a fresh export when:
 
+- More than 10 reviews landed between two refreshes. The feed only
+  holds the last 10, and the refresh logs a "FEED OVERFLOW" warning
+  when every review it sees is new.
 - You've made retroactive edits on Letterboxd (corrected old reviews,
   changed ratings, deleted entries).
 - You want to re-run the full TMDB enrichment from scratch.

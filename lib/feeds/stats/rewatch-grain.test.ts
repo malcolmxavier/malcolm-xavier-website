@@ -20,6 +20,7 @@
 // counting at all. The live-fixture blocks are corpus-resilient
 // invariants (relationships, never hard counts) that guard the wiring.
 
+import { currentLocalYear } from "../current-year";
 import { describe, expect, it } from "vitest";
 import {
   countFilmsFirstWatchedInYear,
@@ -243,7 +244,7 @@ describe("computeFilmStats — grain against the committed fixtures", () => {
     // recent watch; the tile now attributes it to the year it was new.
     // Those differ exactly when a film's latest watch is a rewatch, so
     // the live count can never exceed the persisted one.
-    const year = new Date().getUTCFullYear();
+    const year = currentLocalYear();
     const discoveredThisYear = films.filter((f) => {
       const firstWatches = f.reviews
         .filter((r) => isFirstFilmWatch(r) && r.watchedDate)
@@ -306,7 +307,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
   // curve has to end on the same number as “N seasons watched for the
   // first time this year”, or the page contradicts itself.
   it("ends the current year's pace line on the headline figure", () => {
-    const year = String(new Date().getUTCFullYear());
+    const year = String(currentLocalYear());
     const curve = stats.temporal.seasonPaceByDay.find((c) => c.year === year);
     const endpoint = curve ? curve.points[curve.points.length - 1][1] : 0;
     expect(endpoint).toBe(stats.lifetime.thisYear);
@@ -373,7 +374,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
   });
 
   it("“new this year” counts SEASONS first-watched this year, not shows", () => {
-    const year = String(new Date().getUTCFullYear());
+    const year = String(currentLocalYear());
     // The season is TV's unit of new viewing, so the headline counts
     // season first watches dated to the current year — one per season,
     // regardless of how many distinct shows they belong to. “Season” is
@@ -404,7 +405,7 @@ describe("computeTvStats — grain against the committed fixtures", () => {
   });
 
   it("never counts a rewatched season", () => {
-    const year = String(new Date().getUTCFullYear());
+    const year = String(currentLocalYear());
     // Rewatched seasons are excluded outright — the whole difference from
     // the old activity-based metric, which counted any show touched this
     // year whether the watch was new to him or not.
@@ -533,7 +534,7 @@ describe("firstWatchesInYearByMode — the /television landing counts", () => {
 });
 
 describe("landing ↔ dashboard wiring against the committed fixtures", () => {
-  const year = new Date().getUTCFullYear();
+  const year = currentLocalYear();
 
   it("the /films landing count is the dashboard's “new this year”", () => {
     // app/films/page.tsx calls exactly this, on exactly this corpus.

@@ -15,8 +15,8 @@
 //   2. Read the bundled prev snapshot from disk (bundled via
 //      outputFileTracingIncludes in next.config.ts).
 //   3. Run refreshSnapshotIncremental with writeToDisk: false.
-//      The orchestrator fetches the Letterboxd RSS feed
-//      (~50 entries), diffs against the injected prev snapshot,
+//      The orchestrator fetches the Letterboxd RSS feed (the 10
+//      most recent reviews), diffs against the injected prev snapshot,
 //      enriches any new films via TMDB, and returns the new
 //      in-memory snapshot.
 //   4. If the orchestrator reports `changed: false`, return 200
@@ -52,7 +52,7 @@ import { refreshSnapshotIncremental } from "@/scripts/incremental-rss-refresh.mj
 
 // Cron must always re-run; never serve cached output.
 export const dynamic = "force-dynamic";
-// Films refresh is RSS-driven (~50-entry fetch, <30s wall in the
+// Films refresh is RSS-driven (10-review fetch, <30s wall in the
 // common case even with TMDB enrichment of new films). Keep some
 // headroom for TMDB rate-limit retries; well under Vercel's 300s
 // default ceiling.
@@ -126,6 +126,18 @@ export async function GET(request: Request) {
     editedReviews: unknown[];
     backfillCount: number;
     unreviewedChanges: number;
+    // Set when every review in the feed was new, so reviews older than
+    // the feed's 10-review window may have been missed (see
+    // detectFeedOverflow in the script). Null on a normal run.
+    overflow: {
+      message: string;
+      oldest: {
+        filmTitle: string;
+        filmYear: number;
+        watchedDate: string | null;
+        reviewDate: string | null;
+      };
+    } | null;
   };
   try {
     result = await refreshSnapshotIncremental({
@@ -144,6 +156,23 @@ export async function GET(request: Request) {
       },
       { status: 502 },
     );
+  }
+
+  // A feed overflow is a warning, not a failure: the reviews the feed
+  // did hold are real and still get pushed below. It's logged here (so
+  // it shows in the Vercel function log, not only in the script's own
+  // output) and carried on every response from here on as `warning`,
+  // telling the owner a CSV reseed is needed.
+  const warning = result.overflow
+    ? {
+        kind: "feed-overflow",
+        message: result.overflow.message,
+        oldestFeedEntry: result.overflow.oldest,
+        action: "npm run films:refresh",
+      }
+    : undefined;
+  if (warning) {
+    console.warn(`[films-refresh] FEED OVERFLOW: ${warning.message}`);
   }
 
   if (!result.changed) {
@@ -178,6 +207,7 @@ export async function GET(request: Request) {
         ok: false,
         stage: "push",
         error: err instanceof Error ? err.message : String(err),
+        warning,
       },
       { status: 502 },
     );
@@ -195,6 +225,7 @@ export async function GET(request: Request) {
       unreviewedChanges: result.unreviewedChanges,
     },
     githubCommitSha: pushResult.commitSha,
+    warning,
   });
 }
 

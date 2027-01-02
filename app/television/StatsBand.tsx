@@ -78,6 +78,14 @@ type Props = {
    * from. Omitted from the line when a mode has none this year.
    */
   currentYearRewatchesByLevel: { show: number; season: number; episode: number };
+  /**
+   * The calendar year those counts are for—the owner's year in Los
+   * Angeles (lib/feeds/current-year.ts), computed once on the server in
+   * page.tsx. Passed down rather than recomputed here because this is a
+   * client component: a browser computing its own year could label the
+   * server's counts with a different year.
+   */
+  currentYear: number;
 };
 
 export function StatsBand({
@@ -85,6 +93,7 @@ export function StatsBand({
   currentYearByLevel,
   currentYearAvgByLevel,
   currentYearRewatchesByLevel,
+  currentYear,
 }: Props) {
   // Default = Season: the highest count and the level most listing cards
   // sit at. The toggle is purely visual — no URL state.
@@ -101,7 +110,7 @@ export function StatsBand({
   const rewatchNoun = rewatchesForMode === 1 ? "rewatch" : "rewatches";
   const topGenres = topN(summary.genreDistribution, 3);
   const topDecade = topN(summary.decadeDistribution, 1)[0];
-  const watchedYear = new Date().getUTCFullYear();
+  const watchedYear = currentYear;
 
   const columns: Column[] = RATING_KEYS.map((k) => [k, dist[k] ?? 0]);
   // Rating bars carry the active mode forward as cardKind, so the landing
@@ -190,8 +199,10 @@ export function StatsBand({
               {/* Shows and Seasons link to the grid scoped to the same
                   mode, so the number clicked is the number of cards that
                   land. Episodes aren't cards, so in Episode mode there's
-                  nothing to land on and the count stays plain text. */}
-              {mode === "episode" ? (
+                  nothing to land on and the count stays plain text. A
+                  zero is plain text too: a link would land on an empty
+                  grid. */}
+              {mode === "episode" || inYearForMode === 0 ? (
                 <>
                   <strong style={emphasizedNumberStyle}>
                     {inYearForMode.toLocaleString()}

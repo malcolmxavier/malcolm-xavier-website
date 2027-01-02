@@ -7,7 +7,8 @@
 // loop required once the catalog is bootstrapped.
 //
 // Pipeline:
-//   1. Fetch https://letterboxd.com/malxavi/rss/ (last ~50 entries)
+//   1. Fetch https://letterboxd.com/malxavi/rss/ (the 10 most recent
+//      reviews—the feed holds no more than that)
 //   2. Parse RSS items into review-shaped objects (RSS includes
 //      <tmdb:movieId>, so we skip the title+year search step that
 //      the CSV-bootstrap path needs)
@@ -19,6 +20,15 @@
 //      aggregates, re-sort films, re-aggregate summary)
 //   7. Write the snapshot ONLY if something changed
 //   8. Print a summary so the GitHub Action log is useful
+//
+// The 10-review window is the one real limit here. If more than 10
+// reviews land between two runs, the oldest of them have already
+// scrolled out of the feed and this script cannot see them. It can
+// only notice the symptom: every review in the feed is new to the
+// snapshot, so nothing proves the window reaches back to what the
+// snapshot already has. When that happens it still merges the 10 it
+// got, and warns loudly that a CSV reseed (`npm run films:refresh`)
+// is needed (see detectFeedOverflow).
 //
 // Run via:
 //   node --env-file=.env.local scripts/incremental-rss-refresh.mjs
@@ -56,6 +66,7 @@ import {
   resolvePosterUrl,
 } from "./enrich-tmdb.mjs";
 import { slugify } from "./parse-letterboxd-export.mjs";
+import { toLogWallClock } from "../lib/feeds/serializd-log-time.mjs";
 
 const RSS_URL = "https://letterboxd.com/malxavi/rss/";
 const SNAPSHOT_PATH = path.resolve(
@@ -153,12 +164,24 @@ function stringOf(v) {
   return String(v).trim();
 }
 
-function isoDateFromPubDate(pubDate) {
+/**
+ * The calendar date a review was published, on the owner's own clock.
+ *
+ * pubDate is an exact instant ("Thu, 31 Dec 2026 18:30:00 -0800").
+ * Taking its UTC date stamped every evening review in Los Angeles
+ * with the next day, so a New Year's Eve review was dated the new
+ * year. Instead the instant is read in the zone he lived in when he
+ * wrote it, using the same zone history the television logs use
+ * (lib/feeds/serializd-log-time.mjs: Chicago until the Sep 30, 2025
+ * move, Los Angeles after), and returned date-only to match the CSV.
+ *
+ * Exported for tests.
+ */
+export function isoDateFromPubDate(pubDate) {
   if (!pubDate) return null;
   const d = new Date(pubDate);
   if (Number.isNaN(d.getTime())) return null;
-  // ISO date-only in the date's UTC calendar — matches CSV style.
-  return d.toISOString().slice(0, 10);
+  return toLogWallClock(d.toISOString()).slice(0, 10);
 }
 
 /**
@@ -218,6 +241,50 @@ async function fetchRss() {
     throw new Error(`RSS fetch failed: ${res.status} ${res.statusText}`);
   }
   return res.text();
+}
+
+// ─── Feed-window overflow ───────────────────────────────────────
+
+/**
+ * Spot a run that may have missed reviews.
+ *
+ * The feed only ever holds the 10 most recent reviews. Normally at
+ * least one of them is already in the snapshot, which proves the feed
+ * reaches back far enough to join up with the last run. If every
+ * review in the feed is new, nothing proves that: more than 10 may
+ * have been written since the last run, and the older ones are gone
+ * from the feed. (The first time this was hit, 26 films were logged
+ * and the snapshot got 19.)
+ *
+ * Takes the feed's review entries (text-less logs excluded, newest
+ * first, as the feed lists them) and how many of them were new.
+ * Returns null when the window is fine, or a warning naming the
+ * oldest review the feed still had.
+ *
+ * Pure, so it is tested on its own.
+ */
+export function detectFeedOverflow(reviewEntries, newReviewCount) {
+  if (reviewEntries.length === 0) return null;
+  if (newReviewCount < reviewEntries.length) return null;
+  // The feed lists newest first, so the last entry is the oldest.
+  const oldest = reviewEntries[reviewEntries.length - 1];
+  const oldestLabel =
+    `${oldest.filmTitle} (${oldest.filmYear}), watched ` +
+    `${oldest.watchedDate || "on an unknown date"}`;
+  return {
+    oldest: {
+      filmTitle: oldest.filmTitle,
+      filmYear: oldest.filmYear,
+      watchedDate: oldest.watchedDate || null,
+      reviewDate: oldest.reviewDate || null,
+    },
+    message:
+      `All ${reviewEntries.length} reviews in the Letterboxd feed are new to ` +
+      `the snapshot, so the feed may not reach back to the last run. The ` +
+      `oldest review it still holds is ${oldestLabel}. Anything logged before ` +
+      `that since the last run may be missing: run a CSV reseed ` +
+      `(npm run films:refresh).`,
+  };
 }
 
 // ─── Snapshot merge ─────────────────────────────────────────────
@@ -367,8 +434,8 @@ function findMatchingReview(film, entry) {
 /**
  * Detect which fields differ between an existing snapshot review
  * and an RSS entry. Used to catch in-place edits Malcolm makes
- * to reviews that are still in the RSS-window (~50 most-recent
- * publications). Returns a list of field names that changed —
+ * to reviews that are still in the RSS window (the 10 most recent
+ * reviews). Returns a list of field names that changed —
  * empty array means no edit.
  *
  * reviewDate is intentionally NOT compared, for the same reason
@@ -710,6 +777,9 @@ export async function refreshSnapshotIncremental(options = {}) {
   // Changes to snapshot.unreviewedLogs: a text-less log recorded or
   // updated, or one cleared because its review has now been written.
   let unreviewedChanges = 0;
+  // Every entry that carries a review, in feed order, for the overflow
+  // check after the loop.
+  const reviewEntries = [];
 
   for (const entry of entries) {
     // Before findOrCreateFilm, so a text-less log of an unseen film
@@ -719,6 +789,7 @@ export async function refreshSnapshotIncremental(options = {}) {
       continue;
     }
     if (clearUnreviewedLog(snapshot, entry)) unreviewedChanges++;
+    reviewEntries.push(entry);
 
     const { film, isNew } = findOrCreateFilm(snapshot, entry);
     if (isNew) newFilms.push(film);
@@ -768,6 +839,15 @@ export async function refreshSnapshotIncremental(options = {}) {
         : "."),
   );
 
+  // Did the feed's 10-review window overflow since the last run? Warn
+  // loudly but keep going: the reviews it did get are real and still
+  // get merged. The warning rides the return value so the cron route
+  // can put it in its response and log.
+  const overflow = detectFeedOverflow(reviewEntries, newReviews.length);
+  if (overflow) {
+    console.warn(`\n⚠ FEED OVERFLOW: ${overflow.message}`);
+  }
+
   if (
     newReviews.length === 0 &&
     editedReviews.length === 0 &&
@@ -785,6 +865,9 @@ export async function refreshSnapshotIncremental(options = {}) {
       editedReviews: [],
       backfillCount: 0,
       unreviewedChanges: 0,
+      // A no-op run found at least one review it already had (or none
+      // at all), so the window can't have overflowed.
+      overflow: null,
     };
   }
 
@@ -865,6 +948,8 @@ export async function refreshSnapshotIncremental(options = {}) {
         );
       }
     }
+    // Repeated last so it's the final thing on screen after a CLI run.
+    if (overflow) console.warn(`\n⚠ FEED OVERFLOW: ${overflow.message}`);
   }
 
   return {
@@ -877,6 +962,7 @@ export async function refreshSnapshotIncremental(options = {}) {
     editedReviews,
     backfillCount,
     unreviewedChanges,
+    overflow,
   };
 }
 

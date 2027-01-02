@@ -73,6 +73,7 @@ import {
 } from "@/lib/feeds/letterboxd-utils";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 import {
   indexableFilmCollections,
   filmCollectionsOfFilm,
@@ -223,7 +224,7 @@ export default async function FilmDetailPage({
     collections: indexableFilmCollections(
       films,
       getCollectionDetails(),
-      new Date().getUTCFullYear(),
+      currentLocalYear(),
     ),
   };
   const contextual = findFilmContextualNeighbors(
@@ -251,7 +252,7 @@ export default async function FilmDetailPage({
   const partOfCollections = filmCollectionsOfFilm(
     films,
     getCollectionDetails(),
-    new Date().getUTCFullYear(),
+    currentLocalYear(),
     film.id,
   );
 

@@ -8,6 +8,7 @@
 // The single most important guarantee here is the identity gate: a no-args
 // (or empty-filter) call must reproduce the unfiltered dashboard exactly.
 
+import { currentLocalYear } from "../current-year";
 import { describe, expect, it } from "vitest";
 import { computeFilmStats } from "./film-stats";
 import { computeTvStats } from "./tv-stats";
@@ -198,7 +199,7 @@ describe("computeTvStats — narrowed corpus", () => {
     // Every in-year season review is either new or a rewatch, so the
     // filtered season total is exactly their sum—no earlier-year reviews of
     // a surviving show leak in. Same identity for episodes.
-    const year = new Date().getUTCFullYear();
+    const year = currentLocalYear();
     const { shows } = getShows();
     const fresh = firstWatchesInYearByMode(shows, year).counts;
     const again = rewatchesInYearByMode(shows, year);

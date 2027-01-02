@@ -65,6 +65,7 @@ import type { Suggestion } from "@/components/filters/omnibox-types";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
 import { REVIEW_GRID_CLASS } from "@/components/feeds/review-grid";
 import { reviewLenses, type ReviewLens } from "@/lib/feeds/review-lenses";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 
 const RATING_VALUES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5] as const;
 
@@ -470,9 +471,12 @@ export function TelevisionShell({
   // Curated lenses ("Start here") — see FilmsShell for the model. A lens
   // is active when the URL's filter params exactly match its bundle;
   // re-tapping the active lens clears back to the default view.
+  // "Best of {year}" goes inert when the owner's current year (Los
+  // Angeles) has nothing logged yet—see FilmsShell.
   const reviewLensList = reviewLenses(
     "television",
-    new Date().getUTCFullYear(),
+    currentLocalYear(),
+    availableWatchedYears,
   );
   const lensSignature = (params: Record<string, string>) =>
     Object.entries(params)
@@ -491,6 +495,9 @@ export function TelevisionShell({
     reviewLensList.find((l) => lensSignature(l.params) === currentLensSignature)
       ?.id ?? null;
   function applyLens(lens: ReviewLens) {
+    // Belt and braces: the strip renders an unavailable lens as inert
+    // text, so this should never be reached, but it must never navigate.
+    if (!lens.available) return;
     if (activeLensId === lens.id) {
       router.replace(pathname, { scroll: false });
       return;

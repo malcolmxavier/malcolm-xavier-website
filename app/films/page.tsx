@@ -42,6 +42,7 @@ import {
   filmListCoverPosters,
 } from "@/lib/feeds/letterboxd";
 import { countFilmsFirstWatchedInYear } from "@/lib/feeds/letterboxd-utils";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 import { orderForTeaser } from "@/lib/feeds/list-taxonomy";
 import { Link } from "@/components/primitives/Link";
 import { ShareBar } from "@/components/share/ShareBar";
@@ -70,6 +71,14 @@ const NOW_COUNT = 5;
 const LETTERBOXD_PROFILE_URL =
   ELSEWHERE.find((e) => e.label === "Letterboxd")?.href ??
   "https://letterboxd.com/malxavi/";
+
+// Prerendered static, then regenerated at most once an hour (ISR). The
+// page reads no request data, so without this it would be frozen at
+// build time, and "{n} in {year}" would keep naming last year until the
+// next deploy. An hour is the same horizon the film detail pages use,
+// and it means the year flips within about an hour of Pacific midnight
+// while the page stays a cached static file for every visitor.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Films",
@@ -124,10 +133,12 @@ export default function FilmsLandingPage() {
   // so the two numbers can never disagree: a film counts in the year of
   // its earliest first watch, and a rewatch never pulls an old film into
   // this year. Derived at request time (not from summary's
-  // snapshot-frozen count) so the "{n} in {year}" figure tracks
-  // `new Date()` and can't go stale across the Jan 1 boundary before the
-  // next snapshot refresh.
-  const currentYear = new Date().getUTCFullYear();
+  // snapshot-frozen count) so the "{n} in {year}" figure tracks the
+  // calendar rather than the last snapshot refresh. The year is the
+  // owner's year in Los Angeles, not UTC's (see current-year.ts), and
+  // the page revalidates hourly (below) so it flips within about an hour
+  // of Pacific midnight instead of waiting for the next deploy.
+  const currentYear = currentLocalYear();
   const currentYearCount = countFilmsFirstWatchedInYear(films, currentYear);
   // Routable franchise collections — drives the "Collections" landing teaser
   // and its link to the core /films/collections page. Reads the enriched
@@ -136,7 +147,7 @@ export default function FilmsLandingPage() {
   const collections = indexableFilmCollections(
     enrichedFilms,
     getCollectionDetails(),
-    new Date().getUTCFullYear(),
+    currentYear,
   );
   // Teaser cards for the landing — the biggest families first (the list
   // arrives sorted count desc), capped at three so the module entices
@@ -321,7 +332,11 @@ export default function FilmsLandingPage() {
             the featured pick or (when no pick is set) the hero itself,
             and both cases want it set off rather than sitting tight. */}
         <Section id="numbers" className="scroll-mt-28" padding="md" bordered>
-          <StatsBand summary={summary} currentYearCount={currentYearCount} />
+          <StatsBand
+            summary={summary}
+            currentYearCount={currentYearCount}
+            currentYear={currentYear}
+          />
         </Section>
 
         {/* ─── Now ────────────────────────────────────────────── */}

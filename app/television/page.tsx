@@ -64,12 +64,21 @@ import { slugifyEntity } from "@/lib/feeds/slug";
 import type { Show } from "@/lib/feeds/serializd-utils";
 import { InProgressCard } from "./InProgressCard";
 import { StatsBand } from "./StatsBand";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 
 const NOW_COUNT = 5;
 
 // Serializd follow URL for the hero note's closing CTA — the canonical
 // profile, kept as a literal here to mirror the films landing's CTA.
 const SERIALIZD_PROFILE_URL = "https://serializd.com/user/malxavi";
+
+// Prerendered static, then regenerated at most once an hour (ISR). The
+// page reads no request data, so without this it would be frozen at
+// build time, and "{n} new in {year}" would keep naming last year until
+// the next deploy. An hour matches the show detail pages, and it means
+// the year flips within about an hour of Pacific midnight while the
+// page stays a cached static file for every visitor.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Television",
@@ -114,12 +123,14 @@ export default function TelevisionLandingPage() {
   // Per-mode "this year" counts + averages for the StatsBand's lead
   // numbers. FIRST watches only—a rewatch logged this year doesn't
   // count—via the same `isFirstWatchInYear` test the /television/stats
-  // dashboard uses. Derived at request time so they track `new Date()`
-  // and stay correct across the year boundary, and routed through
+  // dashboard uses. Derived at render time so they track the calendar
+  // rather than the last snapshot (the page revalidates hourly, below),
+  // for the owner's year in Los Angeles rather than UTC's (see
+  // lib/feeds/current-year.ts), and routed through
   // modesForReview (inside the helper) so the miniseries double-count
   // rule matches the lifetime totals shown alongside. See
   // lib/feeds/serializd-mode-counts.mjs.
-  const currentYear = new Date().getUTCFullYear();
+  const currentYear = currentLocalYear();
   const { counts: cybl, averages: currentYearAvgByLevel } =
     firstWatchesInYearByMode(shows, currentYear);
   // The rewatches logged this year, per mode. Each mode's lifetime total
@@ -341,6 +352,7 @@ export default function TelevisionLandingPage() {
             currentYearByLevel={cybl}
             currentYearAvgByLevel={currentYearAvgByLevel}
             currentYearRewatchesByLevel={rewatchesByLevel}
+            currentYear={currentYear}
           />
         </Section>
 

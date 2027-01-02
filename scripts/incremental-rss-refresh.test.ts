@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  detectFeedOverflow,
+  isoDateFromPubDate,
   isTextlessEntry,
   refreshSnapshotIncremental,
 } from "./incremental-rss-refresh.mjs";
@@ -136,5 +138,106 @@ describe("refreshSnapshotIncremental — logs with no review", () => {
     expect(snap.films[0].reviews.map((r) => r.reviewText)).toContain(
       "Better the second time.",
     );
+  });
+});
+
+describe("isoDateFromPubDate", () => {
+  it("dates an evening review in Los Angeles on the day it was written", () => {
+    // 6:30 pm PST on New Year's Eve is already Jan 1 in UTC.
+    expect(isoDateFromPubDate("Thu, 31 Dec 2026 18:30:00 -0800")).toBe("2026-12-31");
+    // The same instant written with a foreign offset reads the same.
+    expect(isoDateFromPubDate("Fri, 1 Jan 2027 15:30:00 +1300")).toBe("2026-12-31");
+  });
+
+  it("flips at Pacific midnight", () => {
+    expect(isoDateFromPubDate("Fri, 1 Jan 2027 00:00:00 -0800")).toBe("2027-01-01");
+  });
+
+  it("uses Chicago time before the Sep 30, 2025 move", () => {
+    // 11:30 pm CST on Jan 1, 2025 = 05:30 UTC Jan 2.
+    expect(isoDateFromPubDate("Wed, 1 Jan 2025 23:30:00 -0600")).toBe("2025-01-01");
+  });
+
+  it("returns null for a missing or unparseable date", () => {
+    expect(isoDateFromPubDate("")).toBeNull();
+    expect(isoDateFromPubDate("not a date")).toBeNull();
+  });
+});
+
+describe("detectFeedOverflow", () => {
+  const entry = (filmTitle: string, watchedDate: string) => ({
+    filmTitle,
+    filmYear: 2020,
+    watchedDate,
+    reviewDate: watchedDate,
+  });
+  const feedOf10 = Array.from({ length: 10 }, (_, i) =>
+    entry(`Film ${i}`, `2026-12-${String(30 - i).padStart(2, "0")}`),
+  );
+
+  it("stays quiet when at least one review was already in the snapshot", () => {
+    expect(detectFeedOverflow(feedOf10, 9)).toBeNull();
+    expect(detectFeedOverflow(feedOf10, 0)).toBeNull();
+  });
+
+  it("stays quiet on an empty feed", () => {
+    expect(detectFeedOverflow([], 0)).toBeNull();
+  });
+
+  it("warns, naming the oldest feed entry, when every review is new", () => {
+    const warning = detectFeedOverflow(feedOf10, 10)!;
+    expect(warning.oldest).toEqual({
+      filmTitle: "Film 9",
+      filmYear: 2020,
+      watchedDate: "2026-12-21",
+      reviewDate: "2026-12-21",
+    });
+    expect(warning.message).toContain("Film 9 (2020), watched 2026-12-21");
+    expect(warning.message).toContain("npm run films:refresh");
+  });
+});
+
+describe("refreshSnapshotIncremental — feed overflow", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("still merges what it got, and reports the overflow", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        // TMDB enrichment calls fail fast; only the RSS fetch matters.
+        String(url).includes("letterboxd")
+          ? new Response(
+              feed(
+                item({ guid: "n1", title: "Alpha", year: 2020, date: "2026-12-30", prose: "Again." }),
+                item({ guid: "n2", title: "Alpha", year: 2020, date: "2026-12-29", prose: "Once more." }),
+              ),
+            )
+          : new Response("", { status: 500 }),
+      ),
+    );
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const result = await refreshSnapshotIncremental({ prevSnapshot: snapshotWith() });
+    expect(result.changed).toBe(true);
+    expect(result.newReviews).toHaveLength(2);
+    expect(result.overflow?.oldest.watchedDate).toBe("2026-12-29");
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("FEED OVERFLOW"));
+    warn.mockRestore();
+  });
+
+  it("reports no overflow when the feed overlaps the snapshot", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(
+          feed(
+            item({ guid: "n1", title: "Alpha", year: 2020, date: "2026-12-30", prose: "Again." }),
+            item({ guid: "g1", title: "Alpha", year: 2020, date: "2026-10-01", prose: "Good." }),
+          ),
+        ),
+      ),
+    );
+    const result = await refreshSnapshotIncremental({ prevSnapshot: snapshotWith() });
+    expect(result.newReviews).toHaveLength(1);
+    expect(result.overflow).toBeNull();
   });
 });

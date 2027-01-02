@@ -46,4 +46,27 @@ describe("reviewLenses", () => {
     expect(ids).not.toContain("comfort-rewatches");
     expect(ids).not.toContain("beloved-underseen");
   });
+
+  it("marks Best of {year} unavailable when the year has nothing logged", () => {
+    // Jan 1: the calendar has rolled over, but the first log of the year
+    // hasn't happened, so the lens would land on an empty grid.
+    const lenses = reviewLenses("films", 2027, [2026, 2025]);
+    const best = lenses.find((l) => l.id === "best-of-year")!;
+    expect(best.available).toBe(false);
+    expect(best.label).toBe("Best of 2027");
+    expect(best.description).toBe("Nothing logged in 2027 yet.");
+    // The year-free lenses stay available.
+    expect(lenses.filter((l) => l.id !== "best-of-year").every((l) => l.available)).toBe(true);
+  });
+
+  it("keeps Best of {year} available once the year has a log", () => {
+    const best = reviewLenses("television", 2027, [2027, 2026]).find(
+      (l) => l.id === "best-of-year",
+    )!;
+    expect(best.available).toBe(true);
+  });
+
+  it("treats every lens as available when no year list is given", () => {
+    expect(reviewLenses("films", 2027).every((l) => l.available)).toBe(true);
+  });
 });

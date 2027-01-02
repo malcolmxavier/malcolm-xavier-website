@@ -27,6 +27,7 @@ import { BackLink } from "@/components/feeds/BackLink";
 import type { Film } from "@/lib/feeds/letterboxd-utils";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
+import { currentLocalYear } from "@/lib/feeds/current-year";
 import { slugifyEntity } from "@/lib/feeds/slug";
 import {
   indexableFilmCollections,
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 export default function FilmCollectionsHub() {
   const { films, summary } = getFilmsWithEnrichment();
   const collectionDetails = getCollectionDetails();
-  const currentYear = new Date().getUTCFullYear();
+  const currentYear = currentLocalYear();
   const collections = indexableFilmCollections(films, collectionDetails, currentYear);
 
   return (
