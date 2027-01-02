@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2027-01-01T17:45:36.315Z",
+  "capturedAt": "2027-01-02T03:45:37.231Z",
   "meta": {
-    "films": 869,
+    "films": 876,
     "shows": 183,
     "collections": 84
   },
@@ -2981,6 +2981,124 @@
         "id": 2366,
         "name": "Jaws Collection",
         "total": 4
+      }
+    },
+    "628": {
+      "ratings": {
+        "imdb": 7.5,
+        "metacritic": 62,
+        "metacriticUser": null,
+        "tomatoes": 70,
+        "rtAudience": 86,
+        "letterboxd": 3.6,
+        "trakt": 76
+      },
+      "studios": [
+        "Geffen Pictures"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "MA 15+",
+      "budget": 60000000,
+      "revenue": 223664608,
+      "cast": [
+        {
+          "id": 500,
+          "name": "Tom Cruise"
+        },
+        {
+          "id": 287,
+          "name": "Brad Pitt"
+        },
+        {
+          "id": 3131,
+          "name": "Antonio Banderas"
+        },
+        {
+          "id": 2224,
+          "name": "Christian Slater"
+        },
+        {
+          "id": 9029,
+          "name": "Stephen Rea"
+        },
+        {
+          "id": 205,
+          "name": "Kirsten Dunst"
+        },
+        {
+          "id": 9031,
+          "name": "Domiziana Giordano"
+        },
+        {
+          "id": 9030,
+          "name": "Thandiwe Newton"
+        },
+        {
+          "id": 149876,
+          "name": "Laure Marsac"
+        },
+        {
+          "id": 16459,
+          "name": "John McConnell"
+        },
+        {
+          "id": 3608574,
+          "name": "Mike Seelig"
+        },
+        {
+          "id": 1218000,
+          "name": "Bellina Logan"
+        },
+        {
+          "id": 2154797,
+          "name": "Lyla Hay Owen"
+        },
+        {
+          "id": 4095228,
+          "name": "Lee E. Scharfstein"
+        },
+        {
+          "id": 3608575,
+          "name": "Monte Montague"
+        },
+        {
+          "id": 4095231,
+          "name": "Nathalie Bloch"
+        },
+        {
+          "id": 1126347,
+          "name": "Jeanette Kontomitras"
+        },
+        {
+          "id": 81024,
+          "name": "Roger Lloyd Pack"
+        },
+        {
+          "id": 951881,
+          "name": "George Kelly"
+        },
+        {
+          "id": 3260068,
+          "name": "Nicole DuBois Favre"
+        }
+      ],
+      "writers": [
+        {
+          "id": 9018,
+          "name": "Anne Rice"
+        }
+      ],
+      "collection": {
+        "id": 217704,
+        "name": "The Vampire Chronicles Collection",
+        "total": 2
+      },
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": false,
+        "gap": null
       }
     },
     "670": {
@@ -20026,6 +20144,128 @@
       ],
       "collection": null
     },
+    "392044": {
+      "ratings": {
+        "imdb": 6.5,
+        "metacritic": 52,
+        "metacriticUser": null,
+        "tomatoes": 59,
+        "rtAudience": 54,
+        "letterboxd": 3.2,
+        "trakt": 71
+      },
+      "studios": [
+        "The Mark Gordon Company",
+        "Genre Films",
+        "20th Century Fox",
+        "Scott Free Productions",
+        "TSG Entertainment"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": 55000000,
+      "revenue": 352800000,
+      "cast": [
+        {
+          "id": 11181,
+          "name": "Kenneth Branagh"
+        },
+        {
+          "id": 1364004,
+          "name": "Tom Bateman"
+        },
+        {
+          "id": 1160,
+          "name": "Michelle Pfeiffer"
+        },
+        {
+          "id": 85,
+          "name": "Johnny Depp"
+        },
+        {
+          "id": 54415,
+          "name": "Josh Gad"
+        },
+        {
+          "id": 5293,
+          "name": "Willem Dafoe"
+        },
+        {
+          "id": 5309,
+          "name": "Judi Dench"
+        },
+        {
+          "id": 937,
+          "name": "Derek Jacobi"
+        },
+        {
+          "id": 1254614,
+          "name": "Leslie Odom Jr."
+        },
+        {
+          "id": 1315036,
+          "name": "Daisy Ridley"
+        },
+        {
+          "id": 955,
+          "name": "Penélope Cruz"
+        },
+        {
+          "id": 39187,
+          "name": "Olivia Colman"
+        },
+        {
+          "id": 86232,
+          "name": "Lucy Boynton"
+        },
+        {
+          "id": 935235,
+          "name": "Marwan Kenzari"
+        },
+        {
+          "id": 1168097,
+          "name": "Manuel Garcia-Rulfo"
+        },
+        {
+          "id": 577645,
+          "name": "Sergei Polunin"
+        },
+        {
+          "id": 1611824,
+          "name": "Paapa Essiedu"
+        },
+        {
+          "id": 2704666,
+          "name": "Yassine Zeroual"
+        },
+        {
+          "id": 1826748,
+          "name": "Asan N'Jie"
+        },
+        {
+          "id": 59079,
+          "name": "Michael Rouse"
+        }
+      ],
+      "writers": [
+        {
+          "id": 191937,
+          "name": "Michael Green"
+        }
+      ],
+      "collection": {
+        "id": 735384,
+        "name": "Hercule Poirot (Kenneth Branagh) Collection",
+        "total": 3
+      },
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": false,
+        "gap": 102
+      }
+    },
     "395834": {
       "ratings": {
         "imdb": 7.7,
@@ -21327,6 +21567,123 @@
         }
       ],
       "collection": null
+    },
+    "401981": {
+      "ratings": {
+        "imdb": 6.6,
+        "metacritic": 53,
+        "metacriticUser": null,
+        "tomatoes": 45,
+        "rtAudience": 51,
+        "letterboxd": 2.9,
+        "trakt": 69
+      },
+      "studios": [
+        "Chernin Entertainment",
+        "20th Century Fox",
+        "TSG Entertainment",
+        "Film Rights"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "MA 15+",
+      "budget": 69000000,
+      "revenue": 151572634,
+      "cast": [
+        {
+          "id": 72129,
+          "name": "Jennifer Lawrence"
+        },
+        {
+          "id": 33192,
+          "name": "Joel Edgerton"
+        },
+        {
+          "id": 73381,
+          "name": "Matthias Schoenaerts"
+        },
+        {
+          "id": 44079,
+          "name": "Charlotte Rampling"
+        },
+        {
+          "id": 16940,
+          "name": "Jeremy Irons"
+        },
+        {
+          "id": 8785,
+          "name": "Ciarán Hinds"
+        },
+        {
+          "id": 20810,
+          "name": "Joely Richardson"
+        },
+        {
+          "id": 18248,
+          "name": "Mary-Louise Parker"
+        },
+        {
+          "id": 121718,
+          "name": "Bill Camp"
+        },
+        {
+          "id": 80149,
+          "name": "Douglas Hodge"
+        },
+        {
+          "id": 45749,
+          "name": "Thekla Reuten"
+        },
+        {
+          "id": 34200,
+          "name": "Sakina Jaffrey"
+        },
+        {
+          "id": 577645,
+          "name": "Sergei Polunin"
+        },
+        {
+          "id": 74502,
+          "name": "Kristof Konrad"
+        },
+        {
+          "id": 1681701,
+          "name": "Nicole O'Neill"
+        },
+        {
+          "id": 1577093,
+          "name": "Sergej Onopko"
+        },
+        {
+          "id": 1792896,
+          "name": "Dávid Miller"
+        },
+        {
+          "id": 1819889,
+          "name": "Sasha Frolova"
+        },
+        {
+          "id": 31925,
+          "name": "Hugh Quarshie"
+        },
+        {
+          "id": 550554,
+          "name": "Sebastian Hülk"
+        }
+      ],
+      "writers": [
+        {
+          "id": 66721,
+          "name": "Justin Haythe"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": false,
+        "gap": null
+      }
     },
     "402431": {
       "ratings": {
@@ -48031,6 +48388,124 @@
         }
       ],
       "collection": null
+    },
+    "891621": {
+      "ratings": {
+        "imdb": 8.1,
+        "metacritic": 77,
+        "metacriticUser": null,
+        "tomatoes": 93,
+        "rtAudience": 92,
+        "letterboxd": 4.1,
+        "trakt": 81
+      },
+      "studios": [
+        "Searchlight Pictures",
+        "Blueprint Pictures",
+        "Film4 Productions",
+        "TSG Entertainment",
+        "Big Indie Pictures"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "MA 15+",
+      "budget": 15000000,
+      "revenue": 54468842,
+      "cast": [
+        {
+          "id": 6949,
+          "name": "John Malkovich"
+        },
+        {
+          "id": 6807,
+          "name": "Sam Rockwell"
+        },
+        {
+          "id": 884,
+          "name": "Steve Buscemi"
+        },
+        {
+          "id": 2064168,
+          "name": "Mariana di Girolamo"
+        },
+        {
+          "id": 96481,
+          "name": "Ailín Salas"
+        },
+        {
+          "id": 7489,
+          "name": "Parker Posey"
+        },
+        {
+          "id": 2887,
+          "name": "Tom Waits"
+        },
+        {
+          "id": 1098394,
+          "name": "Paola Giannini"
+        },
+        {
+          "id": 1058071,
+          "name": "Bastián Bodenhöfer"
+        },
+        {
+          "id": 6605511,
+          "name": "Sofía Chacón"
+        },
+        {
+          "id": 6430427,
+          "name": "Luciano Reinoso"
+        },
+        {
+          "id": 6605517,
+          "name": "Laura Vila"
+        },
+        {
+          "id": 6605520,
+          "name": "Djure Gasic"
+        },
+        {
+          "id": 6605526,
+          "name": "Isabel Noreiga Inzunza"
+        },
+        {
+          "id": 1842530,
+          "name": "Mireya Sotoconil"
+        },
+        {
+          "id": 6605531,
+          "name": "Tongariki Teave"
+        },
+        {
+          "id": 1260900,
+          "name": "Jaime Omeñaca"
+        },
+        {
+          "id": 2637032,
+          "name": "Mauricio Pitta"
+        },
+        {
+          "id": 940459,
+          "name": "John Heffernan"
+        },
+        {
+          "id": 6605545,
+          "name": "Poppy O'Shaughnessy"
+        }
+      ],
+      "writers": [
+        {
+          "id": 54472,
+          "name": "Martin McDonagh"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 60
+      }
     },
     "895549": {
       "ratings": {
@@ -84748,6 +85223,131 @@
       "writers": [],
       "collection": null
     },
+    "1300968": {
+      "ratings": {
+        "imdb": 7.3,
+        "metacritic": 55,
+        "metacriticUser": null,
+        "tomatoes": 66,
+        "rtAudience": 93,
+        "letterboxd": 3.9,
+        "trakt": 81
+      },
+      "studios": [
+        "Lionsgate",
+        "Color Force",
+        "about:blank",
+        "Studio Babelsberg"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": 150000000,
+      "revenue": 597353000,
+      "cast": [
+        {
+          "id": 4744857,
+          "name": "Joseph Zada"
+        },
+        {
+          "id": 88124,
+          "name": "Jesse Plemons"
+        },
+        {
+          "id": 1172108,
+          "name": "Mckenna Grace"
+        },
+        {
+          "id": 5469,
+          "name": "Ralph Fiennes"
+        },
+        {
+          "id": 515,
+          "name": "Glenn Close"
+        },
+        {
+          "id": 1842860,
+          "name": "Whitney Peak"
+        },
+        {
+          "id": 18050,
+          "name": "Elle Fanning"
+        },
+        {
+          "id": 18793,
+          "name": "Kieran Culkin"
+        },
+        {
+          "id": 1344361,
+          "name": "Kelvin Harrison Jr."
+        },
+        {
+          "id": 1903874,
+          "name": "Maya Hawke"
+        },
+        {
+          "id": 3127,
+          "name": "Lili Taylor"
+        },
+        {
+          "id": 3033265,
+          "name": "Ben Wang"
+        },
+        {
+          "id": 2249889,
+          "name": "Molly McCann"
+        },
+        {
+          "id": 3587492,
+          "name": "Iona Bell"
+        },
+        {
+          "id": 88966,
+          "name": "Billy Porter"
+        },
+        {
+          "id": 1993743,
+          "name": "Jhaleil Swaby"
+        },
+        {
+          "id": 2958297,
+          "name": "Laura Marcus"
+        },
+        {
+          "id": 2215763,
+          "name": "Percy Daggs IV"
+        },
+        {
+          "id": 1353271,
+          "name": "Rada Rae"
+        },
+        {
+          "id": 4453303,
+          "name": "Sky Frances"
+        }
+      ],
+      "writers": [
+        {
+          "id": 21807,
+          "name": "Billy Ray"
+        },
+        {
+          "id": 1273117,
+          "name": "Michael Lesslie"
+        }
+      ],
+      "collection": {
+        "id": 1701563,
+        "name": "The Hunger Games Prequel Collection",
+        "total": 2
+      },
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 38
+      }
+    },
     "1301421": {
       "ratings": {
         "imdb": 7.6,
@@ -89616,6 +90216,133 @@
         "wide": false,
         "ltd": true,
         "gap": null
+      }
+    },
+    "1381273": {
+      "ratings": {
+        "imdb": 6.7,
+        "metacritic": 81,
+        "metacriticUser": null,
+        "tomatoes": 87,
+        "rtAudience": 70,
+        "letterboxd": 3.4,
+        "trakt": 66
+      },
+      "studios": [
+        "Leone Film Group",
+        "RT Features",
+        "Keep Your Head Productions",
+        "Vixens",
+        "Mid-March Media",
+        "Lotus Production",
+        "Streamline Global Group",
+        "Jury Rigged Pictures",
+        "Vice Pictures",
+        "BNF Capital",
+        "Film Committee at Media City Qatar",
+        "LEAF Entertainment",
+        "Orogen Entertainment",
+        "LB Entertainment"
+      ],
+      "country": "US",
+      "language": "en",
+      "certification": "M",
+      "budget": 15000000,
+      "revenue": 6194824,
+      "cast": [
+        {
+          "id": 1023139,
+          "name": "Adam Driver"
+        },
+        {
+          "id": 996701,
+          "name": "Miles Teller"
+        },
+        {
+          "id": 1245,
+          "name": "Scarlett Johansson"
+        },
+        {
+          "id": 5267696,
+          "name": "Gavin Goudey"
+        },
+        {
+          "id": 3248827,
+          "name": "Roman Engel"
+        },
+        {
+          "id": 161939,
+          "name": "Cindy Katz"
+        },
+        {
+          "id": 2115279,
+          "name": "Yavor Vesselinov"
+        },
+        {
+          "id": 1267043,
+          "name": "Victor Ptak"
+        },
+        {
+          "id": 1613744,
+          "name": "Dimiter D. Marinov"
+        },
+        {
+          "id": 2062731,
+          "name": "Raphael Corkhill"
+        },
+        {
+          "id": 1674425,
+          "name": "Roman Blat"
+        },
+        {
+          "id": 1156545,
+          "name": "Patrick Murney"
+        },
+        {
+          "id": 88550,
+          "name": "Joel Marsh Garland"
+        },
+        {
+          "id": 1347286,
+          "name": "Michael Alix"
+        },
+        {
+          "id": 1179850,
+          "name": "Meredith Holzman"
+        },
+        {
+          "id": 2079780,
+          "name": "Rosslyn Luke"
+        },
+        {
+          "id": 6447153,
+          "name": "Grisha Reydler"
+        },
+        {
+          "id": 143978,
+          "name": "Yelena Solovey"
+        },
+        {
+          "id": 1461311,
+          "name": "Vadim Kroll"
+        },
+        {
+          "id": 1975629,
+          "name": "Debbie Troche"
+        }
+      ],
+      "writers": [
+        {
+          "id": 20561,
+          "name": "James Gray"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": 20
       }
     },
     "1390300": {
@@ -94740,6 +95467,124 @@
         }
       ],
       "collection": null
+    },
+    "1599230": {
+      "ratings": {
+        "imdb": 7.8,
+        "metacritic": 75,
+        "metacriticUser": null,
+        "tomatoes": 85,
+        "rtAudience": 94,
+        "letterboxd": 3.9,
+        "trakt": 81
+      },
+      "studios": [
+        "Lucky Red",
+        "LD Entertainment",
+        "StudioCanal",
+        "Magnolia Mae Films",
+        "Both/And Productions"
+      ],
+      "country": "GB",
+      "language": "en",
+      "certification": "M",
+      "budget": 18500000,
+      "revenue": 3650725,
+      "cast": [
+        {
+          "id": 125660,
+          "name": "Andrew Scott"
+        },
+        {
+          "id": 39187,
+          "name": "Olivia Colman"
+        },
+        {
+          "id": 26076,
+          "name": "Billie Piper"
+        },
+        {
+          "id": 137108,
+          "name": "Johnny Flynn"
+        },
+        {
+          "id": 1127887,
+          "name": "Luke Thompson"
+        },
+        {
+          "id": 1244412,
+          "name": "David Dawson"
+        },
+        {
+          "id": 213394,
+          "name": "Matthew Beard"
+        },
+        {
+          "id": 3467732,
+          "name": "Joe Locke"
+        },
+        {
+          "id": 229606,
+          "name": "Monica Dolan"
+        },
+        {
+          "id": 191752,
+          "name": "Georgie Glen"
+        },
+        {
+          "id": 2270402,
+          "name": "Sadie Soverall"
+        },
+        {
+          "id": 81840,
+          "name": "Adeel Akhtar"
+        },
+        {
+          "id": 1309365,
+          "name": "Dickie Beau"
+        },
+        {
+          "id": 1411379,
+          "name": "Kadiff Kirwan"
+        },
+        {
+          "id": 6238,
+          "name": "Juliet Stevenson"
+        },
+        {
+          "id": 3064,
+          "name": "Peter Mullan"
+        },
+        {
+          "id": 1628513,
+          "name": "David Webber"
+        },
+        {
+          "id": 26706,
+          "name": "David Rintoul"
+        },
+        {
+          "id": 6454957,
+          "name": "Tod Tewson"
+        },
+        {
+          "id": 5463759,
+          "name": "William Temple"
+        }
+      ],
+      "writers": [
+        {
+          "id": 192938,
+          "name": "Stephen Beresford"
+        }
+      ],
+      "collection": null,
+      "release": {
+        "cls": "theatrical",
+        "wide": true,
+        "ltd": true,
+        "gap": null
+      }
     },
     "1634949": {
       "ratings": {
