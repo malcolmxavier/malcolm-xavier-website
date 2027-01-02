@@ -283,7 +283,11 @@ export function parseLetterboxdExport(exportDir) {
 
     film.firstReviewDate = oldest.reviewDate;
     film.latestReviewDate = newest.reviewDate;
-    film.primaryRating = newest.rating; // null-not-zero per JSDoc
+    // A film's headline rating is the one from its most recent watch,
+    // not its most recently written review: when a backlog writes a
+    // first watch and a rewatch on the same day, "newest written" is a
+    // tie and would pick either. null-not-zero per JSDoc.
+    film.primaryRating = latestReview.rating;
 
     film.ratingSet = [
       ...new Set(

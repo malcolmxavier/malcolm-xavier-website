@@ -536,7 +536,16 @@ function recomputeFilmAggregates(film) {
   film.latestWatchedDate = watchedDates[watchedDates.length - 1] ?? "";
   film.firstReviewDate = oldest.reviewDate;
   film.latestReviewDate = newest.reviewDate;
-  film.primaryRating = newest.rating;
+  // The headline rating comes from the most recent watch (latest
+  // watchedDate; ties go to the later-written review), matching
+  // parse-letterboxd-export.mjs. Going by write date alone picks
+  // either review when a backlog writes two watches on one day.
+  const latestWatch = film.reviews.reduce((best, r) => {
+    const cmp = r.watchedDate.localeCompare(best.watchedDate);
+    if (cmp !== 0) return cmp > 0 ? r : best;
+    return r.reviewDate.localeCompare(best.reviewDate) > 0 ? r : best;
+  }, newest);
+  film.primaryRating = latestWatch.rating;
   // film.liked is managed by the orchestrator after this call —
   // it's resolved from the RSS entry whose watchedDate matches the
   // newest review's watchedDate, since RSS exposes liked per watch
