@@ -54,7 +54,7 @@ export function TocDisclosure({
       {/* list-none hides the native disclosure triangle; the rotating
           chevron below is the open/closed affordance instead. */}
       <summary
-        className="flex cursor-pointer list-none items-center justify-between p-4 text-[var(--text-caption)]"
+        className="no-native-marker flex cursor-pointer list-none items-center justify-between p-4 text-[var(--text-caption)]"
         style={{
           fontFamily: "var(--font-mono)",
           fontSize: "var(--p-xs-font-size)",

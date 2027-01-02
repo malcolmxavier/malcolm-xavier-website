@@ -46,3 +46,57 @@ export const searchInputStyle: CSSProperties = {
   width: "100%",
   outlineColor: "var(--border-focus)",
 };
+
+// Sort <select> — drawn by us rather than by the browser. The native
+// dropdown arrow is positioned by each browser's own default rendering,
+// and current macOS builds started placing it hard against the right
+// border; our styling never changed, the browser's did. `appearance:
+// none` removes the native arrow, and <SelectField> draws a chevron in
+// its place. Left padding is 12px so the label lines up with the
+// search box's text directly above it (the native control used to add
+// ~4px of its own inner padding to our 8px; with appearance: none that
+// disappears, so it's written out here). Right padding = the 12px
+// chevron inset + 12px chevron + 8px breathing room, so the longest
+// option label never runs under the arrow.
+// The border stays on --border-interactive for the same SC 1.4.11
+// reason as chipBaseStyle: it's the only visual boundary between the
+// control and the page surface.
+export const selectControlStyle: CSSProperties = {
+  appearance: "none",
+  WebkitAppearance: "none",
+  MozAppearance: "none",
+  fontFamily: "var(--font-mono)",
+  fontSize: 12,
+  padding: "6px 32px 6px 12px",
+  border: "1px solid var(--border-interactive)",
+  borderRadius: "var(--border-radius-sm)",
+  background: "var(--surface-page)",
+  color: "var(--text-body)",
+  cursor: "pointer",
+  width: "100%",
+  outlineColor: "var(--border-focus)",
+};
+
+// The positioning box around the select, so the chevron can sit on top
+// of it. Block-level so the select keeps its full-width layout.
+export const selectWrapStyle: CSSProperties = {
+  position: "relative",
+  display: "block",
+};
+
+// The chevron itself: 12px, inset 12px from the right edge (mirroring
+// the control's left padding), vertically centred. It strokes with
+// currentColor and takes the select's text colour, so it follows light
+// and dark mode and, under Windows High Contrast / forced colors, the
+// forced system text colour. pointer-events: none lets a click on the
+// arrow fall through to the select underneath.
+export const selectChevronStyle: CSSProperties = {
+  position: "absolute",
+  right: 12,
+  top: "50%",
+  transform: "translateY(-50%)",
+  width: 12,
+  height: 12,
+  color: "var(--text-body)",
+  pointerEvents: "none",
+};

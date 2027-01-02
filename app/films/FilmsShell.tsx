@@ -87,6 +87,7 @@ import {
 import { deslugify } from "@/components/filters/deslugify";
 import { FacetAccordion } from "@/components/filters/FacetAccordion";
 import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
+import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
 import { REVIEW_GRID_CLASS } from "@/components/feeds/review-grid";
@@ -1003,7 +1004,7 @@ function FilterContent({
           cramped, so each gets its own row inside the Stack. */}
       <div>
         <Kicker>Sort</Kicker>
-        <select
+        <SelectField
           value={sort}
           onChange={(e) => {
             // Validate against SORT_OPTIONS rather than `as FilmSort`
@@ -1019,17 +1020,14 @@ function FilterContent({
           // aria-label, SR users hear "combo box" with no name.
           // Closes films-sort-select-no-label.
           aria-label="Sort films by"
-          style={{
-            ...sortSelectStyle,
-            marginTop: 8,
-          }}
+          wrapStyle={{ marginTop: 8 }}
         >
           {SORT_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
 
       <FilterRow label="Rating">
@@ -1584,22 +1582,6 @@ const FILM_CHIP_FACETS: {
 ];
 
 // ─── Inline styles ────────────────────────────────────────────────
-
-const sortSelectStyle: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 12,
-  padding: "6px 8px",
-  // Same SC 1.4.11 fix as chipBaseStyle — the select's border is
-  // the only visual boundary distinguishing the control from the
-  // page surface.
-  border: "1px solid var(--border-interactive)",
-  borderRadius: "var(--border-radius-sm)",
-  background: "var(--surface-page)",
-  color: "var(--text-body)",
-  cursor: "pointer",
-  width: "100%",
-  outlineColor: "var(--border-focus)",
-};
 
 const triggerButtonStyle: CSSProperties = {
   fontFamily: "var(--font-mono)",

@@ -706,6 +706,12 @@ a[data-subbrand="film"] {
 .film-credits-summary::-webkit-details-marker {
   display: none;
 }
+/* Shared: any <summary> that draws its own affordance (or none) hides
+   the old WebKit triangle too. list-style: none covers current
+   browsers; Safari before 18.4 only honours this pseudo-element. */
+.no-native-marker::-webkit-details-marker {
+  display: none;
+}
 .film-credits-summary:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;

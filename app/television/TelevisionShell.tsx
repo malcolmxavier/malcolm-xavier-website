@@ -61,6 +61,7 @@ import {
 import { deslugify } from "@/components/filters/deslugify";
 import { FacetAccordion } from "@/components/filters/FacetAccordion";
 import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
+import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
 import { REVIEW_GRID_CLASS } from "@/components/feeds/review-grid";
@@ -852,21 +853,21 @@ function FilterContent({
 
       <div>
         <Kicker>Sort</Kicker>
-        <select
+        <SelectField
           value={sort}
           onChange={(e) => {
             const match = SORT_OPTIONS.find((o) => o.value === e.target.value);
             if (match) onSortChange(match.value);
           }}
           aria-label="Sort television by"
-          style={{ ...sortSelectStyle, marginTop: 8 }}
+          wrapStyle={{ marginTop: 8 }}
         >
           {SORT_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
 
       {/* Card-kind scope — segmented control. Default label "All"
@@ -1426,19 +1427,6 @@ function pickFilterDimension(keys: string[]): string | null {
 }
 
 // ─── Inline styles ────────────────────────────────────────────────
-
-const sortSelectStyle: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 12,
-  padding: "6px 8px",
-  border: "1px solid var(--border-interactive)",
-  borderRadius: "var(--border-radius-sm)",
-  background: "var(--surface-page)",
-  color: "var(--text-body)",
-  cursor: "pointer",
-  width: "100%",
-  outlineColor: "var(--border-focus)",
-};
 
 const triggerButtonStyle: CSSProperties = {
   fontFamily: "var(--font-mono)",

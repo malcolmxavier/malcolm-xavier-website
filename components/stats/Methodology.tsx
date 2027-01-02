@@ -19,7 +19,7 @@ export function Methodology({ notes }: { notes: ReactNode[] }) {
     <details open style={detailsStyle}>
       <summary
         style={summaryStyle}
-        className="focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="no-native-marker focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <Kicker>Methodology</Kicker>
       </summary>
