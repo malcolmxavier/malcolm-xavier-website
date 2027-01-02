@@ -1013,12 +1013,13 @@ export type ShowFilters = {
    * the other stable.
    */
   cardKind?: "show" | "season";
-  /** Title search (?title=), length ≥ 2. TV has no director field, so
-   *  title is the only search dimension here. Carried so generateMetadata
-   *  can noindex the search state; the hybrid matching is precomputed
-   *  server-side and passed to the card filter as `matchIds` (keeps this
-   *  client-safe module free of the Fuse dep). */
-  titleQuery?: string;
+  /** Free-text search (?q=, or the legacy ?title=), length ≥ 2. Matches a
+   *  show whose title, cast, creators, network, network group, language,
+   *  or country matches (see catalog-search.ts). Carried so
+   *  generateMetadata can noindex the search state; the matching is
+   *  precomputed server-side and passed to the card filter as `matchIds`
+   *  (keeps this client-safe module free of the Fuse dep). */
+  searchQuery?: string;
   // ── Wave B entity facets (WS6) ──────────────────────────────────
   // Selected entity SLUGS (slugifyEntity of the canonical display name).
   // OR within a facet, AND across. Read from `card.show.enrichment` +
@@ -2080,9 +2081,11 @@ export function parseShowFilters(
   );
   const watchedWindowRaw = asString(params.watchedWindow);
 
-  // Title search (?title=); active only at length ≥ 2 (single char is a
-  // no-op). Mirrors parseFilmFilters + MIN_QUERY_LENGTH.
-  const titleQuery = asString(params.title)?.trim();
+  // Free-text search (?q=); active only at length ≥ 2 (single char is a
+  // no-op). Mirrors parseFilmFilters + MIN_QUERY_LENGTH, including the
+  // legacy ?title= name, which still works and loses to ?q= when both
+  // are present.
+  const searchQuery = (asString(params.q) || asString(params.title))?.trim();
 
   // Wave B entity facets — CSV of entity slugs, each split into
   // include/exclude. No allowlist: an unknown slug matches nothing in
@@ -2103,7 +2106,7 @@ export function parseShowFilters(
   if (premiereYearMin !== undefined) base.premiereYearMin = premiereYearMin;
   if (premiereYearMax !== undefined) base.premiereYearMax = premiereYearMax;
   if (cardKind !== undefined) base.cardKind = cardKind;
-  if (titleQuery && titleQuery.length >= 2) base.titleQuery = titleQuery;
+  if (searchQuery && searchQuery.length >= 2) base.searchQuery = searchQuery;
   if (actorDim.include.length > 0) base.actors = actorDim.include;
   if (creatorDim.include.length > 0) base.creators = creatorDim.include;
   if (conglomerateDim.include.length > 0) base.conglomerates = conglomerateDim.include;

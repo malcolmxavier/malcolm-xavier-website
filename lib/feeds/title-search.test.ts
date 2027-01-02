@@ -1,7 +1,8 @@
-// "Search these results" narrows a reviews grid through the ?title= param.
-// These pin the two promises it makes: the title match ignores case and
-// accents ("amelie" finds Amélie), and it composes with every other active
-// filter rather than replacing them—on films and on television.
+// The title half of "Search these results": the grid's search query (?q=,
+// or the legacy ?title= these fixtures use) still matches titles the way
+// the title filter always did—case- and accent-insensitive, composing with
+// every other active filter—on films and on television. The other fields
+// the query now reads are covered in catalog-search.test.ts.
 
 import { describe, expect, it } from "vitest";
 import { combineMatchSets, hybridMatchIds } from "./fuzzy-search";
@@ -49,7 +50,7 @@ const films = [
 const filmIds = (query: string, extra: Record<string, string> = {}) => {
   const filters = parseFilmFilters({ title: query, ...extra });
   const match = combineMatchSets(
-    hybridMatchIds(films, filters.titleQuery, ["title"], (f) => f.id),
+    hybridMatchIds(films, filters.searchQuery, ["title"], (f) => f.id),
     null,
   );
   return applyFilters(films, filters, undefined, match)
@@ -71,7 +72,7 @@ describe("film title search", () => {
   it("narrows within other filters instead of replacing them", () => {
     // Release-year floor plus title: the 1984 DUNE drops out.
     const filters = { ...parseFilmFilters({ title: "dune" }), releaseYearMin: 2000 };
-    const match = hybridMatchIds(films, filters.titleQuery, ["title"], (f) => f.id);
+    const match = hybridMatchIds(films, filters.searchQuery, ["title"], (f) => f.id);
     expect(
       applyFilters(films, filters, undefined, match).map((a) => a.film.id).sort(),
     ).toEqual(["dune1", "dune2"]);
@@ -83,7 +84,7 @@ describe("film title search", () => {
   });
 
   it("treats a one-character query as no search", () => {
-    expect(parseFilmFilters({ title: "d" }).titleQuery).toBeUndefined();
+    expect(parseFilmFilters({ title: "d" }).searchQuery).toBeUndefined();
     expect(filmIds("d")).toHaveLength(films.length);
   });
 });
@@ -131,7 +132,7 @@ const shows = [...new Map(cards.map((c) => [c.show.id, c.show])).values()];
 
 const cardKeys = (query: string, extra: Record<string, string> = {}) => {
   const filters = parseShowFilters({ title: query, ...extra });
-  const match = hybridMatchIds(shows, filters.titleQuery, ["name"], (s) => s.id);
+  const match = hybridMatchIds(shows, filters.searchQuery, ["name"], (s) => s.id);
   return applyCompletedCardFilters(cards, filters, undefined, match)
     .map((c) => `${c.show.id}:${c.cardKind}`)
     .sort();
@@ -145,7 +146,7 @@ describe("television title search", () => {
 
   it("composes with the card-kind scope", () => {
     const filters = { ...parseShowFilters({ title: "bear" }), cardKind: "season" as const };
-    const match = hybridMatchIds(shows, filters.titleQuery, ["name"], (s) => s.id);
+    const match = hybridMatchIds(shows, filters.searchQuery, ["name"], (s) => s.id);
     expect(
       applyCompletedCardFilters(cards, filters, undefined, match).map(
         (c) => `${c.show.id}:${c.cardKind}`,
@@ -155,7 +156,7 @@ describe("television title search", () => {
 
   it("composes with a genre filter", () => {
     const filters = { ...parseShowFilters({ title: "be" }), genres: ["Comedy"] };
-    const match = hybridMatchIds(shows, filters.titleQuery, ["name"], (s) => s.id);
+    const match = hybridMatchIds(shows, filters.searchQuery, ["name"], (s) => s.id);
     expect(
       applyCompletedCardFilters(cards, filters, undefined, match)
         .map((c) => c.show.id)
@@ -164,7 +165,7 @@ describe("television title search", () => {
   });
 
   it("treats a one-character query as no search", () => {
-    expect(parseShowFilters({ title: "b" }).titleQuery).toBeUndefined();
+    expect(parseShowFilters({ title: "b" }).searchQuery).toBeUndefined();
     expect(cardKeys("b")).toHaveLength(cards.length);
   });
 });

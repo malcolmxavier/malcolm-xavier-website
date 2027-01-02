@@ -12,7 +12,7 @@
 
 import { getFilms } from "../letterboxd";
 import { getFilmsWithEnrichment } from "../review-corpus";
-import { hybridMatchIds, combineMatchSets } from "../fuzzy-search";
+import { filmSearchMatchIds } from "../catalog-search";
 import {
   applyFilters,
   countFilmsFirstWatchedInYear,
@@ -421,25 +421,13 @@ function resolveFilmCorpus(filters?: FilmFilters): FilmCorpus {
   // applyFilters returns AppliedFilm[]; we want the surviving Film objects.
   const { films: enrichedSnap } = getFilmsWithEnrichment();
 
-  // The fuzzy ?title= / ?director= queries match OUTSIDE applyFilters (it
-  // takes a precomputed id set so the Fuse dep stays off the client) — so we
-  // replicate the reviews page's match step here, or a director picked via
-  // the omnibox would render a chip but never narrow the corpus. Same field
-  // paths + AND-combine as /films/reviews, so a stats deep-link carrying
-  // ?director= resolves to the identical count on reviews (§11).
-  const titleMatch = hybridMatchIds(
-    enrichedSnap,
-    filters.titleQuery,
-    ["title"],
-    (f) => f.id,
-  );
-  const directorMatch = hybridMatchIds(
-    enrichedSnap,
-    filters.directorQuery,
-    ["tmdb.director"],
-    (f) => f.id,
-  );
-  const matchIds = combineMatchSets(titleMatch, directorMatch);
+  // The ?q= / ?director= queries match OUTSIDE applyFilters (it takes a
+  // precomputed id set so the Fuse dep stays off the client) — so we run
+  // the reviews page's match step here too, or a director picked via the
+  // omnibox would render a chip but never narrow the corpus. Same helper
+  // as /films/reviews, so a stats deep-link carrying ?director= resolves
+  // to the identical count on reviews (§11).
+  const matchIds = filmSearchMatchIds(enrichedSnap, filters);
 
   const applied = applyFilters(enrichedSnap, filters, undefined, matchIds);
   const surviving = applied.map((a) => a.film);

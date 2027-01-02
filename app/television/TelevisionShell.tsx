@@ -63,6 +63,7 @@ import { FacetAccordion } from "@/components/filters/FacetAccordion";
 import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
 import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
+import { suggestScopeParams } from "@/components/filters/suggest-scope";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
 import {
   TV_REVIEW_NOUN,
@@ -440,19 +441,33 @@ export function TelevisionShell({
     });
   }
 
-  // Title search (?title=). Value arrives already trimmed from
-  // SearchInput; "" clears the param. navigate() handles empty→delete +
-  // page reset + analytics ("search" dimension via pickFilterDimension).
-  function handleTitleChange(value: string) {
-    navigate({ title: value || undefined });
+  // Free-text search (?q=). Value arrives already trimmed; "" clears the
+  // param. navigate() handles empty→delete + page reset + analytics
+  // ("search" dimension via pickFilterDimension). The legacy ?title= name
+  // is always dropped on write, so an old link's search is replaced rather
+  // than left behind as a second, hidden query.
+  function handleQueryChange(value: string) {
+    navigate({ q: value || undefined, title: undefined });
   }
 
-  // "Search these results" from the omnibox: narrow the grid to titles
-  // matching the typed words. It rides the same ?title= param as the
-  // "Title: “…”" chip, so every other filter, the sort, and the lens stay.
+  // "Search these results" from the omnibox: narrow the grid to shows whose
+  // title, cast, creators, network, language, or country match the typed
+  // words. It rides the ?q= param behind the "Search: “…”" chip, so every
+  // other filter, the sort, and the lens stay.
   function handleSearchWithin(query: string) {
-    handleTitleChange(query);
+    handleQueryChange(query);
   }
+
+  // The grid on screen, as the omnibox's suggestion request carries it:
+  // the live filters (minus paging and sort) plus a genre or facet route's
+  // pin, seeded exactly as navigate() seeds it. Suggestions drawn from this
+  // set can never empty the grid when picked.
+  const suggestScope = useMemo(() => {
+    const p = new URLSearchParams(searchParamsString);
+    if (routeGenre && !p.has("genre")) p.set("genre", routeGenre);
+    if (routePin && !p.has(routePin.param)) p.set(routePin.param, routePin.value);
+    return suggestScopeParams(p.toString());
+  }, [searchParamsString, routeGenre, routePin]);
 
   // Route an omnibox selection: a Title jumps to its detail page; an
   // actor / creator slug facet is added to its filter array (add-only).
@@ -549,6 +564,7 @@ export function TelevisionShell({
     onSortChange: handleSortChange,
     onOmniboxSelect: handleOmniboxSelect,
     onSearchWithin: handleSearchWithin,
+    suggestScope,
     onSetCardKind: setCardKind,
     onClearAll: clearAll,
   };
@@ -747,7 +763,7 @@ export function TelevisionShell({
                 onRemoveWatchedYear={toggleWatchedYear}
                 onClearWatchedWindow={clearWatchedDate}
                 onResetCardKind={() => setCardKind("both")}
-                onRemoveTitle={() => handleTitleChange("")}
+                onRemoveQuery={() => handleQueryChange("")}
                 onRemoveEntityFacet={toggleEntityFacet}
                 onResetSort={() => handleSortChange("latest-activity-desc")}
                 onClearAll={clearAll}
@@ -831,6 +847,7 @@ function FilterContent({
   onSortChange,
   onOmniboxSelect,
   onSearchWithin,
+  suggestScope,
   onSetCardKind,
   onClearAll,
   showClearAll = true,
@@ -860,8 +877,11 @@ function FilterContent({
   onSortChange: (v: ShowSort) => void;
   /** Route an omnibox suggestion (title jump / actor or creator facet). */
   onOmniboxSelect: (s: Suggestion) => void;
-  /** Narrow the grid to titles matching the omnibox query (?title=). */
+  /** Narrow the grid to shows matching the omnibox query on any field (?q=). */
   onSearchWithin: (query: string) => void;
+  /** The current grid, encoded for the omnibox's suggestion request (see
+   *  suggestScopeParams), so it only suggests what is on screen. */
+  suggestScope: string;
   /** Set the card-kind scope. "both" clears the filter; "show" /
    *  "season" narrows the grid. Three-state segmented control
    *  rather than two checkboxes so the mutually-exclusive nature
@@ -885,10 +905,11 @@ function FilterContent({
       <SearchOmnibox
         endpoint="/television/reviews/facet-search"
         label="Search"
-        placeholder="Titles, actors, creators…"
-        ariaLabel="Search television by title, actor, or creator"
+        placeholder="Titles, actors, creators, networks…"
+        ariaLabel="Search television by title, actor, creator, or network"
         onSelect={onOmniboxSelect}
         onSearchWithin={onSearchWithin}
+        scope={suggestScope}
       />
 
       <div>
@@ -1131,7 +1152,7 @@ function ActiveFilterChips({
   onRemoveWatchedYear,
   onClearWatchedWindow,
   onResetCardKind,
-  onRemoveTitle,
+  onRemoveQuery,
   onRemoveEntityFacet,
   onResetSort,
   onClearAll,
@@ -1147,7 +1168,8 @@ function ActiveFilterChips({
   onRemoveWatchedYear: (y: number) => void;
   onClearWatchedWindow: () => void;
   onResetCardKind: () => void;
-  onRemoveTitle: () => void;
+  /** Drop the free-text search (?q=). */
+  onRemoveQuery: () => void;
   onRemoveEntityFacet: (param: string, key: string, slug: string) => void;
   onResetSort: () => void;
   onClearAll: () => void;
@@ -1193,7 +1215,7 @@ function ActiveFilterChips({
     entityActive.length +
     (cardKindActive ? 1 : 0) +
     (watchedWindowActive ? 1 : 0) +
-    (filters.titleQuery ? 1 : 0) +
+    (filters.searchQuery ? 1 : 0) +
     (sortIsDefault ? 0 : 1);
 
   if (dismissableCount === 0) return null;
@@ -1209,11 +1231,11 @@ function ActiveFilterChips({
         gap: 8,
       }}
     >
-      {filters.titleQuery ? (
+      {filters.searchQuery ? (
         <DismissableChip
-          label={`Title: “${filters.titleQuery}”`}
-          ariaLabel={`Clear title search for ${filters.titleQuery}`}
-          onDismiss={onRemoveTitle}
+          label={`Search: “${filters.searchQuery}”`}
+          ariaLabel={`Clear search for ${filters.searchQuery}`}
+          onDismiss={onRemoveQuery}
         />
       ) : null}
       {ratings.map((r) => (
@@ -1361,7 +1383,7 @@ function countActiveFilters(filters: ShowFilters): number {
     n++;
   }
   if (filters.cardKind !== undefined) n++;
-  if (filters.titleQuery) n++;
+  if (filters.searchQuery) n++;
   // Each active Wave B facet counts as one slot.
   for (const key of [
     "actors",
@@ -1448,7 +1470,7 @@ function pickFilterDimension(keys: string[]): string | null {
   if (keys.includes("watchedYear") || keys.includes("watchedWindow"))
     return "watched";
   if (keys.includes("cardKind")) return "cardKind";
-  if (keys.includes("title")) return "search";
+  if (keys.includes("q") || keys.includes("title")) return "search";
   if (keys.includes("sort")) return "sort";
   // Wave B entity facets — report the param name as the dimension.
   for (const k of [

@@ -89,6 +89,10 @@ import { FacetAccordion } from "@/components/filters/FacetAccordion";
 import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
 import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
+import {
+  suggestScopeParams,
+  type SuggestPin,
+} from "@/components/filters/suggest-scope";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
 import {
   FILM_NOUN,
@@ -181,6 +185,12 @@ type Props = {
   entityNameHints?: Record<string, string>;
   /** The director route's pin as a chip (director is param-less). */
   routeFacetChip?: { facetLabel: string; name: string };
+  /** A filter the route pins from its PATH with no query param to carry it
+   *  (only the director route: `{ key: "directors", value: "<slug>" }`).
+   *  Sent along with the omnibox's suggestion request so suggestions are
+   *  drawn from the grid actually on screen, pin included. routeGenre and
+   *  routePin already cover every other route. */
+  suggestPin?: SuggestPin;
   /** When set, renders the All · Collections grid-nav at the top of the
    *  grid column (above the chips/grid, NOT above the filter sidebar) — the
    *  number is the "All (N)" count. Mirrors TelevisionShell's nav. The
@@ -217,6 +227,7 @@ export function FilmsShell({
   routePin,
   entityNameHints,
   routeFacetChip,
+  suggestPin,
   gridNavAllCount,
   showLists,
   gridHeaderLead,
@@ -344,6 +355,18 @@ export function FilmsShell({
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- searchParams is iterated above; identity stability comes from the string form, not the object reference
   }, [searchParamsString]);
+
+  // The grid on screen, as the omnibox's suggestion request carries it:
+  // the live filters (the URL, minus paging and sort, which never change
+  // membership), a genre or Wave B route's pin seeded in exactly as
+  // navigate() seeds it, and the director route's path-only pin.
+  // Suggestions drawn from this set can never empty the grid when picked.
+  const suggestScope = useMemo(() => {
+    const p = new URLSearchParams(searchParamsString);
+    if (routeGenre && !p.has("genre")) p.set("genre", routeGenre);
+    if (routePin && !p.has(routePin.param)) p.set(routePin.param, routePin.value);
+    return suggestScopeParams(p.toString(), suggestPin);
+  }, [searchParamsString, routeGenre, routePin, suggestPin]);
 
   // Update URL params and navigate. Resets `page` to 1 on any
   // filter/sort change so users don't land on an out-of-range page
@@ -506,17 +529,20 @@ export function FilmsShell({
     });
   }
 
-  // Search. Values arrive already trimmed from SearchInput; "" clears
-  // the param. navigate() handles empty→delete + page reset + analytics
-  // ("search" dimension via pickFilterDimension).
-  function handleTitleChange(value: string) {
-    navigate({ title: value || undefined });
+  // Free-text search (?q=). Values arrive already trimmed; "" clears the
+  // param. navigate() handles empty→delete + page reset + analytics
+  // ("search" dimension via pickFilterDimension). The legacy ?title=
+  // name is always dropped on write, so an old link's search is replaced
+  // rather than left behind as a second, hidden query.
+  function handleQueryChange(value: string) {
+    navigate({ q: value || undefined, title: undefined });
   }
-  // "Search these results" from the omnibox: narrow the grid to titles
-  // matching the typed words. It rides the same ?title= param as the
-  // "Title: “…”" chip, so every other filter, the sort, and the lens stay.
+  // "Search these results" from the omnibox: narrow the grid to films whose
+  // title, people, studios, language, or country match the typed words. It
+  // rides the ?q= param behind the "Search: “…”" chip, so every other
+  // filter, the sort, and the lens stay.
   function handleSearchWithin(query: string) {
-    handleTitleChange(query);
+    handleQueryChange(query);
   }
   function handleDirectorChange(value: string) {
     navigate({ director: value || undefined });
@@ -650,6 +676,7 @@ export function FilmsShell({
     onSortChange: handleSortChange,
     onOmniboxSelect: handleOmniboxSelect,
     onSearchWithin: handleSearchWithin,
+    suggestScope,
     onClearAll: clearAll,
   };
   const sidebarFilterContent = (
@@ -905,7 +932,7 @@ export function FilmsShell({
                 onRemoveWatchedYear={toggleWatchedYear}
                 onClearWatchedWindow={clearWatchedDate}
                 onClearWatch={() => navigate({ watch: undefined })}
-                onRemoveTitle={() => handleTitleChange("")}
+                onRemoveQuery={() => handleQueryChange("")}
                 onRemoveDirector={() => handleDirectorChange("")}
                 onRemoveEntityFacet={toggleEntityFacet}
                 onResetSort={resetSort}
@@ -980,6 +1007,7 @@ function FilterContent({
   onSortChange,
   onOmniboxSelect,
   onSearchWithin,
+  suggestScope,
   onClearAll,
   showClearAll = true,
   collapsibleSecondary,
@@ -1000,8 +1028,11 @@ function FilterContent({
   onSortChange: (v: FilmSort) => void;
   /** Route an omnibox suggestion (title jump / director query / facet add). */
   onOmniboxSelect: (s: Suggestion) => void;
-  /** Narrow the grid to titles matching the omnibox query (?title=). */
+  /** Narrow the grid to films matching the omnibox query on any field (?q=). */
   onSearchWithin: (query: string) => void;
+  /** The current grid, encoded for the omnibox's suggestion request (see
+   *  suggestScopeParams), so it only suggests what is on screen. */
+  suggestScope: string;
   onClearAll: () => void;
   /** Hide the inline "Clear all" button. The desktop sidebar sets
    *  this `false` because the active-filter chip rail above the
@@ -1033,6 +1064,7 @@ function FilterContent({
         ariaLabel="Search films by title, actor, director, writer, or studio"
         onSelect={onOmniboxSelect}
         onSearchWithin={onSearchWithin}
+        scope={suggestScope}
       />
 
       {/* Sort lives near the top of the rail so the most common control
@@ -1244,7 +1276,7 @@ function ActiveFilterChips({
   onRemoveWatchedYear,
   onClearWatchedWindow,
   onClearWatch,
-  onRemoveTitle,
+  onRemoveQuery,
   onRemoveDirector,
   onRemoveEntityFacet,
   onResetSort,
@@ -1263,7 +1295,8 @@ function ActiveFilterChips({
   onClearWatchedWindow: () => void;
   /** Drop the first-watches-only / rewatches-only filter (?watch=). */
   onClearWatch: () => void;
-  onRemoveTitle: () => void;
+  /** Drop the free-text search (?q=). */
+  onRemoveQuery: () => void;
   onRemoveDirector: () => void;
   onRemoveEntityFacet: (param: string, key: string, slug: string) => void;
   onResetSort: () => void;
@@ -1316,7 +1349,7 @@ function ActiveFilterChips({
     (routeFacetChip ? 1 : 0) +
     (filters.watchedWindow !== undefined ? 1 : 0) +
     (filters.watch !== undefined ? 1 : 0) +
-    (filters.titleQuery ? 1 : 0) +
+    (filters.searchQuery ? 1 : 0) +
     (filters.directorQuery ? 1 : 0) +
     (sortIsDefault ? 0 : 1);
 
@@ -1336,11 +1369,11 @@ function ActiveFilterChips({
         gap: 8,
       }}
     >
-      {filters.titleQuery ? (
+      {filters.searchQuery ? (
         <DismissableChip
-          label={`Title: “${filters.titleQuery}”`}
-          ariaLabel={`Clear title search for ${filters.titleQuery}`}
-          onDismiss={onRemoveTitle}
+          label={`Search: “${filters.searchQuery}”`}
+          ariaLabel={`Clear search for ${filters.searchQuery}`}
+          onDismiss={onRemoveQuery}
         />
       ) : null}
       {filters.directorQuery ? (
@@ -1516,7 +1549,8 @@ function pickFilterDimension(keys: string[]): string | null {
   if (keys.includes("runtime")) return "runtime";
   if (keys.includes("watchedYear") || keys.includes("watchedWindow"))
     return "watched";
-  if (keys.includes("title") || keys.includes("director")) return "search";
+  if (keys.includes("q") || keys.includes("title") || keys.includes("director"))
+    return "search";
   if (keys.includes("sort")) return "sort";
   // Wave B entity facets — report the param name as the dimension so the
   // dashboard can see which entity facets earn their UI.
@@ -1543,7 +1577,7 @@ function countActiveFilters(filters: FilmFilters): number {
   if (filters.genres && filters.genres.length > 0) n++;
   if (filters.runtimeBuckets && filters.runtimeBuckets.length > 0) n++;
   if (filters.watch !== undefined) n++;
-  if (filters.titleQuery) n++;
+  if (filters.searchQuery) n++;
   if (filters.directorQuery) n++;
   // releaseYearMin / releaseYearMax intentionally NOT counted here
   // — they're parsed from the URL and respected by applyFilters,

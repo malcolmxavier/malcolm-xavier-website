@@ -215,9 +215,9 @@ describe("parseFilmSort", () => {
 // without importing the server-only helper here).
 
 describe("parseFilmFilters — search queries (title + director)", () => {
-  it("sets titleQuery / directorQuery when length >= 2, trimmed", () => {
+  it("sets searchQuery / directorQuery when length >= 2, trimmed", () => {
     expect(parseFilmFilters({ title: "park" })).toMatchObject({
-      titleQuery: "park",
+      searchQuery: "park",
     });
     expect(parseFilmFilters({ director: "  gerwig  " })).toMatchObject({
       directorQuery: "gerwig",
@@ -234,7 +234,7 @@ describe("parseFilmFilters — search queries (title + director)", () => {
     expect(
       parseFilmFilters({ title: "black", director: "gerwig", rating: "5" }),
     ).toMatchObject({
-      titleQuery: "black",
+      searchQuery: "black",
       directorQuery: "gerwig",
       ratings: [5],
     });
@@ -251,7 +251,7 @@ describe("applyFilters — search matchIds", () => {
   it("keeps only films whose id is in the match set", () => {
     const out = applyFilters(
       films,
-      { titleQuery: "x" },
+      { searchQuery: "x" },
       undefined,
       new Set(["b"]),
     );
@@ -276,7 +276,7 @@ describe("applyFilters — search matchIds", () => {
     // Match set allows both; the genre filter narrows to Horror → only h.
     const out = applyFilters(
       [horror, drama],
-      { genres: ["Horror"], titleQuery: "x" },
+      { genres: ["Horror"], searchQuery: "x" },
       undefined,
       new Set(["h", "d"]),
     );
@@ -285,7 +285,7 @@ describe("applyFilters — search matchIds", () => {
 
   it("drops everything when the match set is empty", () => {
     expect(
-      applyFilters(films, { titleQuery: "zzz" }, undefined, new Set()),
+      applyFilters(films, { searchQuery: "zzz" }, undefined, new Set()),
     ).toHaveLength(0);
   });
 });

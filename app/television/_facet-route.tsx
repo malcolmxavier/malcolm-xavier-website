@@ -30,7 +30,7 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { SITE_URL } from "@/lib/site-config";
 import { getWatchingExclusions, getShowLists } from "@/lib/feeds/serializd";
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
-import { hybridMatchIds } from "@/lib/feeds/fuzzy-search";
+import { showSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyCompletedCardFilters,
   applyShowFilters,
@@ -78,6 +78,7 @@ const TV_FILTER_PARAMS = [
   "type",
   "watchedYear",
   "watchedWindow",
+  "q",
   "title",
   "premiereYearMin",
   "premiereYearMax",
@@ -364,13 +365,11 @@ export async function TvFacetPage(
       s.inProgressSeasonNumbers.length > 0,
   ).length;
 
-  // Title search (?title=) composes with the pinned facet.
-  const matchIds = hybridMatchIds(
-    shows,
-    filters.titleQuery,
-    ["name"],
-    (s) => s.id,
-  );
+  // Search (?q=) — match SHOW ids server-side against every searchable
+  // field (over the unique shows, so no duplicate-name skew), then drop
+  // the non-matching cards. null when no/short query. Composes with every
+  // other filter, including a route's pinned facet.
+  const matchIds = showSearchMatchIds(shows, filters);
   const applied = applyCompletedCardFilters(allCards, filters, sort, matchIds);
   const {
     current: pageCards,

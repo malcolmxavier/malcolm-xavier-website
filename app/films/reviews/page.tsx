@@ -33,7 +33,7 @@ import { ClusterRail } from "@/components/chrome/ClusterRail";
 import { SITE_URL } from "@/lib/site-config";
 import { getFilms, getFilmLists } from "@/lib/feeds/letterboxd";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
-import { hybridMatchIds, combineMatchSets } from "@/lib/feeds/fuzzy-search";
+import { filmSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyFilters,
   asString,
@@ -105,7 +105,7 @@ function activeFilmDims(filters: FilmFilters): ActiveDim[] {
   if (filters.runtimeBuckets?.length) dims.push({ kind: "other" });
   if (filters.watchedYears?.length) dims.push({ kind: "other" });
   if (filters.watchedWindow !== undefined) dims.push({ kind: "other" });
-  if (filters.titleQuery) dims.push({ kind: "other" });
+  if (filters.searchQuery) dims.push({ kind: "other" });
   if (filters.directorQuery) dims.push({ kind: "other" });
   if (
     filters.releaseYearMin !== undefined ||
@@ -315,23 +315,10 @@ export default async function FilmsPage({
     (a, b) => b - a,
   );
 
-  // Search (?title= / ?director=) — match film ids per field server-side
-  // (hybrid substring→fuzzy; Fuse stays off the client bundle), then
-  // intersect (Title AND Director) and let applyFilters drop the rest.
-  // null when neither query is active → no search filter.
-  const titleMatch = hybridMatchIds(
-    films,
-    filters.titleQuery,
-    ["title"],
-    (f) => f.id,
-  );
-  const directorMatch = hybridMatchIds(
-    films,
-    filters.directorQuery,
-    ["tmdb.director"],
-    (f) => f.id,
-  );
-  const matchIds = combineMatchSets(titleMatch, directorMatch);
+  // Search (?q= / ?director=) — match film ids server-side: the free-text
+  // query against every searchable field, the director query against the
+  // director, AND-combined. null when neither query is active.
+  const matchIds = filmSearchMatchIds(films, filters);
   const applied = applyFilters(films, filters, sort, matchIds);
   const {
     current: pageFilms,

@@ -19,10 +19,16 @@
 //
 // Search within results: when the shell passes `onSearchWithin`, the list
 // opens with one extra option ahead of the suggestions—"Search these
-// results for “dune”"—which narrows the grid to matching titles instead
-// of jumping to one review. Pressing Enter with nothing highlighted does
-// the same thing, so typing a word and hitting Enter just works. The popup lives in the normal DOM flow
-// (no portal) so the mobile drawer's focus-trap covers it.
+// results for “dune”"—which narrows the grid to everything matching the
+// words (titles, people, studios, and the rest the suggestions cover)
+// instead of jumping to one review. Pressing Enter with nothing
+// highlighted does the same thing, so typing a word and hitting Enter
+// just works. The popup lives in the normal DOM flow (no portal) so the
+// mobile drawer's focus-trap covers it.
+//
+// Scoped suggestions: when the shell passes `scope` (the grid on screen,
+// encoded by suggest-scope.ts), the endpoint only suggests titles and
+// facet values present in that grid, so picking one never empties it.
 // ─────────────────────────────────────────────────────────────────
 
 "use client";
@@ -57,8 +63,12 @@ export type SearchOmniboxProps = {
   onSelect: (s: Suggestion) => void;
   /** Optional. When set, the list leads with a "Search these results for
    *  “…”" option (and a bare Enter picks it). The shell writes the query
-   *  to the ?title= param, keeping every other filter in place. */
+   *  to the ?q= param, keeping every other filter in place. */
   onSearchWithin?: (query: string) => void;
+  /** Optional extra query params for the suggestion request describing the
+   *  grid on screen ("scope=…&pin=…", from suggestScopeParams). Empty or
+   *  absent means suggest from the whole catalog. */
+  scope?: string;
 };
 
 export function SearchOmnibox({
@@ -68,6 +78,7 @@ export function SearchOmnibox({
   ariaLabel,
   onSelect,
   onSearchWithin,
+  scope = "",
 }: SearchOmniboxProps) {
   const [query, setQuery] = useState("");
   const [fetched, setFetched] = useState<Suggestion[]>([]);
@@ -94,7 +105,11 @@ export function SearchOmnibox({
   // cannot get stuck, because both sides are read fresh every render.
   const searchable = query.trim().length >= MIN_QUERY_LENGTH;
   const results = searchable ? fetched : [];
-  const loading = searchable && fetchedFor !== query.trim();
+  // A request is keyed on the query AND the grid it was scoped to, so a
+  // filter change with the same words in the box reads as "loading"
+  // rather than showing suggestions drawn from the previous grid.
+  const requestKey = (q: string) => `${q}\u0000${scope}`;
+  const loading = searchable && fetchedFor !== requestKey(query.trim());
 
   // The "Search these results" row occupies option slot 0 when it is
   // shown, so every suggestion's position in the keyboard order is its
@@ -124,25 +139,27 @@ export function SearchOmnibox({
       abort.current?.abort();
       const ctrl = new AbortController();
       abort.current = ctrl;
-      fetch(`${endpoint}?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
+      const key = `${q}\u0000${scope}`;
+      const url = `${endpoint}?q=${encodeURIComponent(q)}${scope ? `&${scope}` : ""}`;
+      fetch(url, { signal: ctrl.signal })
         .then((r) => r.json())
         .then((data: { results: Suggestion[] }) => {
           setFetched(data.results ?? []);
           setActive(-1);
-          setFetchedFor(q);
+          setFetchedFor(key);
         })
         .catch((e) => {
           // Stamping the query on a real failure is what stops `loading`
           // hanging forever: the results are empty and they are empty FOR
           // this query, which is a finished state. An abort is skipped
           // because a newer keystroke already owns the next request.
-          if (e?.name !== "AbortError") setFetchedFor(q);
+          if (e?.name !== "AbortError") setFetchedFor(key);
         });
     }, DEBOUNCE_MS);
     return () => {
       if (debounce.current) clearTimeout(debounce.current);
     };
-  }, [query, endpoint]);
+  }, [query, endpoint, scope]);
 
   // Close on outside click (the popup is in-flow, so a click elsewhere
   // should dismiss it).
@@ -179,7 +196,7 @@ export function SearchOmnibox({
     reset();
   }
 
-  // Narrow the grid to titles matching what was typed.
+  // Narrow the grid to everything matching what was typed.
   function searchWithin() {
     const q = query.trim();
     if (!onSearchWithin || q.length < MIN_QUERY_LENGTH) return;

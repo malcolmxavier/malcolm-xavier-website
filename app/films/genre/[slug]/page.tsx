@@ -39,7 +39,7 @@ import { ELSEWHERE } from "@/lib/elsewhere";
 import { SITE_URL } from "@/lib/site-config";
 import { getFilms } from "@/lib/feeds/letterboxd";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
-import { hybridMatchIds, combineMatchSets } from "@/lib/feeds/fuzzy-search";
+import { filmSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyFilters,
   asString,
@@ -119,7 +119,7 @@ export async function generateMetadata({
     Boolean(filters.runtimeBuckets && filters.runtimeBuckets.length > 0) ||
     Boolean(filters.watchedYears && filters.watchedYears.length > 0) ||
     filters.watchedWindow !== undefined ||
-    Boolean(filters.titleQuery) ||
+    Boolean(filters.searchQuery) ||
     Boolean(filters.directorQuery) ||
     filters.releaseYearMin !== undefined ||
     filters.releaseYearMax !== undefined;
@@ -209,22 +209,9 @@ export default async function FilmGenrePage({
     (a, b) => b - a,
   );
 
-  // Search (?title= / ?director=) composes with the pinned genre —
-  // match per field (hybrid), intersect, then applyFilters drops the
-  // rest.
-  const titleMatch = hybridMatchIds(
-    films,
-    filters.titleQuery,
-    ["title"],
-    (f) => f.id,
-  );
-  const directorMatch = hybridMatchIds(
-    films,
-    filters.directorQuery,
-    ["tmdb.director"],
-    (f) => f.id,
-  );
-  const matchIds = combineMatchSets(titleMatch, directorMatch);
+  // Search (?q= / ?director=) composes with the pinned genre—match ids
+  // server-side, then applyFilters drops the rest.
+  const matchIds = filmSearchMatchIds(films, filters);
   const applied = applyFilters(films, filters, sort, matchIds);
 
   // The lede's count. With no watched-date filter it's the lifetime genre

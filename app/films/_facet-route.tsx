@@ -33,7 +33,7 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { ELSEWHERE } from "@/lib/elsewhere";
 import { SITE_URL } from "@/lib/site-config";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
-import { hybridMatchIds, combineMatchSets } from "@/lib/feeds/fuzzy-search";
+import { filmSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyFilters,
   asString,
@@ -83,6 +83,7 @@ const FILM_FILTER_PARAMS = [
   "runtime",
   "watchedYear",
   "watchedWindow",
+  "q",
   "title",
   "director",
   "releaseYearMin",
@@ -354,20 +355,8 @@ export async function FilmFacetPage(
     (a, b) => b - a,
   );
 
-  // Search (?title= / ?director=) composes with the pinned facet.
-  const titleMatch = hybridMatchIds(
-    films,
-    filters.titleQuery,
-    ["title"],
-    (f) => f.id,
-  );
-  const directorMatch = hybridMatchIds(
-    films,
-    filters.directorQuery,
-    ["tmdb.director"],
-    (f) => f.id,
-  );
-  const matchIds = combineMatchSets(titleMatch, directorMatch);
+  // Search (?q= / ?director=) composes with the pinned facet.
+  const matchIds = filmSearchMatchIds(films, filters);
   const applied = applyFilters(films, filters, sort, matchIds);
   const {
     current: pageFilms,
@@ -504,6 +493,10 @@ export async function FilmFacetPage(
                 ? { facetLabel: "Director", name }
                 : undefined
             }
+            // A param-less pin (director) can't ride the query string to
+            // the omnibox's suggestion request, so it is sent as its own
+            // pin and suggestions stay inside this director's films.
+            suggestPin={param ? undefined : { key: pinKey, value: slug }}
             originHref={buildOriginHref(`/films/${basePath}/${slug}`, sp)}
           />
         </Section>

@@ -472,8 +472,10 @@ export type FilmFilters = {
   releaseYearMax?: number;
   /** Empty/undefined = no filter. Otherwise: keep film if film's genres intersect this set. */
   genres?: string[];
-  /** Title search (?title=), length ≥ 2. */
-  titleQuery?: string;
+  /** Free-text search (?q=, or the legacy ?title=), length ≥ 2. Matches
+   *  a film whose title, director, cast, writers, studios, studio group,
+   *  language, or country matches (see catalog-search.ts). */
+  searchQuery?: string;
   /** Director search (?director=), length ≥ 2. Separate field from
    *  title so "everything by X" is its own lens. */
   directorQuery?: string;
@@ -1407,10 +1409,13 @@ export function parseFilmFilters(
     .filter((y) => Number.isInteger(y) && y > 0);
   const watchedWindowRaw = asString(params.watchedWindow);
 
-  // Title / director search (?title=, ?director=). Each active only at
+  // Free-text / director search (?q=, ?director=). Each active only at
   // length ≥ 2 so a single typed character is a no-op (no jarring
-  // filter, no premature noindex). Mirrors MIN_QUERY_LENGTH.
-  const titleQuery = asString(params.title)?.trim();
+  // filter, no premature noindex). Mirrors MIN_QUERY_LENGTH. ?title= is
+  // the param's old name, from when the search read titles only; it is
+  // still read so links written before the rename keep working, and ?q=
+  // wins when a URL carries both.
+  const searchQuery = (asString(params.q) || asString(params.title))?.trim();
   const directorQuery = asString(params.director)?.trim();
 
   // Wave B entity facets — CSV of entity slugs, each split into
@@ -1441,7 +1446,7 @@ export function parseFilmFilters(
   if (runtimeBuckets.length > 0) base.runtimeBuckets = runtimeBuckets;
   if (releaseYearMin !== undefined) base.releaseYearMin = releaseYearMin;
   if (releaseYearMax !== undefined) base.releaseYearMax = releaseYearMax;
-  if (titleQuery && titleQuery.length >= 2) base.titleQuery = titleQuery;
+  if (searchQuery && searchQuery.length >= 2) base.searchQuery = searchQuery;
   if (directorQuery && directorQuery.length >= 2) {
     base.directorQuery = directorQuery;
   }

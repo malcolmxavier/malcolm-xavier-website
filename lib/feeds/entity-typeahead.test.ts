@@ -38,16 +38,14 @@ describe("matchEntities", () => {
     expect(matchEntities(options, "xyz", 10)).toEqual([]);
   });
 
-  it("ranks prefix matches ahead of mere substring matches", () => {
+  it("matches at the start of a word, never mid-word", () => {
     const names = matchEntities(options, "g", 10).map(([n]) => n);
-    // The three prefix-"g" names come before the substring-only ones.
-    expect(names.slice(0, 3)).toEqual([
-      "Gaspar Noé",
-      "Gus Van Sant",
-      "Greta Gerwig",
-    ]);
-    // Substring-only names (Bong, Agnès) trail.
-    expect(names.slice(3)).toEqual(["Bong Joon-ho", "Agnès Varda"]);
+    // Only names with a word starting "g" come back, so a suggestion
+    // never offers a name the free-text search would not match.
+    expect(names).toEqual(["Gaspar Noé", "Gus Van Sant", "Greta Gerwig"]);
+    // Mid-word hits (the "g" in Bong and Agnès) are left out.
+    expect(names).not.toContain("Bong Joon-ho");
+    expect(names).not.toContain("Agnès Varda");
   });
 
   it("breaks prefix ties by count, then alphabetically", () => {

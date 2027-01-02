@@ -41,7 +41,7 @@ import {
   getShowLists,
 } from "@/lib/feeds/serializd";
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
-import { hybridMatchIds } from "@/lib/feeds/fuzzy-search";
+import { showSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyCompletedCardFilters,
   asString,
@@ -109,7 +109,7 @@ function activeTvDims(filters: ShowFilters): ActiveDim[] {
   if (filters.ratings?.length) dims.push({ kind: "other" });
   if (filters.watchedYears?.length) dims.push({ kind: "other" });
   if (filters.watchedWindow !== undefined) dims.push({ kind: "other" });
-  if (filters.titleQuery) dims.push({ kind: "other" });
+  if (filters.searchQuery) dims.push({ kind: "other" });
   if (
     filters.premiereYearMin !== undefined ||
     filters.premiereYearMax !== undefined
@@ -315,16 +315,11 @@ export default async function TelevisionPage({
       s.inProgressSeasonNumbers.length > 0,
   ).length;
 
-  // Title search (?title=) — match SHOW ids by name server-side (hybrid
-  // substring→fuzzy, over the unique shows so no duplicate-name skew),
-  // then drop non-matching cards. null when no/short query. TV has no
-  // director field, so title is the only search dimension.
-  const matchIds = hybridMatchIds(
-    shows,
-    filters.titleQuery,
-    ["name"],
-    (s) => s.id,
-  );
+  // Search (?q=) — match SHOW ids server-side against every searchable
+  // field (over the unique shows, so no duplicate-name skew), then drop
+  // the non-matching cards. null when no/short query. Composes with every
+  // other filter, including a route's pinned facet.
+  const matchIds = showSearchMatchIds(shows, filters);
   const applied = applyCompletedCardFilters(allCards, filters, sort, matchIds);
   const {
     current: pageCards,

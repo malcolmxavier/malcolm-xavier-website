@@ -20,11 +20,26 @@ import {
   getFilmsWithEnrichment,
   getShowsWithEnrichment,
 } from "./review-corpus";
-import { filmFacetDistributions } from "./letterboxd-utils";
 import {
+  applyFilters,
+  filmFacetDistributions,
+  parseFilmFilters,
+  type Film,
+  type FilmFilters,
+} from "./letterboxd-utils";
+import {
+  applyCompletedCardFilters,
+  buildCompletedCards,
   showFacetDistributions,
   deriveAvailableNetworks,
+  parseShowFilters,
+  type CompletedCard,
+  type Show,
+  type ShowFilters,
 } from "./serializd-utils";
+import { filmSearchMatchIds, showSearchMatchIds } from "./catalog-search";
+import { matchesAtWordStart } from "./fuzzy-search";
+import type { SuggestScope } from "@/components/filters/suggest-scope";
 import { slugifyEntity } from "./slug";
 import type { Suggestion } from "@/components/filters/omnibox-types";
 
@@ -50,7 +65,11 @@ export function matchEntities(
   needle: string,
   limit: number,
 ): [string, number][] {
-  const hits = options.filter(([name]) => norm(name).includes(needle));
+  // Word-start match, the same rule "Search these results" applies to
+  // names: "ed" finds Ed Harris and Edebiri, not Reed or Kennedy. Keeping
+  // the two rules identical means a name suggested here is always one the
+  // free-text search would also have found.
+  const hits = options.filter(([name]) => matchesAtWordStart(norm(name), needle));
   hits.sort((a, b) => {
     const ap = norm(a[0]).startsWith(needle) ? 0 : 1;
     const bp = norm(b[0]).startsWith(needle) ? 0 : 1;
@@ -107,11 +126,86 @@ const FILM_FACET_SEARCH: {
   },
 ];
 
-export function searchFilmSuggestions(query: string): Suggestion[] {
+// ─── Scoping suggestions to the grid on screen ──────────────────────
+// With a scope (the grid's own filters, plus a route's path pin), the
+// suggestions are drawn from the films or shows that grid contains,
+// using the same parse + filter + search code the grid route runs. So a
+// suggestion can never name something absent from the grid, and picking
+// one narrows it rather than emptying it. Without a scope the whole
+// catalog is searched, as before.
+
+/** FilmFilters keys a film route can pin from its path (genre route plus
+ *  the Wave B facet routes). Anything else in a `pin` is ignored. */
+export const FILM_SUGGEST_PIN_KEYS = [
+  "genres",
+  "directors",
+  "actors",
+  "writers",
+  "studios",
+  "languages",
+  "countries",
+  "decades",
+] as const;
+
+/** ShowFilters keys a TV route can pin from its path. */
+export const SHOW_SUGGEST_PIN_KEYS = [
+  "genres",
+  "creators",
+  "actors",
+  "networks",
+  "languages",
+  "countries",
+  "types",
+  "decades",
+] as const;
+
+/** The films in the scoped grid, or the whole catalog with no scope. */
+export function filmsInScope(films: Film[], scope: SuggestScope | null): Film[] {
+  if (!scope) return films;
+  const filters: FilmFilters = parseFilmFilters(scope.params);
+  if (scope.pin) {
+    (filters as Record<string, unknown>)[scope.pin.key] = [scope.pin.value];
+  }
+  return applyFilters(films, filters, undefined, filmSearchMatchIds(films, filters)).map(
+    (a) => a.film,
+  );
+}
+
+// Completed cards are rebuilt from the same module-cached show array on
+// every request, so cache them by that array's identity.
+const cardCache = new WeakMap<object, CompletedCard[]>();
+
+/** The shows with at least one card in the scoped grid, or the whole
+ *  catalog with no scope. */
+export function showsInScope(shows: Show[], scope: SuggestScope | null): Show[] {
+  if (!scope) return shows;
+  const filters: ShowFilters = parseShowFilters(scope.params);
+  if (scope.pin) {
+    (filters as Record<string, unknown>)[scope.pin.key] = [scope.pin.value];
+  }
+  let cards = cardCache.get(shows);
+  if (!cards) {
+    cards = buildCompletedCards(shows);
+    cardCache.set(shows, cards);
+  }
+  const kept = applyCompletedCardFilters(
+    cards,
+    filters,
+    undefined,
+    showSearchMatchIds(shows, filters),
+  );
+  // One show can surface as several cards (show + seasons); suggest it once.
+  return [...new Map(kept.map((c) => [c.show.id, c.show])).values()];
+}
+
+export function searchFilmSuggestions(
+  query: string,
+  scope: SuggestScope | null = null,
+): Suggestion[] {
   const q = query.trim();
   if (q.length < MIN_QUERY_LENGTH) return [];
   const needle = norm(q);
-  const { films } = getFilmsWithEnrichment();
+  const films = filmsInScope(getFilmsWithEnrichment().films, scope);
 
   // Titles → detail-page jumps. Prefix matches first, then alphabetical.
   const titles: Suggestion[] = films
@@ -180,11 +274,14 @@ const SHOW_FACET_SEARCH: {
   },
 ];
 
-export function searchShowSuggestions(query: string): Suggestion[] {
+export function searchShowSuggestions(
+  query: string,
+  scope: SuggestScope | null = null,
+): Suggestion[] {
   const q = query.trim();
   if (q.length < MIN_QUERY_LENGTH) return [];
   const needle = norm(q);
-  const { shows } = getShowsWithEnrichment();
+  const shows = showsInScope(getShowsWithEnrichment().shows, scope);
 
   const titles: Suggestion[] = shows
     .filter((s) => norm(s.name).includes(needle))

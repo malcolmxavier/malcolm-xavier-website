@@ -18,7 +18,7 @@
 //   • /films/collections/<slug>      → WS7 collection, walked in release
 //                                       order (matches the leaf page)
 //
-// Like TV, the fuzzy ?title=/?director= search is NOT replayed (those
+// Like TV, the ?q= / ?director= search is NOT replayed (those
 // states are noindex + rare, and the Fuse matcher is server-only); the
 // neighbour set uses the non-search filters, which is graceful and
 // consistent with the TV behaviour.

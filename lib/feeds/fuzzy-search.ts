@@ -133,3 +133,107 @@ export function combineMatchSets(
   for (const id of a) if (b.has(id)) out.add(id);
   return out;
 }
+
+// ─────────────────────────────────────────────────────────────────
+// Catalog search — the "Search these results" free-text query (?q=).
+//
+// One query, many fields: a film or show matches when ANY of its
+// searchable fields matches (OR across fields), unlike the per-field
+// AND of combineMatchSets above. The fields are exactly the ones the
+// omnibox suggests on that section, so typing a name and pressing Enter
+// finds the same things picking a suggestion would.
+//
+// Two kinds of field, two match rules, because they fail differently:
+//   • The TITLE keeps the title filter's rule: accent- and case-
+//     insensitive substring ("dune" finds "Dune: Part Two").
+//   • NAMES (people, studios, networks, languages, countries) must match
+//     at the START OF A WORD. A cast list is dozens of names long, so a
+//     plain substring would let "the" hit "Matthew" and "Catherine" and
+//     return nearly every film; anchoring to a word start keeps "zendaya"
+//     and "a24" exact while "the" only reaches a name that starts a word
+//     with it.
+// The fuzzy fallback (typo tolerance) still runs only when nothing in the
+// whole catalog matched exactly—the same posture as hybridMatchIds—and it
+// reads TITLES ONLY. Fuzzy matching scores a hit anywhere inside a string,
+// so over names it would undo the word-start rule the moment the exact
+// pass came up empty ("thew" would find Matthew again). A misspelled name
+// finds nothing; the omnibox's suggestions are the way to a name.
+// ─────────────────────────────────────────────────────────────────
+
+/** What the free-text search reads off one film or show. */
+export type SearchRecord = { id: string; title: string; names: string[] };
+
+/** True when `needle` appears in `hay` starting at a word boundary. Both
+ *  sides are already normalized (lowercase, accents stripped). */
+export function matchesAtWordStart(hay: string, needle: string): boolean {
+  let from = 0;
+  for (;;) {
+    const at = hay.indexOf(needle, from);
+    if (at === -1) return false;
+    if (at === 0 || !/[a-z0-9]/.test(hay[at - 1])) return true;
+    from = at + 1;
+  }
+}
+
+// Search records, built once per corpus array (the corpus is module-
+// cached, so this is effectively once per server process). A WeakMap so a
+// per-request array (a test fixture) is collected.
+const recordCache = new WeakMap<object, SearchRecord[]>();
+
+/** Normalized copy of a record, for the substring pass. */
+type NormRecord = { id: string; title: string; names: string[] };
+const normCache = new WeakMap<object, NormRecord[]>();
+
+/**
+ * The set of ids whose title or any name matches `query`, or `null` when
+ * the query is absent or too short (no search active). Title is a
+ * substring match, names a word-start match; a fuzzy title match only if
+ * neither found anything anywhere in the corpus.
+ *
+ * @param items     the corpus (its identity keys the caches)
+ * @param query     the raw query (trimmed and length-gated here)
+ * @param toRecord  reads an item's id, title, and searchable names
+ */
+export function catalogMatchIds<T>(
+  items: T[],
+  query: string | undefined,
+  toRecord: (item: T) => SearchRecord,
+): Set<string> | null {
+  const trimmed = query?.trim();
+  if (!trimmed || trimmed.length < MIN_QUERY_LENGTH) return null;
+
+  let records = recordCache.get(items as object);
+  if (!records) {
+    records = items.map(toRecord);
+    recordCache.set(items as object, records);
+  }
+  let normed = normCache.get(records);
+  if (!normed) {
+    normed = records.map((r) => ({
+      id: r.id,
+      title: normalize(r.title),
+      names: r.names.map(normalize),
+    }));
+    normCache.set(records, normed);
+  }
+
+  // ── Exact pass (primary) ──────────────────────────────────
+  const needle = normalize(trimmed);
+  const ids = new Set<string>();
+  for (const r of normed) {
+    if (
+      r.title.includes(needle) ||
+      r.names.some((n) => matchesAtWordStart(n, needle))
+    ) {
+      ids.add(r.id);
+    }
+  }
+  if (ids.size > 0) return ids;
+
+  // ── Fuzzy title fallback (only when the exact pass found nothing) ─
+  const fuzzy = new Set<string>();
+  for (const result of getFuse(records, ["title"]).search(trimmed)) {
+    fuzzy.add(result.item.id);
+  }
+  return fuzzy;
+}

@@ -34,7 +34,7 @@ import {
 import { getShowsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { buildOriginHref } from "@/lib/feeds/origin-href";
 import { watchedRangePhrase } from "@/lib/feeds/watched-range";
-import { hybridMatchIds } from "@/lib/feeds/fuzzy-search";
+import { showSearchMatchIds } from "@/lib/feeds/catalog-search";
 import {
   applyCompletedCardFilters,
   applyShowFilters,
@@ -108,7 +108,7 @@ export async function generateMetadata({
     Boolean(filters.types && filters.types.length > 0) ||
     Boolean(filters.watchedYears && filters.watchedYears.length > 0) ||
     filters.watchedWindow !== undefined ||
-    Boolean(filters.titleQuery) ||
+    Boolean(filters.searchQuery) ||
     filters.premiereYearMin !== undefined ||
     filters.premiereYearMax !== undefined ||
     filters.cardKind !== undefined;
@@ -209,14 +209,11 @@ export default async function TvGenrePage({
       s.inProgressSeasonNumbers.length > 0,
   ).length;
 
-  // Title search (?title=) composes with the pinned genre — match SHOW
-  // ids by name (hybrid), then drop non-matching cards.
-  const matchIds = hybridMatchIds(
-    shows,
-    filters.titleQuery,
-    ["name"],
-    (s) => s.id,
-  );
+  // Search (?q=) — match SHOW ids server-side against every searchable
+  // field (over the unique shows, so no duplicate-name skew), then drop
+  // the non-matching cards. null when no/short query. Composes with every
+  // other filter, including a route's pinned facet.
+  const matchIds = showSearchMatchIds(shows, filters);
   const applied = applyCompletedCardFilters(allCards, filters, sort, matchIds);
   const {
     current: pageCards,
