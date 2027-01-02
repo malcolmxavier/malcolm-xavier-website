@@ -1,17 +1,17 @@
 {
-  "capturedAt": "2027-01-01T07:31:24.108Z",
+  "capturedAt": "2027-01-02T05:31:22.400Z",
   "summary": {
     "totalShows": 183,
     "totalShowReviews": 49,
     "totalSeasonReviews": 298,
-    "totalEpisodeReviews": 1350,
+    "totalEpisodeReviews": 1352,
     "ratingDistribution": {
       "1": 4,
       "2": 52,
       "3": 467,
       "4": 328,
       "5": 25,
-      "3.5": 515,
+      "3.5": 517,
       "4.5": 96,
       "2.5": 157,
       "1.5": 13,
@@ -46,19 +46,19 @@
         "3": 395,
         "4": 268,
         "5": 15,
-        "3.5": 427,
+        "3.5": 429,
         "4.5": 80,
         "2.5": 129,
         "1.5": 7
       }
     },
     "genreDistribution": {
-      "Crime": 36,
-      "Drama": 113,
-      "Mystery": 40,
-      "Reality": 33,
-      "Sci-Fi & Fantasy": 29,
       "Animation": 6,
+      "Drama": 113,
+      "Sci-Fi & Fantasy": 29,
+      "Mystery": 40,
+      "Crime": 36,
+      "Reality": 33,
       "Comedy": 59,
       "Talk": 1,
       "Documentary": 15,
@@ -79,6 +79,341 @@
     "totalWatchedOnlyShows": 186
   },
   "shows": [
+    {
+      "id": "tmdb-tv-326247",
+      "serializdShowId": 326247,
+      "slug": "fool-night-2026",
+      "name": "Fool Night",
+      "premiereYear": 2026,
+      "premiereDate": "2026-11-26",
+      "serializdUrl": "https://serializd.com/show/326247",
+      "tmdb": {
+        "id": 326247,
+        "name": "Fool Night",
+        "posterPath": "/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+        "genres": [
+          "Animation",
+          "Drama",
+          "Sci-Fi & Fantasy",
+          "Mystery"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 12
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+      "seasons": [
+        {
+          "serializdId": 524075,
+          "showId": 326247,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
+          "episodeCount": 12
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103750531,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The tendrils are messing with me.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2027-01-01T12:00:00Z",
+          "reviewDate": "2027-01-02T05:28:49Z",
+          "seasonId": 524075,
+          "episodeNumber": 3,
+          "episodeName": "Liriope",
+          "tags": []
+        },
+        {
+          "id": 103308097,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:55:00Z",
+          "seasonId": 524075,
+          "episodeNumber": 2,
+          "episodeName": "Sapphire Berry",
+          "tags": []
+        },
+        {
+          "id": 103308070,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:54:46Z",
+          "seasonId": 524075,
+          "episodeNumber": 1,
+          "episodeName": "Red Spider Lily",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026,
+        2027
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-02T05:28:49Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    {
+      "id": "tmdb-tv-117488",
+      "serializdShowId": 117488,
+      "slug": "yellowjackets-2021",
+      "name": "Yellowjackets",
+      "premiereYear": 2021,
+      "premiereDate": "2021-11-14",
+      "serializdUrl": "https://serializd.com/show/117488",
+      "tmdb": {
+        "id": 117488,
+        "name": "Yellowjackets",
+        "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
+        "genres": [
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Showtime",
+          "Paramount+ with Showtime"
+        ],
+        "numberOfSeasons": 4,
+        "numberOfEpisodes": 39
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+      "seasons": [
+        {
+          "serializdId": 349382,
+          "showId": 117488,
+          "seasonNumber": 0,
+          "name": "Specials",
+          "posterPath": "/bDUEqyVi2xaSBf1CY8l6u3O3kVP.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 178264,
+          "showId": 117488,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 304399,
+          "showId": 117488,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 429246,
+          "showId": 117488,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 469273,
+          "showId": 117488,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+          "episodeCount": 10
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103750394,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "That guy really freaks me out. RIP Geraldine.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2027-01-01T12:00:00Z",
+          "reviewDate": "2027-01-02T05:27:26Z",
+          "seasonId": 469273,
+          "episodeNumber": 7,
+          "episodeName": "Oops! All Berries",
+          "tags": []
+        },
+        {
+          "id": 103307701,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:51:02Z",
+          "seasonId": 469273,
+          "episodeNumber": 6,
+          "episodeName": "Other Ty",
+          "tags": []
+        },
+        {
+          "id": 103307670,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-26T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:37Z",
+          "seasonId": 469273,
+          "episodeNumber": 5,
+          "episodeName": "Feed on the Weak",
+          "tags": []
+        },
+        {
+          "id": 103307614,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Okay, I was laughing.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:00Z",
+          "seasonId": 469273,
+          "episodeNumber": 4,
+          "episodeName": "Burnout",
+          "tags": []
+        },
+        {
+          "id": 103307556,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:22Z",
+          "seasonId": 469273,
+          "episodeNumber": 3,
+          "episodeName": "She's Made of Iron, Sir",
+          "tags": []
+        },
+        {
+          "id": 103307550,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:15Z",
+          "seasonId": 469273,
+          "episodeNumber": 2,
+          "episodeName": "Human Interest",
+          "tags": []
+        },
+        {
+          "id": 103307509,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:48:44Z",
+          "seasonId": 469273,
+          "episodeNumber": 1,
+          "episodeName": "Hivemind",
+          "tags": []
+        },
+        {
+          "id": 31635802,
+          "level": "season",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-04-12T22:30:00Z",
+          "reviewDate": "2025-04-15T22:30:52Z",
+          "seasonId": 429246,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2025,
+        2026,
+        2027
+      ],
+      "reviewedSeasonNumbers": [
+        3
+      ],
+      "inProgressSeasonNumbers": [
+        4
+      ],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-02T05:27:26Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     {
       "id": "tmdb-tv-292741",
       "serializdShowId": 292741,
@@ -1460,307 +1795,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2026-12-30T05:29:29Z",
       "primaryRating": 3,
-      "liked": false
-    },
-    {
-      "id": "tmdb-tv-326247",
-      "serializdShowId": 326247,
-      "slug": "fool-night-2026",
-      "name": "Fool Night",
-      "premiereYear": 2026,
-      "premiereDate": "2026-11-26",
-      "serializdUrl": "https://serializd.com/show/326247",
-      "tmdb": {
-        "id": 326247,
-        "name": "Fool Night",
-        "posterPath": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
-        "genres": [
-          "Animation",
-          "Drama",
-          "Sci-Fi & Fantasy",
-          "Mystery"
-        ],
-        "type": "Miniseries",
-        "status": "Ended",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 1,
-        "numberOfEpisodes": 12
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-      "seasons": [
-        {
-          "serializdId": 524075,
-          "showId": 326247,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
-          "episodeCount": 12
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103308097,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:55:00Z",
-          "seasonId": 524075,
-          "episodeNumber": 2,
-          "episodeName": "Sapphire Berry",
-          "tags": []
-        },
-        {
-          "id": 103308070,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-23T12:00:00Z",
-          "reviewDate": "2026-12-30T02:54:46Z",
-          "seasonId": 524075,
-          "episodeNumber": 1,
-          "episodeName": "Red Spider Lily",
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        3.5,
-        4
-      ],
-      "watchedYearSet": [
-        2026
-      ],
-      "reviewedSeasonNumbers": [],
-      "inProgressSeasonNumbers": [
-        1
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-12-30T02:55:00Z",
-      "primaryRating": 4,
-      "liked": false
-    },
-    {
-      "id": "tmdb-tv-117488",
-      "serializdShowId": 117488,
-      "slug": "yellowjackets-2021",
-      "name": "Yellowjackets",
-      "premiereYear": 2021,
-      "premiereDate": "2021-11-14",
-      "serializdUrl": "https://serializd.com/show/117488",
-      "tmdb": {
-        "id": 117488,
-        "name": "Yellowjackets",
-        "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
-        "genres": [
-          "Drama",
-          "Mystery"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Showtime",
-          "Paramount+ with Showtime"
-        ],
-        "numberOfSeasons": 4,
-        "numberOfEpisodes": 39
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-      "seasons": [
-        {
-          "serializdId": 349382,
-          "showId": 117488,
-          "seasonNumber": 0,
-          "name": "Specials",
-          "posterPath": "/bDUEqyVi2xaSBf1CY8l6u3O3kVP.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 178264,
-          "showId": 117488,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 304399,
-          "showId": 117488,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
-          "episodeCount": 9
-        },
-        {
-          "serializdId": 429246,
-          "showId": 117488,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 469273,
-          "showId": 117488,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-          "episodeCount": 10
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103307701,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:51:02Z",
-          "seasonId": 469273,
-          "episodeNumber": 6,
-          "episodeName": "Other Ty",
-          "tags": []
-        },
-        {
-          "id": 103307670,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-26T12:00:00Z",
-          "reviewDate": "2026-12-30T02:50:37Z",
-          "seasonId": 469273,
-          "episodeNumber": 5,
-          "episodeName": "Feed on the Weak",
-          "tags": []
-        },
-        {
-          "id": 103307614,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "Okay, I was laughing.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-25T12:00:00Z",
-          "reviewDate": "2026-12-30T02:50:00Z",
-          "seasonId": 469273,
-          "episodeNumber": 4,
-          "episodeName": "Burnout",
-          "tags": []
-        },
-        {
-          "id": 103307556,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-23T12:00:00Z",
-          "reviewDate": "2026-12-30T02:49:22Z",
-          "seasonId": 469273,
-          "episodeNumber": 3,
-          "episodeName": "She's Made of Iron, Sir",
-          "tags": []
-        },
-        {
-          "id": 103307550,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-22T12:00:00Z",
-          "reviewDate": "2026-12-30T02:49:15Z",
-          "seasonId": 469273,
-          "episodeNumber": 2,
-          "episodeName": "Human Interest",
-          "tags": []
-        },
-        {
-          "id": 103307509,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-22T12:00:00Z",
-          "reviewDate": "2026-12-30T02:48:44Z",
-          "seasonId": 469273,
-          "episodeNumber": 1,
-          "episodeName": "Hivemind",
-          "tags": []
-        },
-        {
-          "id": 31635802,
-          "level": "season",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-04-12T22:30:00Z",
-          "reviewDate": "2025-04-15T22:30:52Z",
-          "seasonId": 429246,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2,
-        3,
-        3.5,
-        4
-      ],
-      "watchedYearSet": [
-        2025,
-        2026
-      ],
-      "reviewedSeasonNumbers": [
-        3
-      ],
-      "inProgressSeasonNumbers": [
-        4
-      ],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-12-30T02:51:02Z",
-      "primaryRating": 3.5,
       "liked": false
     },
     {
@@ -3431,7 +3465,7 @@
           "seasonNumber": 24,
           "name": "Season 24",
           "posterPath": "/3UCjM1nppg4xh0ZQYCPJfch3z9R.jpg",
-          "episodeCount": 1
+          "episodeCount": 2
         }
       ],
       "reviews": [
@@ -9341,7 +9375,7 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
-          "episodeCount": 7
+          "episodeCount": 9
         }
       ],
       "reviews": [
@@ -11231,7 +11265,7 @@
           "seasonNumber": 6,
           "name": "Season 6",
           "posterPath": "/zk2aNVIHoapdWKOcaYp7PhX9SxD.jpg",
-          "episodeCount": 9
+          "episodeCount": 10
         }
       ],
       "reviews": [
@@ -40662,6 +40696,341 @@
     }
   ],
   "showById": {
+    "tmdb-tv-326247": {
+      "id": "tmdb-tv-326247",
+      "serializdShowId": 326247,
+      "slug": "fool-night-2026",
+      "name": "Fool Night",
+      "premiereYear": 2026,
+      "premiereDate": "2026-11-26",
+      "serializdUrl": "https://serializd.com/show/326247",
+      "tmdb": {
+        "id": 326247,
+        "name": "Fool Night",
+        "posterPath": "/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+        "genres": [
+          "Animation",
+          "Drama",
+          "Sci-Fi & Fantasy",
+          "Mystery"
+        ],
+        "type": "Miniseries",
+        "status": "Ended",
+        "networks": [
+          "Netflix"
+        ],
+        "numberOfSeasons": 1,
+        "numberOfEpisodes": 12
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/2taKpSovb80aZxK5xtDGUWbkoJH.jpg",
+      "seasons": [
+        {
+          "serializdId": 524075,
+          "showId": 326247,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
+          "episodeCount": 12
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103750531,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "The tendrils are messing with me.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2027-01-01T12:00:00Z",
+          "reviewDate": "2027-01-02T05:28:49Z",
+          "seasonId": 524075,
+          "episodeNumber": 3,
+          "episodeName": "Liriope",
+          "tags": []
+        },
+        {
+          "id": 103308097,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:55:00Z",
+          "seasonId": 524075,
+          "episodeNumber": 2,
+          "episodeName": "Sapphire Berry",
+          "tags": []
+        },
+        {
+          "id": 103308070,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:54:46Z",
+          "seasonId": 524075,
+          "episodeNumber": 1,
+          "episodeName": "Red Spider Lily",
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2026,
+        2027
+      ],
+      "reviewedSeasonNumbers": [],
+      "inProgressSeasonNumbers": [
+        1
+      ],
+      "watchedUnreviewedSeasonNumbers": [],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-02T05:28:49Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
+    "tmdb-tv-117488": {
+      "id": "tmdb-tv-117488",
+      "serializdShowId": 117488,
+      "slug": "yellowjackets-2021",
+      "name": "Yellowjackets",
+      "premiereYear": 2021,
+      "premiereDate": "2021-11-14",
+      "serializdUrl": "https://serializd.com/show/117488",
+      "tmdb": {
+        "id": 117488,
+        "name": "Yellowjackets",
+        "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
+        "genres": [
+          "Drama",
+          "Mystery"
+        ],
+        "type": "Scripted",
+        "status": "Returning Series",
+        "networks": [
+          "Showtime",
+          "Paramount+ with Showtime"
+        ],
+        "numberOfSeasons": 4,
+        "numberOfEpisodes": 39
+      },
+      "posterUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+      "seasons": [
+        {
+          "serializdId": 349382,
+          "showId": 117488,
+          "seasonNumber": 0,
+          "name": "Specials",
+          "posterPath": "/bDUEqyVi2xaSBf1CY8l6u3O3kVP.jpg",
+          "episodeCount": 12
+        },
+        {
+          "serializdId": 178264,
+          "showId": 117488,
+          "seasonNumber": 1,
+          "name": "Season 1",
+          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 304399,
+          "showId": 117488,
+          "seasonNumber": 2,
+          "name": "Season 2",
+          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
+          "episodeCount": 9
+        },
+        {
+          "serializdId": 429246,
+          "showId": 117488,
+          "seasonNumber": 3,
+          "name": "Season 3",
+          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
+          "episodeCount": 10
+        },
+        {
+          "serializdId": 469273,
+          "showId": 117488,
+          "seasonNumber": 4,
+          "name": "Season 4",
+          "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
+          "episodeCount": 10
+        }
+      ],
+      "reviews": [
+        {
+          "id": 103750394,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "That guy really freaks me out. RIP Geraldine.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2027-01-01T12:00:00Z",
+          "reviewDate": "2027-01-02T05:27:26Z",
+          "seasonId": 469273,
+          "episodeNumber": 7,
+          "episodeName": "Oops! All Berries",
+          "tags": []
+        },
+        {
+          "id": 103307701,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-27T12:00:00Z",
+          "reviewDate": "2026-12-30T02:51:02Z",
+          "seasonId": 469273,
+          "episodeNumber": 6,
+          "episodeName": "Other Ty",
+          "tags": []
+        },
+        {
+          "id": 103307670,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-26T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:37Z",
+          "seasonId": 469273,
+          "episodeNumber": 5,
+          "episodeName": "Feed on the Weak",
+          "tags": []
+        },
+        {
+          "id": 103307614,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "Okay, I was laughing.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-25T12:00:00Z",
+          "reviewDate": "2026-12-30T02:50:00Z",
+          "seasonId": 469273,
+          "episodeNumber": 4,
+          "episodeName": "Burnout",
+          "tags": []
+        },
+        {
+          "id": 103307556,
+          "level": "episode",
+          "rating": 4,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-23T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:22Z",
+          "seasonId": 469273,
+          "episodeNumber": 3,
+          "episodeName": "She's Made of Iron, Sir",
+          "tags": []
+        },
+        {
+          "id": 103307550,
+          "level": "episode",
+          "rating": 3.5,
+          "liked": false,
+          "reviewText": "",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:49:15Z",
+          "seasonId": 469273,
+          "episodeNumber": 2,
+          "episodeName": "Human Interest",
+          "tags": []
+        },
+        {
+          "id": 103307509,
+          "level": "episode",
+          "rating": 3,
+          "liked": false,
+          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2026-12-22T12:00:00Z",
+          "reviewDate": "2026-12-30T02:48:44Z",
+          "seasonId": 469273,
+          "episodeNumber": 1,
+          "episodeName": "Hivemind",
+          "tags": []
+        },
+        {
+          "id": 31635802,
+          "level": "season",
+          "rating": 2,
+          "liked": false,
+          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
+          "containsSpoiler": false,
+          "isRewatch": false,
+          "isLog": true,
+          "watchedDate": "2025-04-12T22:30:00Z",
+          "reviewDate": "2025-04-15T22:30:52Z",
+          "seasonId": 429246,
+          "episodeNumber": null,
+          "episodeName": null,
+          "tags": []
+        }
+      ],
+      "ratingSet": [
+        2,
+        3,
+        3.5,
+        4
+      ],
+      "watchedYearSet": [
+        2025,
+        2026,
+        2027
+      ],
+      "reviewedSeasonNumbers": [
+        3
+      ],
+      "inProgressSeasonNumbers": [
+        4
+      ],
+      "watchedUnreviewedSeasonNumbers": [
+        1,
+        2
+      ],
+      "hasShowReview": false,
+      "isMiniseries": false,
+      "latestActivityDate": "2027-01-02T05:27:26Z",
+      "primaryRating": 3.5,
+      "liked": false
+    },
     "tmdb-tv-292741": {
       "id": "tmdb-tv-292741",
       "serializdShowId": 292741,
@@ -42043,307 +42412,6 @@
       "isMiniseries": false,
       "latestActivityDate": "2026-12-30T05:29:29Z",
       "primaryRating": 3,
-      "liked": false
-    },
-    "tmdb-tv-326247": {
-      "id": "tmdb-tv-326247",
-      "serializdShowId": 326247,
-      "slug": "fool-night-2026",
-      "name": "Fool Night",
-      "premiereYear": 2026,
-      "premiereDate": "2026-11-26",
-      "serializdUrl": "https://serializd.com/show/326247",
-      "tmdb": {
-        "id": 326247,
-        "name": "Fool Night",
-        "posterPath": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-        "backdropPath": "/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
-        "genres": [
-          "Animation",
-          "Drama",
-          "Sci-Fi & Fantasy",
-          "Mystery"
-        ],
-        "type": "Miniseries",
-        "status": "Ended",
-        "networks": [
-          "Netflix"
-        ],
-        "numberOfSeasons": 1,
-        "numberOfEpisodes": 12
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-      "seasons": [
-        {
-          "serializdId": 524075,
-          "showId": 326247,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/7d4C8y7NwsrEQfjG3cD9PDSmwH3.jpg",
-          "episodeCount": 12
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103308097,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:55:00Z",
-          "seasonId": 524075,
-          "episodeNumber": 2,
-          "episodeName": "Sapphire Berry",
-          "tags": []
-        },
-        {
-          "id": 103308070,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-23T12:00:00Z",
-          "reviewDate": "2026-12-30T02:54:46Z",
-          "seasonId": 524075,
-          "episodeNumber": 1,
-          "episodeName": "Red Spider Lily",
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        3.5,
-        4
-      ],
-      "watchedYearSet": [
-        2026
-      ],
-      "reviewedSeasonNumbers": [],
-      "inProgressSeasonNumbers": [
-        1
-      ],
-      "watchedUnreviewedSeasonNumbers": [],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-12-30T02:55:00Z",
-      "primaryRating": 4,
-      "liked": false
-    },
-    "tmdb-tv-117488": {
-      "id": "tmdb-tv-117488",
-      "serializdShowId": 117488,
-      "slug": "yellowjackets-2021",
-      "name": "Yellowjackets",
-      "premiereYear": 2021,
-      "premiereDate": "2021-11-14",
-      "serializdUrl": "https://serializd.com/show/117488",
-      "tmdb": {
-        "id": 117488,
-        "name": "Yellowjackets",
-        "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-        "backdropPath": "/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg",
-        "genres": [
-          "Drama",
-          "Mystery"
-        ],
-        "type": "Scripted",
-        "status": "Returning Series",
-        "networks": [
-          "Showtime",
-          "Paramount+ with Showtime"
-        ],
-        "numberOfSeasons": 4,
-        "numberOfEpisodes": 39
-      },
-      "posterUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-      "posterFallbackUrl": "https://image.tmdb.org/t/p/w342/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-      "seasons": [
-        {
-          "serializdId": 349382,
-          "showId": 117488,
-          "seasonNumber": 0,
-          "name": "Specials",
-          "posterPath": "/bDUEqyVi2xaSBf1CY8l6u3O3kVP.jpg",
-          "episodeCount": 12
-        },
-        {
-          "serializdId": 178264,
-          "showId": 117488,
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "posterPath": "/XtnjzjjFAnmTEiDk4xu7diCvMF.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 304399,
-          "showId": 117488,
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "posterPath": "/o4Ql7oU2W3U8RyeDoSREDdKvTlq.jpg",
-          "episodeCount": 9
-        },
-        {
-          "serializdId": 429246,
-          "showId": 117488,
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "posterPath": "/agBOgS5q1QxvaiM8TDzNTnq2EIs.jpg",
-          "episodeCount": 10
-        },
-        {
-          "serializdId": 469273,
-          "showId": 117488,
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "posterPath": "/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-          "episodeCount": 10
-        }
-      ],
-      "reviews": [
-        {
-          "id": 103307701,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-27T12:00:00Z",
-          "reviewDate": "2026-12-30T02:51:02Z",
-          "seasonId": 469273,
-          "episodeNumber": 6,
-          "episodeName": "Other Ty",
-          "tags": []
-        },
-        {
-          "id": 103307670,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "June kinda helping this work, but we’re officially mid-season and I’m not seeing how this wraps up effectively.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-26T12:00:00Z",
-          "reviewDate": "2026-12-30T02:50:37Z",
-          "seasonId": 469273,
-          "episodeNumber": 5,
-          "episodeName": "Feed on the Weak",
-          "tags": []
-        },
-        {
-          "id": 103307614,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "Okay, I was laughing.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-25T12:00:00Z",
-          "reviewDate": "2026-12-30T02:50:00Z",
-          "seasonId": 469273,
-          "episodeNumber": 4,
-          "episodeName": "Burnout",
-          "tags": []
-        },
-        {
-          "id": 103307556,
-          "level": "episode",
-          "rating": 4,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-23T12:00:00Z",
-          "reviewDate": "2026-12-30T02:49:22Z",
-          "seasonId": 469273,
-          "episodeNumber": 3,
-          "episodeName": "She's Made of Iron, Sir",
-          "tags": []
-        },
-        {
-          "id": 103307550,
-          "level": "episode",
-          "rating": 3.5,
-          "liked": false,
-          "reviewText": "",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-22T12:00:00Z",
-          "reviewDate": "2026-12-30T02:49:15Z",
-          "seasonId": 469273,
-          "episodeNumber": 2,
-          "episodeName": "Human Interest",
-          "tags": []
-        },
-        {
-          "id": 103307509,
-          "level": "episode",
-          "rating": 3,
-          "liked": false,
-          "reviewText": "Already annoyed again. But at least we know the end is nigh.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2026-12-22T12:00:00Z",
-          "reviewDate": "2026-12-30T02:48:44Z",
-          "seasonId": 469273,
-          "episodeNumber": 1,
-          "episodeName": "Hivemind",
-          "tags": []
-        },
-        {
-          "id": 31635802,
-          "level": "season",
-          "rating": 2,
-          "liked": false,
-          "reviewText": "I technically watched this, but honestly what was there to watch? Hilary Swank was the only light in the darkness of how bad this season was.",
-          "containsSpoiler": false,
-          "isRewatch": false,
-          "isLog": true,
-          "watchedDate": "2025-04-12T22:30:00Z",
-          "reviewDate": "2025-04-15T22:30:52Z",
-          "seasonId": 429246,
-          "episodeNumber": null,
-          "episodeName": null,
-          "tags": []
-        }
-      ],
-      "ratingSet": [
-        2,
-        3,
-        3.5,
-        4
-      ],
-      "watchedYearSet": [
-        2025,
-        2026
-      ],
-      "reviewedSeasonNumbers": [
-        3
-      ],
-      "inProgressSeasonNumbers": [
-        4
-      ],
-      "watchedUnreviewedSeasonNumbers": [
-        1,
-        2
-      ],
-      "hasShowReview": false,
-      "isMiniseries": false,
-      "latestActivityDate": "2026-12-30T02:51:02Z",
-      "primaryRating": 3.5,
       "liked": false
     },
     "tmdb-tv-82596": {
@@ -44014,7 +44082,7 @@
           "seasonNumber": 24,
           "name": "Season 24",
           "posterPath": "/3UCjM1nppg4xh0ZQYCPJfch3z9R.jpg",
-          "episodeCount": 1
+          "episodeCount": 2
         }
       ],
       "reviews": [
@@ -49924,7 +49992,7 @@
           "seasonNumber": 23,
           "name": "Season 23",
           "posterPath": "/gO8Fo47KV1opiutRDdBS5jclTQB.jpg",
-          "episodeCount": 7
+          "episodeCount": 9
         }
       ],
       "reviews": [
@@ -51814,7 +51882,7 @@
           "seasonNumber": 6,
           "name": "Season 6",
           "posterPath": "/zk2aNVIHoapdWKOcaYp7PhX9SxD.jpg",
-          "episodeCount": 9
+          "episodeCount": 10
         }
       ],
       "reviews": [
