@@ -90,6 +90,11 @@ import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
 import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
+import {
+  FILM_NOUN,
+  resultCountAnnouncement,
+  resultCountLabel,
+} from "@/components/filters/result-count";
 import { REVIEW_GRID_CLASS } from "@/components/feeds/review-grid";
 import { reviewLenses, type ReviewLens } from "@/lib/feeds/review-lenses";
 import { currentLocalYear } from "@/lib/feeds/current-year";
@@ -129,6 +134,11 @@ type Props = {
   totalPages: number;
   currentPage: number;
   totalResults: number;
+  /** Every film in the catalog, before any filter—the "of 876" in the
+   *  grid header's "Showing 91 of 876 films". Passed by every route that
+   *  mounts the shell (facet routes included), unlike gridNavAllCount,
+   *  which also decides whether the All · Collections nav renders. */
+  catalogCount: number;
   filters: FilmFilters;
   sort: FilmSort;
   /** Genres present in the snapshot as [name, count] tuples, sorted
@@ -197,6 +207,7 @@ export function FilmsShell({
   totalPages,
   currentPage,
   totalResults,
+  catalogCount,
   filters,
   sort,
   availableGenres,
@@ -501,6 +512,12 @@ export function FilmsShell({
   function handleTitleChange(value: string) {
     navigate({ title: value || undefined });
   }
+  // "Search these results" from the omnibox: narrow the grid to titles
+  // matching the typed words. It rides the same ?title= param as the
+  // "Title: “…”" chip, so every other filter, the sort, and the lens stay.
+  function handleSearchWithin(query: string) {
+    handleTitleChange(query);
+  }
   function handleDirectorChange(value: string) {
     navigate({ director: value || undefined });
   }
@@ -558,6 +575,14 @@ export function FilmsShell({
   const sortIsDefault = sort === "latest-watched-desc";
   const anyControlChangedFromDefault = activeFilterCount > 0 || !sortIsDefault;
 
+  // Result count. The grid is "narrowed" when any filter, facet route, or
+  // title search is active (a sort change alone reorders, it doesn't
+  // narrow), or when fewer films show than the catalog holds for any
+  // other reason. Narrowed, the header says "Showing 91 of 876 films";
+  // otherwise it says nothing, because the "All (876)" tab already does.
+  const narrowed = activeFilterCount > 0 || totalResults < catalogCount;
+  const countLabel = resultCountLabel(totalResults, catalogCount, FILM_NOUN);
+
   // Curated lenses ("Start here"). A lens is active when the current URL's
   // filter params exactly match its bundle. Applying replaces the filter
   // state with the lens's params; re-tapping the active lens clears back
@@ -600,10 +625,7 @@ export function FilmsShell({
 
   // The desktop sidebar and the mobile drawer both render the same
   // FilterContent. They differ in only two props:
-  //   • announceResultCount — which surface owns the live region
-  //     for the "{N} films" count. Only the visually-dominant
-  //     region per viewport announces; see FilterContent's prop
-  //     comment for the per-viewport reasoning.
+  //   • collapsibleSecondary — the drawer folds the long tail away.
   //   • showClearAll — the desktop sidebar suppresses its inline
   //     "Clear all" because the active-filter chip rail above the
   //     grid is the contextually-anchored affordance on md+; the
@@ -618,7 +640,6 @@ export function FilmsShell({
     availableWatchedYears,
     entityFacets,
     anyControlChangedFromDefault,
-    totalResults,
     onToggleRating: toggleRating,
     onToggleGenre: toggleGenre,
     onToggleRuntimeBucket: toggleRuntimeBucket,
@@ -628,12 +649,12 @@ export function FilmsShell({
     onToggleEntityFacet: toggleEntityFacet,
     onSortChange: handleSortChange,
     onOmniboxSelect: handleOmniboxSelect,
+    onSearchWithin: handleSearchWithin,
     onClearAll: clearAll,
   };
   const sidebarFilterContent = (
     <FilterContent
       {...sharedFilterContentProps}
-      announceResultCount={true}
       showClearAll={false}
       // Desktop sidebar stays fully expanded — it's sticky with its own
       // scroll, so length isn't the constraint it is in the drawer.
@@ -643,7 +664,6 @@ export function FilmsShell({
   const drawerFilterContent = (
     <FilterContent
       {...sharedFilterContentProps}
-      announceResultCount={false}
       // Mobile drawer collapses the Wave-B long tail behind "More
       // filters" so the common filters sit near the top.
       collapsibleSecondary={true}
@@ -652,6 +672,20 @@ export function FilmsShell({
 
   return (
     <>
+      {/* ─── Single result-count live region ─────────────────────
+          The one place the count is announced to screen readers, on
+          every viewport. The visible counts below (sticky grid header
+          on md+, trigger row on mobile) are plain text, so a change is
+          announced once rather than once per copy. */}
+      <div role="status" aria-live="polite" className="sr-only">
+        {resultCountAnnouncement(
+          totalResults,
+          catalogCount,
+          narrowed,
+          FILM_NOUN,
+        )}
+      </div>
+
       {/* ─── Mobile trigger row (md:hidden) ─────────────────── */}
       <div
         className="flex items-center justify-between gap-4 md:hidden"
@@ -669,10 +703,10 @@ export function FilmsShell({
           Filters
           {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
         </button>
-        <span style={resultCountStyle} aria-live="polite">
-          {totalResults.toLocaleString()}{" "}
-          {totalResults === 1 ? "film" : "films"}
-        </span>
+        {/* Mobile home of the result count (the sticky header's copy
+            is hidden below md). Same wording, same only-when-narrowed
+            rule. */}
+        {narrowed ? <span style={resultCountStyle}>{countLabel}</span> : null}
       </div>
 
       {/* ─── Mobile drawer ─────────────────────────────────── */}
@@ -834,6 +868,18 @@ export function FilmsShell({
               lives on the /films landing's "By the numbers" band — so
               the on-page orphaned-by-filters labelling concern is
               moot; the chip rail still handles the recovery half.) */}
+          {/* Result count (md+). Sits directly above the chips that
+              explain it, inside the sticky band, so it stays in view
+              while the grid scrolls. Mobile shows it in the trigger
+              row instead. */}
+          {narrowed ? (
+            <p
+              className="hidden md:block"
+              style={{ ...resultCountStyle, margin: "0 0 8px" }}
+            >
+              {countLabel}
+            </p>
+          ) : null}
           {anyControlChangedFromDefault || toastMessage ? (
             // Block-flow wrapper: chips on the first line, the
             // (md+ inline) toast on its own line below. Pinning the
@@ -924,7 +970,6 @@ function FilterContent({
   availableWatchedYears,
   entityFacets,
   anyControlChangedFromDefault,
-  totalResults,
   onToggleRating,
   onToggleGenre,
   onToggleRuntimeBucket,
@@ -934,8 +979,8 @@ function FilterContent({
   onToggleEntityFacet,
   onSortChange,
   onOmniboxSelect,
+  onSearchWithin,
   onClearAll,
-  announceResultCount,
   showClearAll = true,
   collapsibleSecondary,
 }: {
@@ -945,7 +990,6 @@ function FilterContent({
   availableWatchedYears: number[];
   entityFacets: FacetGroup[];
   anyControlChangedFromDefault: boolean;
-  totalResults: number;
   onToggleRating: (r: number) => void;
   onToggleGenre: (g: string) => void;
   onToggleRuntimeBucket: (b: string) => void;
@@ -956,6 +1000,8 @@ function FilterContent({
   onSortChange: (v: FilmSort) => void;
   /** Route an omnibox suggestion (title jump / director query / facet add). */
   onOmniboxSelect: (s: Suggestion) => void;
+  /** Narrow the grid to titles matching the omnibox query (?title=). */
+  onSearchWithin: (query: string) => void;
   onClearAll: () => void;
   /** Hide the inline "Clear all" button. The desktop sidebar sets
    *  this `false` because the active-filter chip rail above the
@@ -963,16 +1009,6 @@ function FilterContent({
    *  defaults `true` because the chip rail isn't visible from
    *  inside the drawer. */
   showClearAll?: boolean;
-  /**
-   * When true, the result-count span carries aria-live="polite" so
-   * AT users hear filter-change announcements. Set on the desktop
-   * sidebar instance (visually dominant on md+); false on the
-   * mobile drawer instance to avoid duplicate announcements with
-   * the trigger row's count above. Only one live region per
-   * viewport is active at a time — see FilmsShell's two
-   * FilterContent renders.
-   */
-  announceResultCount: boolean;
   /** When true (mobile drawer), the Wave-B facet rails collapse behind
    *  a "More filters" disclosure; false (desktop sidebar) renders them
    *  inline. */
@@ -996,12 +1032,11 @@ function FilterContent({
         placeholder="Titles, actors, directors, studios…"
         ariaLabel="Search films by title, actor, director, writer, or studio"
         onSelect={onOmniboxSelect}
+        onSearchWithin={onSearchWithin}
       />
 
-      {/* Sort + clear-all live near the top of the rail so the most
-          common control is easy to reach. The result count sits next
-          to "Clear all" — same line as the Sort label would feel
-          cramped, so each gets its own row inside the Stack. */}
+      {/* Sort lives near the top of the rail so the most common control
+          is easy to reach. */}
       <div>
         <Kicker>Sort</Kicker>
         <SelectField
@@ -1147,30 +1182,19 @@ function FilterContent({
         })}
       </FacetAccordion>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-          paddingTop: 8,
-          borderTop: "1px solid var(--border-default)",
-        }}
-      >
-        <span
-          style={resultCountStyle}
-          // Conditional aria-live — only the visually dominant
-          // region per viewport announces. The mobile trigger row's
-          // count carries aria-live="polite" too; this drawer/sidebar
-          // span gets it only when it's the dominant surface (sidebar
-          // on md+). Stops the same number from being announced
-          // 2-3x in sequence on filter changes.
-          aria-live={announceResultCount ? "polite" : undefined}
+      {/* Drawer-only "Clear all" (the desktop sidebar leaves it to the
+          chip rail above the grid). The result count used to sit here
+          too; it now lives once, in the grid header and the mobile
+          trigger row, so the drawer's "Show N films" button carries it. */}
+      {showClearAll && anyControlChangedFromDefault ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            paddingTop: 8,
+            borderTop: "1px solid var(--border-default)",
+          }}
         >
-          {totalResults.toLocaleString()}{" "}
-          {totalResults === 1 ? "film" : "films"}
-        </span>
-        {showClearAll && anyControlChangedFromDefault ? (
           <button
             type="button"
             onClick={onClearAll}
@@ -1180,8 +1204,8 @@ function FilterContent({
           >
             Clear all
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </Stack>
   );
 }

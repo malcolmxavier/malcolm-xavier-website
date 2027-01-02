@@ -15,7 +15,13 @@
 // aria-expanded / aria-controls / aria-autocomplete="list" and tracks the
 // highlighted option via aria-activedescendant; the popup is a role=listbox
 // of role=option items grouped by kind. Arrow keys move the active option,
-// Enter selects, Escape closes. The popup lives in the normal DOM flow
+// Enter selects, Escape closes.
+//
+// Search within results: when the shell passes `onSearchWithin`, the list
+// opens with one extra option ahead of the suggestions—"Search these
+// results for “dune”"—which narrows the grid to matching titles instead
+// of jumping to one review. Pressing Enter with nothing highlighted does
+// the same thing, so typing a word and hitting Enter just works. The popup lives in the normal DOM flow
 // (no portal) so the mobile drawer's focus-trap covers it.
 // ─────────────────────────────────────────────────────────────────
 
@@ -32,6 +38,7 @@ import {
 import { Kicker } from "@/components/typography/Kicker";
 import { searchInputStyle } from "./filter-styles";
 import type { Suggestion } from "./omnibox-types";
+import { omniboxKeyAction } from "./omnibox-keys";
 
 const DEBOUNCE_MS = 200;
 const MIN_QUERY_LENGTH = 2;
@@ -48,6 +55,10 @@ export type SearchOmniboxProps = {
   /** Called when a suggestion is chosen. The shell routes it: a Title
    *  navigates to its href; a facet applies its param/value. */
   onSelect: (s: Suggestion) => void;
+  /** Optional. When set, the list leads with a "Search these results for
+   *  “…”" option (and a bare Enter picks it). The shell writes the query
+   *  to the ?title= param, keeping every other filter in place. */
+  onSearchWithin?: (query: string) => void;
 };
 
 export function SearchOmnibox({
@@ -56,6 +67,7 @@ export function SearchOmnibox({
   placeholder,
   ariaLabel,
   onSelect,
+  onSearchWithin,
 }: SearchOmniboxProps) {
   const [query, setQuery] = useState("");
   const [fetched, setFetched] = useState<Suggestion[]>([]);
@@ -83,6 +95,14 @@ export function SearchOmnibox({
   const searchable = query.trim().length >= MIN_QUERY_LENGTH;
   const results = searchable ? fetched : [];
   const loading = searchable && fetchedFor !== query.trim();
+
+  // The "Search these results" row occupies option slot 0 when it is
+  // shown, so every suggestion's position in the keyboard order is its
+  // index in `results` plus this offset. One flat numbering keeps arrow
+  // keys, the highlight, and aria-activedescendant in agreement.
+  const showWithin = Boolean(onSearchWithin) && searchable;
+  const offset = showWithin ? 1 : 0;
+  const optionCount = results.length + offset;
 
   const baseId = useId();
   const listId = `${baseId}-listbox`;
@@ -139,10 +159,10 @@ export function SearchOmnibox({
 
   const showPopup = open && query.trim().length >= MIN_QUERY_LENGTH;
 
-  function choose(s: Suggestion) {
-    onSelect(s);
-    // Reset for the next search. Titles navigate away via onSelect; for
-    // facet selections this clears the field so the user can stack more.
+  // Reset the field after any pick so the next search starts clean.
+  // Titles navigate away; facet picks and "search these results" stay on
+  // the grid, where the new chip shows what was applied.
+  function reset() {
     setQuery("");
     setFetched([]);
     // Forget which query the (now empty) results belong to. Without this,
@@ -154,23 +174,52 @@ export function SearchOmnibox({
     setActive(-1);
   }
 
+  function choose(s: Suggestion) {
+    onSelect(s);
+    reset();
+  }
+
+  // Narrow the grid to titles matching what was typed.
+  function searchWithin() {
+    const q = query.trim();
+    if (!onSearchWithin || q.length < MIN_QUERY_LENGTH) return;
+    onSearchWithin(q);
+    reset();
+  }
+
+  // Act on option slot `i` in the flat numbering described above.
+  function chooseAt(i: number) {
+    if (showWithin && i === 0) searchWithin();
+    else choose(results[i - offset]);
+  }
+
+  // Keyboard handling. The rules (what each key means given the current
+  // highlight and option count) live in omniboxKeyAction so they can be
+  // unit-tested; this just carries out the answer.
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (!open) setOpen(true);
-      if (results.length) setActive((i) => (i + 1) % results.length);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (results.length)
-        setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
-    } else if (e.key === "Enter") {
-      if (active >= 0 && active < results.length) {
+    const action = omniboxKeyAction(e.key, {
+      active,
+      optionCount,
+      showWithin,
+    });
+    switch (action.type) {
+      case "move":
         e.preventDefault();
-        choose(results[active]);
-      }
-    } else if (e.key === "Escape") {
-      setOpen(false);
-      setActive(-1);
+        if (!open) setOpen(true);
+        setActive(action.active);
+        break;
+      case "choose":
+        e.preventDefault();
+        chooseAt(action.index);
+        break;
+      case "searchWithin":
+        e.preventDefault();
+        searchWithin();
+        break;
+      case "close":
+        setOpen(false);
+        setActive(-1);
+        break;
     }
   }
 
@@ -182,7 +231,8 @@ export function SearchOmnibox({
   // aria-activedescendant address options by that index, not by group.
   const resultGroups: { kind: string; items: { s: Suggestion; i: number }[] }[] =
     [];
-  results.forEach((s, i) => {
+  results.forEach((s, r) => {
+    const i = r + offset;
     const last = resultGroups[resultGroups.length - 1];
     if (last && last.kind === s.kind) last.items.push({ s, i });
     else resultGroups.push({ kind: s.kind, items: [{ s, i }] });
@@ -221,10 +271,40 @@ export function SearchOmnibox({
           aria-label={ariaLabel}
           style={popupStyle}
         >
-          {results.length === 0 ? (
-            <li role="presentation" style={emptyStyle}>
-              {loading ? "Searching…" : "No matches"}
+          {showWithin ? (
+            // Option slot 0: narrow the grid rather than jump to a review.
+            // Sits outside the kind groups because it is an action on the
+            // whole grid, not a member of any one suggestion type.
+            <li
+              id={optionId(0)}
+              role="option"
+              aria-selected={active === 0}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                searchWithin();
+              }}
+              onMouseEnter={() => setActive(0)}
+              style={{
+                ...optionStyle,
+                ...withinOptionStyle,
+                background:
+                  active === 0 ? "var(--surface-default)" : "transparent",
+              }}
+            >
+              <span style={optionLabelStyle}>
+                Search these results for “{query.trim()}”
+              </span>
             </li>
+          ) : null}
+          {results.length === 0 ? (
+            // With the search-within row present, an empty suggestion list
+            // is not a dead end, so "No matches" would mislead; only the
+            // in-flight state is worth saying.
+            loading || !showWithin ? (
+              <li role="presentation" style={emptyStyle}>
+                {loading ? "Searching…" : "No matches"}
+              </li>
+            ) : null
           ) : (
             resultGroups.map((group) => (
               // One ARIA group per facet kind, named by the kind so screen
@@ -274,7 +354,12 @@ export function SearchOmnibox({
 const popupStyle: CSSProperties = {
   position: "absolute",
   zIndex: 20,
-  top: "calc(100% + 4px)",
+  // 8px below the field. The focused field draws a 2px focus ring 2px
+  // outside its border (outline-2 + outline-offset-2), so the ring ends 4px
+  // below the box. At the old 4px gap the ring sat directly on the list's
+  // own border and the two read as one thick grey bar; 8px leaves a clear
+  // 4px of page between the focus ring and the list.
+  top: "calc(100% + 8px)",
   left: 0,
   right: 0,
   margin: 0,
@@ -288,6 +373,14 @@ const popupStyle: CSSProperties = {
   // Per-theme elevation: a black-alpha shadow vanishes on the near-black
   // dark surface, so the token swaps to a light-channel glow in dark mode.
   boxShadow: "var(--shadow-popup)",
+};
+
+// The search-within row is separated from the suggestions below it by a
+// hairline, so it reads as the grid-wide action rather than a suggestion.
+const withinOptionStyle: CSSProperties = {
+  borderBottom: "1px solid var(--border-default)",
+  borderBottomLeftRadius: 0,
+  borderBottomRightRadius: 0,
 };
 
 const groupHeaderStyle: CSSProperties = {

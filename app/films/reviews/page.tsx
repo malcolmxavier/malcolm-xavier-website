@@ -469,6 +469,7 @@ export default async function FilmsPage({
             totalPages={totalPages}
             currentPage={page}
             totalResults={totalResults}
+            catalogCount={summary.totalFilms}
             filters={filters}
             sort={sort}
             availableGenres={availableGenres}

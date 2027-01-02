@@ -64,6 +64,11 @@ import { SearchOmnibox } from "@/components/filters/SearchOmnibox";
 import { SelectField } from "@/components/filters/SelectField";
 import type { Suggestion } from "@/components/filters/omnibox-types";
 import { ReviewLensStrip } from "@/components/filters/ReviewLensStrip";
+import {
+  TV_REVIEW_NOUN,
+  resultCountAnnouncement,
+  resultCountLabel,
+} from "@/components/filters/result-count";
 import { REVIEW_GRID_CLASS } from "@/components/feeds/review-grid";
 import { reviewLenses, type ReviewLens } from "@/lib/feeds/review-lenses";
 import { currentLocalYear } from "@/lib/feeds/current-year";
@@ -442,6 +447,13 @@ export function TelevisionShell({
     navigate({ title: value || undefined });
   }
 
+  // "Search these results" from the omnibox: narrow the grid to titles
+  // matching the typed words. It rides the same ?title= param as the
+  // "Title: “…”" chip, so every other filter, the sort, and the lens stay.
+  function handleSearchWithin(query: string) {
+    handleTitleChange(query);
+  }
+
   // Route an omnibox selection: a Title jumps to its detail page; an
   // actor / creator slug facet is added to its filter array (add-only).
   function handleOmniboxSelect(s: Suggestion) {
@@ -468,6 +480,16 @@ export function TelevisionShell({
   const activeFilterCount = countActiveFilters(filters);
   const sortIsDefault = sort === "latest-activity-desc";
   const anyControlChangedFromDefault = activeFilterCount > 0 || !sortIsDefault;
+
+  // Result count. The grid is "narrowed" when any filter, facet route, or
+  // title search is active (a sort change alone reorders, it doesn't
+  // narrow), or when fewer reviews show than the catalog holds for any
+  // other reason. Narrowed, the header says "Showing 40 of 1,234
+  // reviews"—the same unit as the "All (N)" tab, one card per show or
+  // season review; otherwise it says nothing, because that tab already
+  // gives the total.
+  const narrowed = activeFilterCount > 0 || totalResults < allCount;
+  const countLabel = resultCountLabel(totalResults, allCount, TV_REVIEW_NOUN);
 
   // Curated lenses ("Start here") — see FilmsShell for the model. A lens
   // is active when the URL's filter params exactly match its bundle;
@@ -516,7 +538,6 @@ export function TelevisionShell({
     availableWatchedYears,
     entityFacets,
     anyControlChangedFromDefault,
-    totalResults,
     onToggleRating: toggleRating,
     onToggleGenre: toggleGenre,
     onToggleNetwork: toggleNetwork,
@@ -527,6 +548,7 @@ export function TelevisionShell({
     onToggleEntityFacet: toggleEntityFacet,
     onSortChange: handleSortChange,
     onOmniboxSelect: handleOmniboxSelect,
+    onSearchWithin: handleSearchWithin,
     onSetCardKind: setCardKind,
     onClearAll: clearAll,
   };
@@ -548,14 +570,18 @@ export function TelevisionShell({
           One sr-only live region at the Shell root carries the
           announcement for AT, regardless of viewport. The two
           visible result-count surfaces below (mobile trigger row,
-          desktop FilterContent footer) duplicate the text for
+          sticky grid header on md+) duplicate the text for
           sighted users but no longer carry aria-live themselves
           — across a viewport-resize the prior pair could
           double-announce as both rendered briefly during the
           transition (SC 4.1.3 timing risk). */}
       <div role="status" aria-live="polite" className="sr-only">
-        {totalResults.toLocaleString()}{" "}
-        {resultNoun(filters.cardKind, totalResults)}
+        {resultCountAnnouncement(
+          totalResults,
+          allCount,
+          narrowed,
+          TV_REVIEW_NOUN,
+        )}
       </div>
 
       {/* ─── Mobile trigger row (md:hidden) ─────────────────── */}
@@ -575,10 +601,10 @@ export function TelevisionShell({
           Filters
           {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
         </button>
-        <span style={resultCountStyle}>
-          {totalResults.toLocaleString()}{" "}
-          {resultNoun(filters.cardKind, totalResults)}
-        </span>
+        {/* Mobile home of the result count (the sticky header's copy
+            is hidden below md). Same wording, same only-when-narrowed
+            rule. */}
+        {narrowed ? <span style={resultCountStyle}>{countLabel}</span> : null}
       </div>
 
       {/* ─── Mobile drawer ─────────────────────────────────── */}
@@ -694,6 +720,18 @@ export function TelevisionShell({
               />
             </div>
           ) : null}
+          {/* Result count (md+). Sits directly above the chips that
+              explain it, inside the sticky band, so it stays in view
+              while the grid scrolls. Mobile shows it in the trigger
+              row instead. */}
+          {narrowed ? (
+            <p
+              className="hidden md:block"
+              style={{ ...resultCountStyle, margin: "0 0 8px" }}
+            >
+              {countLabel}
+            </p>
+          ) : null}
           {anyControlChangedFromDefault || toastMessage ? (
             // marginBottom omitted: wrapper's padding-bottom:12px
             // handles the gap above the border-bottom divider.
@@ -782,7 +820,6 @@ function FilterContent({
   availableWatchedYears,
   entityFacets,
   anyControlChangedFromDefault,
-  totalResults,
   onToggleRating,
   onToggleGenre,
   onToggleNetwork,
@@ -793,6 +830,7 @@ function FilterContent({
   onToggleEntityFacet,
   onSortChange,
   onOmniboxSelect,
+  onSearchWithin,
   onSetCardKind,
   onClearAll,
   showClearAll = true,
@@ -806,7 +844,6 @@ function FilterContent({
   availableWatchedYears: number[];
   entityFacets: FacetGroup[];
   anyControlChangedFromDefault: boolean;
-  totalResults: number;
   onToggleRating: (r: number) => void;
   onToggleGenre: (g: string) => void;
   onToggleNetwork: (n: string) => void;
@@ -823,6 +860,8 @@ function FilterContent({
   onSortChange: (v: ShowSort) => void;
   /** Route an omnibox suggestion (title jump / actor or creator facet). */
   onOmniboxSelect: (s: Suggestion) => void;
+  /** Narrow the grid to titles matching the omnibox query (?title=). */
+  onSearchWithin: (query: string) => void;
   /** Set the card-kind scope. "both" clears the filter; "show" /
    *  "season" narrows the grid. Three-state segmented control
    *  rather than two checkboxes so the mutually-exclusive nature
@@ -849,6 +888,7 @@ function FilterContent({
         placeholder="Titles, actors, creators…"
         ariaLabel="Search television by title, actor, or creator"
         onSelect={onOmniboxSelect}
+        onSearchWithin={onSearchWithin}
       />
 
       <div>
@@ -1041,21 +1081,19 @@ function FilterContent({
         })}
       </FacetAccordion>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-          paddingTop: 8,
-          borderTop: "1px solid var(--border-default)",
-        }}
-      >
-        <span style={resultCountStyle}>
-          {totalResults.toLocaleString()}{" "}
-          {resultNoun(filters.cardKind, totalResults)}
-        </span>
-        {showClearAll && anyControlChangedFromDefault ? (
+      {/* Drawer-only "Clear all" (the desktop sidebar leaves it to the
+          chip rail above the grid). The result count used to sit here
+          too; it now lives once, in the grid header and the mobile
+          trigger row, so the drawer's "Show N reviews" button carries it. */}
+      {showClearAll && anyControlChangedFromDefault ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            paddingTop: 8,
+            borderTop: "1px solid var(--border-default)",
+          }}
+        >
           <button
             type="button"
             onClick={onClearAll}
@@ -1065,8 +1103,8 @@ function FilterContent({
           >
             Clear all
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </Stack>
   );
 }
