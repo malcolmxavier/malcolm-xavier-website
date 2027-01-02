@@ -9,12 +9,16 @@
 // filtered genre/facet page).
 //
 // Display-only server component. Every datum deep-links into the matching
-// filtered view, mirroring the stats dashboard's clickable tiles:
-//   • each rating bar → /films/reviews?rating={k}
+// filtered view, mirroring the stats dashboard's clickable tiles, and each
+// number equals the count of cards it lands on:
+//   • each rating bar → /films/reviews?rating={k}&watch=first (the bars
+//     count first-watch reviews, so they land on the first-watch grid)
 //   • each top genre  → /films/genre/{slug}
 //   • the top decade  → /films/decade/{slug}
-//   • the in-year count → /films/reviews?watchedYear={year}
-// and the whole module links onward to /films/stats ("The Stats").
+//   • “N new in {year}” → /films/reviews?watch=first&watchedYear={year}
+//   • “N rewatches”     → /films/reviews?watch=rewatch&watchedYear={year}
+// A zero is plain text, never a link to an empty grid. The whole module
+// links onward to /films/stats ("The Stats").
 //
 // Layout: a titled landing module (a Kicker eyebrow like its siblings),
 // then a two-column band on lg+ — lead + tail facts on the left, the
@@ -53,6 +57,11 @@ const RATING_KEYS = [
 type Props = {
   summary: FilmsSummary;
   /**
+   * First-watch reviews by rating (rewatches left out)—what the bars
+   * chart. See firstWatchRatingDistribution in letterboxd-utils.
+   */
+  firstWatchRatingDistribution: Record<string, number>;
+  /**
    * Films first watched in the current calendar year (rewatches don't
    * count—same number as the /films/stats “new this year” tile). Derived at request time
    * in page.tsx (not from the snapshot's frozen count) so it tracks
@@ -61,6 +70,13 @@ type Props = {
    */
   currentYearCount: number;
   /**
+   * Rewatch reviews logged in the current calendar year (by watch date).
+   * Named beside the new count because the lifetime review total counts
+   * rewatches and “new in {year}” doesn't, so this is where the gap
+   * comes from. Omitted from the line when there are none, like TV's.
+   */
+  currentYearRewatches: number;
+  /**
    * The calendar year that count is for—the owner's year in Los Angeles
    * (lib/feeds/current-year.ts), computed once in page.tsx so the label
    * and the number can never describe two different years.
@@ -68,30 +84,42 @@ type Props = {
   currentYear: number;
 };
 
-export function StatsBand({ summary, currentYearCount, currentYear }: Props) {
-  const dist = summary.ratingDistribution;
-  const ratingValues = Object.values(dist);
-  const totalRatings = ratingValues.reduce((a, b) => a + b, 0);
-  const avgRating = computeAverageRating(dist);
+export function StatsBand({
+  summary,
+  firstWatchRatingDistribution,
+  currentYearCount,
+  currentYearRewatches,
+  currentYear,
+}: Props) {
+  // The average reads every review's rating (rewatches too), matching
+  // the review total it sits under. The bars read first watches only.
+  const avgDist = summary.ratingDistribution;
+  const hasRatings = Object.values(avgDist).some((n) => n > 0);
+  const avgRating = computeAverageRating(avgDist);
+  const dist = firstWatchRatingDistribution;
+  const totalRatings = Object.values(dist).reduce((a, b) => a + b, 0);
+  const rewatchNoun = currentYearRewatches === 1 ? "rewatch" : "rewatches";
   const topGenres = topN(summary.genreDistribution, 3);
   const topDecade = topN(summary.decadeDistribution, 1)[0];
   const watchedYear = currentYear;
 
   // [label, value] pairs for the chart, in ascending rating order.
   const columns: Column[] = RATING_KEYS.map((k) => [k, dist[k] ?? 0]);
-  // Each bucket links to that rating's filtered reviews — but only when
-  // the bucket is non-empty, so we never deep-link to an empty result.
+  // Each bucket links to that rating's first-watch grid—one card per
+  // film at the rating it got the first time, the same reviews the bar
+  // counts—but only when the bucket is non-empty, so we never deep-link
+  // to an empty result.
   const ratingHref = (k: string) =>
-    (dist[k] ?? 0) > 0 ? `/films/reviews?rating=${k}` : undefined;
-  // SR label per bar, matching the old panel's phrasing (count + share).
+    (dist[k] ?? 0) > 0 ? `/films/reviews?rating=${k}&watch=first` : undefined;
+  // SR label per bar (count + share), naming what the bars count.
   const ratingAria = (label: string, value: number) => {
     const pct = totalRatings > 0 ? (value / totalRatings) * 100 : 0;
-    const noun = value === 1 ? "review" : "reviews";
-    return `${label} stars: ${value} ${noun} (${pct.toFixed(1)}% of rated reviews)`;
+    const noun = value === 1 ? "first-watch review" : "first-watch reviews";
+    return `${label} stars: ${value} ${noun} (${pct.toFixed(1)}% of first watches)`;
   };
   // Hover chip for sighted users — the same fact in a compact form.
   const ratingTip = (label: string, value: number) =>
-    `${label}★ · ${value} ${value === 1 ? "review" : "reviews"}`;
+    `${label}★ · ${value} first-watch ${value === 1 ? "review" : "reviews"}`;
 
   return (
     <Stack gap="400">
@@ -104,40 +132,60 @@ export function StatsBand({ summary, currentYearCount, currentYear }: Props) {
           down to the chart's baseline). Stacks to a single column below lg. */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-12">
         <Stack gap="300">
-          {/* Lead stats line — total, this-year (linked to that year's
-              filtered reviews), and the lifetime average. A zero this
-              year is plain text, not a link: a link would land on an
-              empty grid, so a count is clickable only when it has
-              something behind it. */}
-          <p style={leadStatsStyle}>
-            <strong style={emphasizedNumberStyle}>
-              {summary.totalFilms.toLocaleString()}
-            </strong>{" "}
-            films
-            {" · "}
-            {currentYearCount > 0 ? (
-              <Link href={`/films/reviews?watchedYear=${watchedYear}`}>
-                <strong style={emphasizedNumberStyle}>
-                  {currentYearCount.toLocaleString()}
-                </strong>{" "}
-                in {watchedYear}
-              </Link>
-            ) : (
-              <>
-                <strong style={emphasizedNumberStyle}>0</strong> in{" "}
-                {watchedYear}
-              </>
-            )}
-            {totalRatings > 0 ? (
-              <>
-                {" · Avg "}
+          {/* Lead stats — a counts line and an averages line, in the
+              same register as /television's band. The counts line:
+              every review, then the year's new films (linked to the
+              first-watch grid for that year), then the year's rewatches
+              (linked to the rewatch grid), each link landing on exactly
+              that many cards. A zero is plain text, not a link: a link
+              would land on an empty grid. Rewatches drop out of the line
+              when there are none, as on /television. */}
+          <div>
+            <p style={leadStatsStyle}>
+              <strong style={emphasizedNumberStyle}>
+                {summary.totalReviews.toLocaleString()}
+              </strong>{" "}
+              {summary.totalReviews === 1 ? "review" : "reviews"}
+              {" · "}
+              {currentYearCount > 0 ? (
+                <Link
+                  href={`/films/reviews?watch=first&watchedYear=${watchedYear}`}
+                >
+                  <strong style={emphasizedNumberStyle}>
+                    {currentYearCount.toLocaleString()}
+                  </strong>{" "}
+                  new in {watchedYear}
+                </Link>
+              ) : (
+                <>
+                  <strong style={emphasizedNumberStyle}>0</strong> new in{" "}
+                  {watchedYear}
+                </>
+              )}
+              {currentYearRewatches > 0 ? (
+                <>
+                  {" · "}
+                  <Link
+                    href={`/films/reviews?watch=rewatch&watchedYear=${watchedYear}`}
+                  >
+                    <strong style={emphasizedNumberStyle}>
+                      {currentYearRewatches.toLocaleString()}
+                    </strong>{" "}
+                    {rewatchNoun}
+                  </Link>
+                </>
+              ) : null}
+            </p>
+            {hasRatings ? (
+              <p style={{ ...leadStatsStyle, marginTop: 4 }}>
+                {"Avg "}
                 <strong style={emphasizedNumberStyle}>
                   {avgRating.toFixed(2)}
                 </strong>
                 ★
-              </>
+              </p>
             ) : null}
-          </p>
+          </div>
 
           {/* Tail facts — each entity links to its dedicated route. */}
           {topGenres.length > 0 ? (
@@ -170,7 +218,8 @@ export function StatsBand({ summary, currentYearCount, currentYear }: Props) {
         </Stack>
 
         <div>
-          <Kicker>Rating distribution</Kicker>
+          {/* Names what the bars count: first watches only. */}
+          <Kicker>First-watch ratings</Kicker>
           <div style={{ marginTop: 8 }}>
             <ColumnChart
               columns={columns}

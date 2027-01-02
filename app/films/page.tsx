@@ -41,7 +41,11 @@ import {
   getFilmByLetterboxdSlug,
   filmListCoverPosters,
 } from "@/lib/feeds/letterboxd";
-import { countFilmsFirstWatchedInYear } from "@/lib/feeds/letterboxd-utils";
+import {
+  countFilmsFirstWatchedInYear,
+  countRewatchesInYear,
+  firstWatchRatingDistribution,
+} from "@/lib/feeds/letterboxd-utils";
 import { currentLocalYear } from "@/lib/feeds/current-year";
 import { orderForTeaser } from "@/lib/feeds/list-taxonomy";
 import { Link } from "@/components/primitives/Link";
@@ -140,6 +144,11 @@ export default function FilmsLandingPage() {
   // of Pacific midnight instead of waiting for the next deploy.
   const currentYear = currentLocalYear();
   const currentYearCount = countFilmsFirstWatchedInYear(films, currentYear);
+  // The year's rewatch reviews, named beside the new count, and the
+  // first-watch rating bars. Both helpers are the ones the grids they
+  // link to are built on, so each number equals the cards it lands on.
+  const currentYearRewatches = countRewatchesInYear(films, currentYear);
+  const firstWatchRatings = firstWatchRatingDistribution(films);
   // Routable franchise collections — drives the "Collections" landing teaser
   // and its link to the core /films/collections page. Reads the enriched
   // corpus (collection membership lives in the enrichment fixture).
@@ -334,7 +343,9 @@ export default function FilmsLandingPage() {
         <Section id="numbers" className="scroll-mt-28" padding="md" bordered>
           <StatsBand
             summary={summary}
+            firstWatchRatingDistribution={firstWatchRatings}
             currentYearCount={currentYearCount}
+            currentYearRewatches={currentYearRewatches}
             currentYear={currentYear}
           />
         </Section>

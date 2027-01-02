@@ -35,6 +35,9 @@
 //                            (CSV, like ?rating= and ?genre=)
 //   ?watchedWindow=12mo  per-review rolling 12-month window
 //                        (mutually exclusive with watchedYear)
+//   ?watch=first|rewatch  per-review: first watches only, or
+//                         rewatches only (set by the stats links;
+//                         cleared from its own chip)
 //   ?sort=...           — sort dimension (omitted = default)
 //   ?page=N             — current page (reset to 1 on any filter change)
 //   (?ref=internal — meta-state added by FilmCard for back-nav,
@@ -854,6 +857,7 @@ export function FilmsShell({
                 onRemoveRuntimeBucket={toggleRuntimeBucket}
                 onRemoveWatchedYear={toggleWatchedYear}
                 onClearWatchedWindow={clearWatchedDate}
+                onClearWatch={() => navigate({ watch: undefined })}
                 onRemoveTitle={() => handleTitleChange("")}
                 onRemoveDirector={() => handleDirectorChange("")}
                 onRemoveEntityFacet={toggleEntityFacet}
@@ -1217,6 +1221,7 @@ function ActiveFilterChips({
   onRemoveRuntimeBucket,
   onRemoveWatchedYear,
   onClearWatchedWindow,
+  onClearWatch,
   onRemoveTitle,
   onRemoveDirector,
   onRemoveEntityFacet,
@@ -1234,6 +1239,8 @@ function ActiveFilterChips({
   onRemoveRuntimeBucket: (b: string) => void;
   onRemoveWatchedYear: (y: number) => void;
   onClearWatchedWindow: () => void;
+  /** Drop the first-watches-only / rewatches-only filter (?watch=). */
+  onClearWatch: () => void;
   onRemoveTitle: () => void;
   onRemoveDirector: () => void;
   onRemoveEntityFacet: (param: string, key: string, slug: string) => void;
@@ -1286,6 +1293,7 @@ function ActiveFilterChips({
     entityActive.length +
     (routeFacetChip ? 1 : 0) +
     (filters.watchedWindow !== undefined ? 1 : 0) +
+    (filters.watch !== undefined ? 1 : 0) +
     (filters.titleQuery ? 1 : 0) +
     (filters.directorQuery ? 1 : 0) +
     (sortIsDefault ? 0 : 1);
@@ -1318,6 +1326,20 @@ function ActiveFilterChips({
           label={`Director: “${filters.directorQuery}”`}
           ariaLabel={`Clear director search for ${filters.directorQuery}`}
           onDismiss={onRemoveDirector}
+        />
+      ) : null}
+      {/* First watches / rewatches only. Listed ahead of the rating
+          chips because it changes what a rating chip means: with it,
+          3.5★ is "rated 3.5★ the first time". */}
+      {filters.watch ? (
+        <DismissableChip
+          label={filters.watch === "first" ? "First watches" : "Rewatches"}
+          ariaLabel={
+            filters.watch === "first"
+              ? "Remove first-watches-only filter"
+              : "Remove rewatches-only filter"
+          }
+          onDismiss={onClearWatch}
         />
       ) : null}
       {ratings.map((r) => (
@@ -1467,6 +1489,7 @@ function EmptyState({ onClearAll }: { onClearAll: () => void }) {
  *  page-only) so the caller can skip firing the event. */
 function pickFilterDimension(keys: string[]): string | null {
   if (keys.includes("rating")) return "rating";
+  if (keys.includes("watch")) return "watch";
   if (keys.includes("genre")) return "genre";
   if (keys.includes("runtime")) return "runtime";
   if (keys.includes("watchedYear") || keys.includes("watchedWindow"))
@@ -1497,6 +1520,7 @@ function countActiveFilters(filters: FilmFilters): number {
   if (filters.ratings && filters.ratings.length > 0) n++;
   if (filters.genres && filters.genres.length > 0) n++;
   if (filters.runtimeBuckets && filters.runtimeBuckets.length > 0) n++;
+  if (filters.watch !== undefined) n++;
   if (filters.titleQuery) n++;
   if (filters.directorQuery) n++;
   // releaseYearMin / releaseYearMax intentionally NOT counted here

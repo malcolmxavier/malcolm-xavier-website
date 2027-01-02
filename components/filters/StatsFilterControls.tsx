@@ -200,6 +200,16 @@ export function StatsFilterControls({
     const params = new URLSearchParams(searchParams.toString());
     if (value) params.set(param, value);
     else params.delete(param);
+    // Specific years and the rolling 12-month window can't both apply
+    // (the years win when both are in the URL), so including a year
+    // retires the window rather than leaving its chip up with no effect.
+    // An exclusion ("!2024") composes with the window and keeps it.
+    if (
+      param === "watchedYear" &&
+      parseDimension(value).include.length > 0
+    ) {
+      params.delete("watchedWindow");
+    }
     const qs = params.toString();
     router.replace(qs ? `${basePath}?${qs}` : basePath, { scroll: false });
     // A non-empty value added/changed the dimension; an empty one cleared
@@ -322,7 +332,16 @@ export function StatsFilterControls({
   // slug-encoded dimension), so it's tracked alongside the tri-state chips.
   const directorQuery = searchParams.get("director") ?? "";
 
-  const activeCount = activeChips.length + (directorQuery ? 1 : 0);
+  // The rolling “Past 12 months” window (?watchedWindow=12mo) has no
+  // rail of its own here—it arrives on a deep link—so it gets its own
+  // removable chip and counts toward the badge like any other filter.
+  // Shown only when it's actually in effect (a specific year beats it).
+  const past12Months =
+    searchParams.get("watchedWindow") === "12mo" &&
+    parseDimension(getRaw("watchedYear")).include.length === 0;
+
+  const activeCount =
+    activeChips.length + (directorQuery ? 1 : 0) + (past12Months ? 1 : 0);
   const countText = `${totalResults.toLocaleString()} ${
     totalResults === 1 ? noun.singular : noun.plural
   }`;
@@ -390,6 +409,15 @@ export function StatsFilterControls({
                   chipClassName={chipClassName}
                 />
               ))}
+              {/* Past 12 months — a single setting, so a plain removable chip. */}
+              {past12Months ? (
+                <DismissableChip
+                  label="Past 12 months"
+                  ariaLabel="Remove past-12-months filter"
+                  onDismiss={() => writeParam("watchedWindow", "")}
+                  chipClassName={chipClassName}
+                />
+              ) : null}
               {/* Fuzzy director — include-only, so a plain removable chip. */}
               {directorQuery ? (
                 <DismissableChip

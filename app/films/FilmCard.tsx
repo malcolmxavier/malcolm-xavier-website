@@ -57,13 +57,19 @@ export function FilmCard({
   const slug = `${film.letterboxdSlug}-${film.releaseYear}`;
 
   // Dateline rule. Two branches in priority order:
-  //   1. Per-review filter active → "Watched <qualifying-watch>".
+  //   1. Per-review filter active → the qualifying watch, named for
+  //      what it was: "First watched <date>" or "Rewatched <date>".
   //      The qualifying review represents the specific watch the
-  //      filter matched, so the dateline names that watch event
-  //      directly. Without this branch a 2024 rewatch of a 2017
-  //      film matched into the 2024 result set would still display
-  //      "First watched 2017" — leaving the user no signal for why
-  //      the card landed in the 2024 results.
+  //      filter matched (and its rating is the one on the card), so
+  //      the dateline names that watch event directly. Without this
+  //      branch a 2024 rewatch of a 2017 film matched into the 2024
+  //      result set would still display "First watched 2017"—leaving
+  //      the user no signal for why the card landed in the 2024
+  //      results. Naming the kind of watch is also how the
+  //      first-watch grid (?watch=first) says, in words rather than
+  //      color, that a card shows the first-time rating: Dune: Part
+  //      Two there reads 3.5★ "First watched Mar 11, 2024", though
+  //      its latest rating is 4★.
   //   2. Otherwise the dateline names the film's most recent watch,
   //      because that is what the default grid order sorts on.
   //      If the most recent watch was a rewatch → "Rewatched <date>";
@@ -83,7 +89,9 @@ export function FilmCard({
   let datelineLabel: string;
   let datelineDate: string;
   if (applied.perReviewFilterActive && applied.qualifyingReview) {
-    datelineLabel = "Watched";
+    datelineLabel = applied.qualifyingReview.rewatch
+      ? "Rewatched"
+      : "First watched";
     datelineDate = applied.qualifyingReview.watchedDate;
   } else if (latestIsRewatch) {
     datelineLabel = "Rewatched";

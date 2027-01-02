@@ -226,7 +226,8 @@ function loadSnapshot(): LetterboxdSnapshot {
 
 /**
  * Hand the /films page everything it needs in one call: the films
- * array (already sorted firstReviewDate desc by the snapshot writer),
+ * array (already sorted latestWatchedDate desc, newest watch first, by
+ * the snapshot writer),
  * the lifetime summary block (pre-aggregated for the stats panel),
  * and the snapshot's capturedAt for any "data as of" surfacing.
  */

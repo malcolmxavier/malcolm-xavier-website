@@ -54,9 +54,10 @@ import { slugifyEntity } from "@/lib/feeds/slug";
 import {
   partialWatchedYears,
   showsThisYearFigure,
+  watchedRangeLabel,
 } from "@/lib/feeds/watched-range";
 import { currentLocalYear } from "@/lib/feeds/current-year";
-import { parseFilmFilters } from "@/lib/feeds/letterboxd-utils";
+import { parseFilmFilters, type FilmFilters } from "@/lib/feeds/letterboxd-utils";
 import { getFilmsWithEnrichment } from "@/lib/feeds/review-corpus";
 import { getCollectionDetails } from "@/lib/feeds/enrichment";
 import {
@@ -121,7 +122,7 @@ const RATING_KEYS = ["0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5"]
 // (lib/feeds/stats/collapse.ts), not the tile title.
 const FILM_TILE_LABELS: Record<string, string> = {
   lifetime: "Lifetime",
-  "rating-distribution": "Rating distribution",
+  "rating-distribution": "First-watch ratings",
   genres: "Genres",
   "genres-vs-baseline": "Genre ratings",
   actors: "Actors",
@@ -148,6 +149,19 @@ const FILM_TILE_LABELS: Record<string, string> = {
   "watched-by-weekday": "First watches by weekday",
 };
 const filmTileLabel = (id: string) => FILM_TILE_LABELS[id] ?? id;
+
+/**
+ * The name of the corpus tile, which counts every review inside the active
+ * filters. Unfiltered (or filtered on something other than when I watched)
+ * that is my whole history, so “Lifetime”. A watched-date filter narrows it
+ * to a slice of time, and the tile names that slice instead—“2026”, “2025
+ * and 2026”, or “Past 12 months” (the chip's wording)—so the title never
+ * claims a lifetime the numbers under it don't cover. Same rule and
+ * wording helper as /television/stats.
+ */
+function corpusTileTitle(filters: FilmFilters): string {
+  return watchedRangeLabel(filters) ?? "Lifetime";
+}
 
 /** Map a Contrast/DeskewContrast to the Versus tile's left/right rows. */
 function versusRows(c: Contrast | DeskewContrast): {
@@ -189,10 +203,13 @@ export default async function FilmStatsPage({
   // corpus count + a thinning caption (per-tile voice comes later).
   const readout = <TileReadout n={s.lifetime.films} noun="films" />;
   const td = (id: string) => ({ decision: dec(id), readout });
-  const bd = (label: string) => ({
-    band: bandDec(label),
-    tileLabel: filmTileLabel,
-  });
+  // The corpus tile is renamed to the active watched-date slice (see
+  // corpusTileTitle), so the band footnote that names a hidden tile uses
+  // the same name the tile itself shows.
+  const lifetimeTitle = corpusTileTitle(filters);
+  const tileLabel = (id: string) =>
+    id === "lifetime" ? lifetimeTitle : filmTileLabel(id);
+  const bd = (label: string) => ({ band: bandDec(label), tileLabel });
   // A versus tile renders solo (surviving column + withheld panel) when the
   // engine flagged its highest-rated column below the ranking floor. Passed
   // straight through to <Versus solo>.
@@ -240,10 +257,12 @@ export default async function FilmStatsPage({
     author: { "@type": "Person", name: "Malcolm Xavier", "@id": `${SITE_URL}/#person` },
   };
 
-  // Total reviews behind the rating histogram — lets each column's hover
-  // chip show its share of the corpus, not just its raw count.
+  // The rating bars count FIRST-WATCH reviews in scope (rewatches left
+  // out), so each bar equals the first-watch grid it links to. Their
+  // total lets each column's hover chip show its share, not just a count.
+  const firstWatchDist = s.firstWatchRatingDistribution;
   const ratingTotal = RATING_KEYS.reduce(
-    (sum, k) => sum + (s.ratingDistribution[k] ?? 0),
+    (sum, k) => sum + (firstWatchDist[k] ?? 0),
     0,
   );
 
@@ -337,9 +356,12 @@ export default async function FilmStatsPage({
   // These inline builders emit ?param= URLs, so withCarriedFilters drops their
   // own keys automatically — they carry the rest of the active filters with no
   // explicit pin. (Entity facets go through facetHref above, which does pin.)
+  // A rating bar lands on the first-watch grid for that rating
+  // (?watch=first), which shows each film once at the rating it got the
+  // first time—the same reviews the bar counts.
   const ratingHref = (k: string) =>
-    s.ratingDistribution[k]
-      ? withCarriedFilters(`/films/reviews?rating=${k}`, activeParams)
+    firstWatchDist[k]
+      ? withCarriedFilters(`/films/reviews?rating=${k}&watch=first`, activeParams)
       : undefined;
   const releaseTypeHref = (label: string) => facetHref("releaseTypes", label);
   const budgetTierHref = (label: string) => facetHref("budgetTiers", label);
@@ -347,13 +369,25 @@ export default async function FilmStatsPage({
   // "<2010" bucket spans many decades, so it caps the release year instead.
   const eraSuffix = (era: string) =>
     era === "<2010" ? "&releaseYearMax=2009" : `&decade=${slugifyEntity(era)}`;
-  const eraHeatHref = (param: string) => (row: string, col: string) =>
+  // `scope` pins anything else the chart itself filtered on. The budget ×
+  // era heatmap counts wide-theatrical films only, so its cells carry
+  // releaseType=theatrical, or the grid would add limited and streaming
+  // films with the same budget and outnumber the cell.
+  const eraHeatHref =
+    (param: string, scope = "") =>
+    (row: string, col: string) =>
+      withCarriedFilters(
+        `/films/reviews?${param}=${slugifyEntity(row)}${eraSuffix(col)}${scope}`,
+        activeParams,
+      );
+  // The "When I watch" charts plot first watches (one point per film, the
+  // day it was new to me), so a year's line or segment lands on that
+  // year's first-watch grid, whose count is the line's endpoint.
+  const watchedYearHref = (year: string) =>
     withCarriedFilters(
-      `/films/reviews?${param}=${slugifyEntity(row)}${eraSuffix(col)}`,
+      `/films/reviews?watchedYear=${year}&watch=first`,
       activeParams,
     );
-  const watchedYearHref = (year: string) =>
-    withCarriedFilters(`/films/reviews?watchedYear=${year}`, activeParams);
   // language×country pairs → the combination filter. Built as a label→href
   // map from the index-aligned topPairKeys so Bars' hrefFor(label) resolves
   // each pair to its two slugs without parsing the "·" label.
@@ -506,7 +540,7 @@ export default async function FilmStatsPage({
               within each band still follow Malcolm's saved sketch layout
               (_private/_sketches/stats-sketch-layout.json → "films"). */}
           <StatsSection label="The corpus" {...bd("The corpus")}>
-            <Tile title="Lifetime" {...td("lifetime")} span={12}>
+            <Tile title={lifetimeTitle} {...td("lifetime")} span={12}>
               <Bigs
                 items={[
                   { n: s.lifetime.films.toLocaleString(), label: "films logged" },
@@ -529,17 +563,22 @@ export default async function FilmStatsPage({
               />
             </Tile>
 
-            <Tile title="Rating distribution" {...td("rating-distribution")} span={12} linkDimension="rating">
+            {/* First-watch reviews only: a rewatch is a second opinion of
+                a film already counted, and each bar lands on the
+                first-watch grid for its rating. */}
+            <Tile title="First-watch ratings" {...td("rating-distribution")} span={12} linkDimension="rating">
               <ColumnChart
                 columns={RATING_KEYS.map((k): [string, number] => [
                   k,
-                  s.ratingDistribution[k] ?? 0,
+                  firstWatchDist[k] ?? 0,
                 ])}
                 hrefFor={ratingHref}
-                ariaLabelFor={(rating, count) => `${rating} stars: ${count} reviews`}
+                ariaLabelFor={(rating, count) =>
+                  `${rating} stars: ${count} first-watch ${count === 1 ? "review" : "reviews"}`
+                }
                 tipFor={(rating, count) =>
-                  `${rating}★ — ${count} ${count === 1 ? "film" : "films"}${
-                    ratingTotal ? ` · ${Math.round((count / ratingTotal) * 100)}% of corpus` : ""
+                  `${rating}★ — ${count} first-watch ${count === 1 ? "review" : "reviews"}${
+                    ratingTotal ? ` · ${Math.round((count / ratingTotal) * 100)}% of first watches` : ""
                   }`
                 }
               />
@@ -854,7 +893,7 @@ export default async function FilmStatsPage({
               <Heatmap
                 grid={s.budgetEraHeat}
                 caption="Average rating by budget tier and release era"
-                hrefFor={eraHeatHref("budgetTier")}
+                hrefFor={eraHeatHref("budgetTier", "&releaseType=theatrical")}
               />
             </Tile>
 

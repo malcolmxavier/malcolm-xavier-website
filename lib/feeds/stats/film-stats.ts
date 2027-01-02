@@ -16,7 +16,8 @@ import { hybridMatchIds, combineMatchSets } from "../fuzzy-search";
 import {
   applyFilters,
   countFilmsFirstWatchedInYear,
-  isFirstWatch,
+  firstWatchDates,
+  firstWatchRatingDistribution,
   makeReviewFilter,
   summarizeFilms,
 } from "../letterboxd-utils";
@@ -329,7 +330,14 @@ export function releaseTypeEraHeat(films: EnrichedFilm[]): HeatGrid {
 export type FilmStats = {
   lifetime: { films: number; thisYear: number; hours: number; avgRating: number };
   genreDistribution: [string, number][];
+  /** Every in-scope review's rating, rewatches included (feeds the average). */
   ratingDistribution: Record<string, number>;
+  /**
+   * First-watch reviews only, in scope (rewatches left out). This is what
+   * the rating bars chart, so each bar's count equals the first-watch grid
+   * it links to (see firstWatchRatingDistribution).
+   */
+  firstWatchRatingDistribution: Record<string, number>;
   decadeDistribution: Record<string, number>;
   languages: Contrast;
   countries: Contrast;
@@ -379,6 +387,15 @@ type FilmCorpus = {
   snapFilms: Film[];
   films: EnrichedFilm[];
   summary: FilmsSummary;
+  /**
+   * The rating each surviving film contributes to a rating average, keyed
+   * by snapshot film id. Unfiltered (or filtered on something other than
+   * a review) that's the film's latest rating. Under a date, rating, or
+   * watch-kind filter it's the rating of the review that satisfied the
+   * filter—the one its card shows—so a 2026 dashboard averages 2026's
+   * opinions, not a 2024 opinion of a film rewatched in 2026.
+   */
+  ratingOf: Map<string, number | null>;
 };
 
 /**
@@ -396,7 +413,8 @@ function resolveFilmCorpus(filters?: FilmFilters): FilmCorpus {
   // treated as "no filter" so an empty selection equals the unfiltered page.
   if (!filters || !hasActiveFilter(filters)) {
     const { films: snapFilms, summary } = getFilms();
-    return { snapFilms, films: getEnrichedFilms(), summary };
+    const ratingOf = new Map(snapFilms.map((f) => [f.id, f.primaryRating]));
+    return { snapFilms, films: getEnrichedFilms(), summary, ratingOf };
   }
 
   // Filtered: narrow the enrichment-joined corpus with the reviews predicate.
@@ -423,9 +441,15 @@ function resolveFilmCorpus(filters?: FilmFilters): FilmCorpus {
   );
   const matchIds = combineMatchSets(titleMatch, directorMatch);
 
-  const surviving = applyFilters(enrichedSnap, filters, undefined, matchIds).map(
-    (a) => a.film,
-  );
+  const applied = applyFilters(enrichedSnap, filters, undefined, matchIds);
+  const surviving = applied.map((a) => a.film);
+  // cardRating is the qualifying review's rating under a per-review
+  // filter and the film's latest rating otherwise (see applyFilters).
+  const ratingOf = new Map(applied.map((a) => [a.film.id, a.cardRating]));
+  const ratingByTmdbId = new Map<number, number | null>();
+  for (const a of applied) {
+    if (a.film.tmdb?.id != null) ratingByTmdbId.set(a.film.tmdb.id, a.cardRating);
+  }
 
   // The analytical tiles read getEnrichedFilms() (EnrichedFilm, keyed by
   // tmdbId). Restrict that array to the survivors via their TMDB ids. A
@@ -436,13 +460,22 @@ function resolveFilmCorpus(filters?: FilmFilters): FilmCorpus {
   for (const f of surviving) {
     if (f.tmdb?.id != null) survivingTmdbIds.add(f.tmdb.id);
   }
-  const films = getEnrichedFilms().filter((e) => survivingTmdbIds.has(e.tmdbId));
+  // Each enriched film's `mine` (the rating every average reads) becomes
+  // the period's rating from ratingByTmdbId. Copies, so the shared
+  // module-cached array is never mutated.
+  const films = getEnrichedFilms()
+    .filter((e) => survivingTmdbIds.has(e.tmdbId))
+    .map((e) => ({
+      ...e,
+      mine: ratingByTmdbId.has(e.tmdbId) ? ratingByTmdbId.get(e.tmdbId)! : e.mine,
+    }));
 
-  // Recompute the summary over the narrowed snapshot subset (same counting
-  // rules as the snapshot writer — see summarizeFilms).
-  const summary = summarizeFilms(surviving);
+  // Recompute the summary over the narrowed subset, counting only the
+  // reviews that satisfy the filters: a film kept by its 2026 review
+  // must not bring its 2024 review into a 2026 count or average.
+  const summary = summarizeFilms(surviving, makeReviewFilter(filters));
 
-  return { snapFilms: surviving, films, summary };
+  return { snapFilms: surviving, films, summary, ratingOf };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -528,7 +561,8 @@ export function filmTileSurvival(
     // The corpus
     lifetime: { survivingN: corpus },
     "rating-distribution": {
-      survivingN: Object.values(s.ratingDistribution).filter((c) => c > 0).length,
+      survivingN: Object.values(s.firstWatchRatingDistribution).filter((c) => c > 0)
+        .length,
     },
     // Taste — genres bar counts non-empty genres (navigational: immortal in
     // the collapse engine, so it rides the chart down to a single clickable
@@ -593,7 +627,7 @@ export function filmTileSurvival(
  * it reads from differs.
  */
 export function computeFilmStats(filters?: FilmFilters): FilmStats {
-  const { snapFilms, films, summary } = resolveFilmCorpus(filters);
+  const { snapFilms, films, summary, ratingOf } = resolveFilmCorpus(filters);
   const collectionDetails = getCollectionDetails();
 
   // Film prior = the corpus-wide average rating (over all 766 films).
@@ -608,9 +642,11 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
   // - `hours` is time spent. Every qualifying watch adds the film's
   //   runtime, rewatches included — sitting through a film a second
   //   time really is a second block of hours.
-  // - `watchDates` is discovery. Only first watches count, so the
-  //   watch-pace band answers “what was new to me,” and a rewatch
-  //   never plots a second point.
+  // - `watchDates` is discovery: one date per film, the day it became
+  //   new to Malcolm (its earliest first watch in scope). The pace,
+  //   month, and weekday charts plot these, so a rewatch never plots a
+  //   second point and each chart's total for a year equals that
+  //   year's “new” count.
   // - `thisYearFirstWatches` is discovery too, counted per TITLE: a
   //   film belongs to the year it was NEW to Malcolm, so rewatching an
   //   old favourite doesn't drag it into this year's count, and a film
@@ -630,20 +666,15 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
   // cron-write time rather than at read time.
   const reviewMatchesFilters = makeReviewFilter(filters);
   let runtimeMinutes = 0;
-  const watchDates: string[] = [];
   for (const film of snapFilms) {
     // Snapshot runtimes cover all films, not just the enriched subset;
-    // a film with no TMDB runtime contributes 0 minutes but still
-    // contributes its watch dates.
+    // a film with no TMDB runtime contributes 0 minutes.
     const runtime = film.tmdb?.runtime || 0;
     for (const review of film.reviews || []) {
-      if (!reviewMatchesFilters(review)) continue;
-      runtimeMinutes += runtime;
-      if (isFirstWatch(review) && review.watchedDate) {
-        watchDates.push(review.watchedDate);
-      }
+      if (reviewMatchesFilters(review)) runtimeMinutes += runtime;
     }
   }
+  const watchDates = firstWatchDates(snapFilms, reviewMatchesFilters);
   // “New this year” comes from the shared helper the /films landing also
   // calls, so the landing's “{n} in {year}” and this tile are one
   // definition: titles attributed to the year of their earliest first
@@ -668,10 +699,11 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
   const yearLabels = years.map(String);
 
   // Genre rows for the diverging tile — every logged film's genres +
-  // its rating, over the full corpus (not just the enriched subset).
+  // its rating (the period's rating under a filter; see ratingOf), over
+  // the full corpus (not just the enriched subset).
   const genreRows = snapFilms.map((f) => ({
     genres: f.tmdb?.genres ?? [],
-    rating: f.primaryRating,
+    rating: ratingOf.has(f.id) ? ratingOf.get(f.id)! : f.primaryRating,
   }));
 
   const stats: Omit<FilmStats, "collapse"> = {
@@ -685,6 +717,10 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
     },
     genreDistribution: rank(summary.genreDistribution),
     ratingDistribution: summary.ratingDistribution,
+    firstWatchRatingDistribution: firstWatchRatingDistribution(
+      snapFilms,
+      reviewMatchesFilters,
+    ),
     decadeDistribution: summary.decadeDistribution,
     languages: contrastE(
       films,
@@ -716,9 +752,13 @@ export function computeFilmStats(filters?: FilmFilters): FilmStats {
       3,
       fAvg,
     ),
+    // Every production company on the film counts, not just the first
+    // two billed: the studio grid a row links to matches any of them, so
+    // counting fewer here made a row's number smaller than its grid.
+    // A film two credits canonicalize to one studio counts once.
     studios: contrastE(
       films.filter((f) => f.studios?.length),
-      (f) => f.studios.slice(0, 2).map(canonStudio),
+      (f) => [...new Set(f.studios.map(canonStudio))],
       mineOf,
       4,
       8,

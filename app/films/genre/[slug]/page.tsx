@@ -43,6 +43,7 @@ import { hybridMatchIds, combineMatchSets } from "@/lib/feeds/fuzzy-search";
 import {
   applyFilters,
   asString,
+  filmWatchedDateFilters,
   findGenreBySlug,
   paginate,
   parseFilmFilters,
@@ -50,6 +51,7 @@ import {
   slugifyGenre,
 } from "@/lib/feeds/letterboxd-utils";
 import { curatedFilmEntityFacets } from "@/lib/feeds/facet-index";
+import { watchedRangePhrase } from "@/lib/feeds/watched-range";
 import { buildOriginHref } from "@/lib/feeds/origin-href";
 import { FilmsShell } from "../../FilmsShell";
 
@@ -224,6 +226,19 @@ export default async function FilmGenrePage({
   );
   const matchIds = combineMatchSets(titleMatch, directorMatch);
   const applied = applyFilters(films, filters, sort, matchIds);
+
+  // The lede's count. With no watched-date filter it's the lifetime genre
+  // count. Under one (?watchedYear= / ?watchedWindow=12mo) it counts the
+  // genre's films with a review inside that range, and the sentence names
+  // the range (“…in 2026”) in place of “on Letterboxd”, so it describes
+  // the grid under it. Only the date narrows it—the sentence names a
+  // slice of time, not every other active filter. Same wording helper as
+  // the stats page and the other facet pages.
+  const ledeRange = watchedRangePhrase(filters);
+  const ledeCount = ledeRange
+    ? applyFilters(films, { ...filmWatchedDateFilters(filters), genres: [genre] })
+        .length
+    : (summary.genreDistribution[genre] ?? 0);
   const {
     current: pageFilms,
     totalPages,
@@ -318,15 +333,17 @@ export default async function FilmGenrePage({
                   (sentence-case) like the Display headline above;
                   "TV Movie" is special-cased to "TV movies" so we
                   don't render the awkward double-noun "tv movie
-                  films." Count is lifetime via genreDistribution
-                  (the genre's whole-corpus total, not the filtered
-                  totalResults). */}
+                  films." Count is lifetime via genreDistribution, or
+                  the watched-date slice under a date filter (see
+                  ledeCount above). */}
             <Lede wide>
-              I’ve logged {summary.genreDistribution[genre] ?? 0}{" "}
+              I’ve logged {ledeCount}{" "}
               {genre === "TV Movie"
-                ? "TV movies"
-                : `${genre.toLowerCase()} films`}{" "}
-              on Letterboxd. Open any card for the full review.
+                ? ledeCount === 1
+                  ? "TV movie"
+                  : "TV movies"
+                : `${genre.toLowerCase()} ${ledeCount === 1 ? "film" : "films"}`}{" "}
+              {ledeRange ?? "on Letterboxd"}. Open any card for the full review.
             </Lede>
             <p style={{ margin: 0 }}>
               <TrackOnClick

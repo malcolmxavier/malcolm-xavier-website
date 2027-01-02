@@ -18,6 +18,7 @@
 
 import { facetHit, type FacetGroup } from "./slug";
 import { parseDimension } from "./stats/filter-url";
+import { twelveMonthWindowStart } from "./current-year";
 import { canonStudio, conglomerateOfStudio } from "./stats/studio-canon";
 import { filmActorNames } from "./stats/people";
 import {
@@ -101,10 +102,28 @@ export function countFilmsFirstWatchedInYear(
   year: number,
   reviewMatches: (review: Review) => boolean = () => true,
 ): number {
-  let count = 0;
+  const prefix = `${year}-`;
+  return firstWatchDates(films, reviewMatches).filter((d) => d.startsWith(prefix))
+    .length;
+}
+
+/**
+ * One date per film: the day it became new to Malcolm (its earliest
+ * first watch among the reviews `reviewMatches` keeps). A film whose
+ * only logged watches are rewatches contributes nothing.
+ *
+ * This is the single discovery rule behind every "new" number—the
+ * landing's “N new in {year}”, the stats page's “new this year”, and
+ * the first-watch pace, month, and weekday charts—so a film is never
+ * counted twice in one of them and the charts' totals match the count.
+ */
+export function firstWatchDates(
+  films: Pick<Film, "reviews">[],
+  reviewMatches: (review: Review) => boolean = () => true,
+): string[] {
+  const dates: string[] = [];
   for (const film of films) {
-    // Earliest qualifying first watch = the moment this film became new
-    // to him. Dates are day-precision ISO (YYYY-MM-DD), so a plain string
+    // Dates are day-precision ISO (YYYY-MM-DD), so a plain string
     // comparison is chronological.
     let discoveredOn: string | null = null;
     for (const review of film.reviews || []) {
@@ -114,14 +133,58 @@ export function countFilmsFirstWatchedInYear(
         discoveredOn = review.watchedDate;
       }
     }
-    if (
-      discoveredOn !== null &&
-      Number.parseInt(discoveredOn.slice(0, 4), 10) === year
-    ) {
-      count++;
+    if (discoveredOn !== null) dates.push(discoveredOn);
+  }
+  return dates;
+}
+
+/**
+ * How many REWATCH reviews were logged in `year` (by watch date). The
+ * landing names this beside “N new in {year}” so a reader can see why
+ * the year's reviews outnumber its new films. Counted per review, the
+ * same grain as the rewatch grid it links to
+ * (/films/reviews?watch=rewatch&watchedYear={year}).
+ */
+export function countRewatchesInYear(
+  films: Pick<Film, "reviews">[],
+  year: number,
+): number {
+  const prefix = `${year}-`;
+  let count = 0;
+  for (const film of films) {
+    for (const review of film.reviews || []) {
+      if (review.rewatch && review.watchedDate?.startsWith(prefix)) count++;
     }
   }
   return count;
+}
+
+/**
+ * Rating distribution over FIRST-WATCH reviews only, keyed "0.5" … "5".
+ *
+ * The rating bars on /films and /films/stats count these, not every
+ * review: a rewatch is a second opinion of a film already counted, and
+ * each bar links to the first-watch grid for that rating
+ * (/films/reviews?rating={k}&watch=first), which shows one card per
+ * film at the rating it got the first time. Counting first watches only
+ * is what makes a bar's number equal the cards it lands on.
+ *
+ * `reviewMatches` narrows to the active filters, as everywhere else.
+ */
+export function firstWatchRatingDistribution(
+  films: Pick<Film, "reviews">[],
+  reviewMatches: (review: Review) => boolean = () => true,
+): Record<string, number> {
+  const dist: Record<string, number> = {};
+  for (const film of films) {
+    for (const review of film.reviews || []) {
+      if (!isFirstWatch(review) || review.rating === null) continue;
+      if (!reviewMatches(review)) continue;
+      const key = String(review.rating);
+      dist[key] = (dist[key] ?? 0) + 1;
+    }
+  }
+  return dist;
 }
 
 export type TmdbMeta = {
@@ -223,17 +286,25 @@ export type FilmsSummary = {
  * first-watch (discovery) count live in film-stats.ts / tv-stats.ts instead,
  * which also avoids the staleness of a figure baked at snapshot-write time.
  */
-export function summarizeFilms(films: Film[]): FilmsSummary {
+export function summarizeFilms(
+  films: Film[],
+  // Which reviews count. Under a date or rating filter only the reviews
+  // that satisfy it do: a film kept by its 2026 review must not bring
+  // its 2024 review's rating into a 2026 chart. Defaults to every review
+  // (the snapshot writer's rule).
+  reviewMatches: (review: Review) => boolean = () => true,
+): FilmsSummary {
   let totalReviews = 0;
   const ratingDistribution: Record<string, number> = {};
   const genreDistribution: Record<string, number> = {};
   const decadeDistribution: Record<string, number> = {};
 
   for (const film of films) {
-    totalReviews += film.reviews.length;
+    const reviews = film.reviews.filter(reviewMatches);
+    totalReviews += reviews.length;
     // Ratings are per-review (a rewatch with two ratings counts twice);
     // unrated reviews (null) contribute nothing.
-    for (const r of film.reviews) {
+    for (const r of reviews) {
       if (r.rating !== null) {
         const key = String(r.rating);
         ratingDistribution[key] = (ratingDistribution[key] ?? 0) + 1;
@@ -383,9 +454,20 @@ type WatchedDateFilter =
   | { watchedWindow: "12mo"; watchedYears?: never }
   | { watchedYears?: undefined; watchedWindow?: undefined };
 
+/**
+ * Which kind of watch a review must be (?watch=). "first" keeps only
+ * first-watch reviews, "rewatch" only rewatches; absent keeps both.
+ * Composes with every other per-review filter, so
+ * ?rating=3.5&watch=first is "films I gave 3.5★ the first time".
+ */
+export type WatchKind = "first" | "rewatch";
+export const WATCH_KINDS: readonly WatchKind[] = ["first", "rewatch"];
+
 export type FilmFilters = {
   /** Empty/undefined = no filter. Otherwise: keep film if any review's rating ∈ this set. */
   ratings?: number[];
+  /** First watches or rewatches only (?watch=first|rewatch). Per-review. */
+  watch?: WatchKind;
   releaseYearMin?: number;
   releaseYearMax?: number;
   /** Empty/undefined = no filter. Otherwise: keep film if film's genres intersect this set. */
@@ -552,20 +634,11 @@ export const DEFAULT_FILM_SORT: FilmSort = "latest-watched-desc";
 /**
  * Output of applyFilters: the surviving film + the qualifying review
  * to surface on the card and use for grid positioning. When a
- * per-review filter (ratings or watchedYears/watchedWindow) is
- * active, `qualifyingReview` is the **most recent** review that
- * qualifies and `positionDate` is that review's `reviewDate`.
- *
- * Note: per-review filters predicate on `review.watchedDate` (the
- * user-facing event), but `positionDate` uses the qualifying
- * review's `reviewDate` because the grid's chronological axis is
- * publication order — the snapshot is sorted reviewDate desc
- * within each film, and the listing page orders the result by
- * the active sort dimension. The two dates usually agree within
- * a day; when they diverge (festival watches, diary lag), the
- * card's dateline still surfaces the watchedDate via
- * `qualifyingReview.watchedDate`, so the user sees the watch
- * date even though the position uses the review date.
+ * per-review filter (ratings, watch kind, or watchedYears/watchedWindow)
+ * is active, `qualifyingReview` is the **most recent** review that
+ * qualifies and `positionDate` is that review's `watchedDate`, so the
+ * grid's order, the card's dateline, and the filter all name the same
+ * watch. (The review's write date only breaks ties on one watch day.)
  *
  * When no per-review filter is active, `qualifyingReview` is the
  * most recent review overall and `positionDate` is the active
@@ -602,12 +675,12 @@ export type AppliedFilm = {
  * Apply per-film and per-review filters, then sort the result.
  *
  * Per-film filters (releaseYear, genres) drop a film entirely when
- * the film itself doesn't match. Per-review filters (ratings,
- * watchedYears, watchedWindow) drop a film when none of its reviews
- * match — and when ANY of these filters is active, the surviving
- * film's "qualifying review" is the most recent review that passes
- * all per-review predicates, and the grid position uses that
- * review's reviewDate (so the card and the grid agree on which
+ * the film itself doesn't match. Per-review filters (ratings, watch
+ * kind, watchedYears, watchedWindow) drop a film when none of its
+ * reviews match — and when ANY of these filters is active, the
+ * surviving film's "qualifying review" is the most recent review that
+ * passes all per-review predicates, and the grid position uses that
+ * review's watch date (so the card and the grid agree on which
  * review is being represented).
  *
  * When no per-review filter is active, the film's most-recent
@@ -813,6 +886,7 @@ export function applyFilters(
   matchIds?: Set<string> | null,
 ): AppliedFilm[] {
   const hasPerReviewFilter =
+    filters.watch !== undefined ||
     (filters.ratings && filters.ratings.length > 0) ||
     (filters.excludeRatings && filters.excludeRatings.length > 0) ||
     (filters.watchedYears && filters.watchedYears.length > 0) ||
@@ -822,19 +896,12 @@ export function applyFilters(
   // Skip the per-film enrichment work entirely on the default listing.
   const waveBActive = anyFilmFacetActive(filters);
 
-  // Pre-compute the "12mo" cutoff once outside the loop. Using
-  // Date.now() at filter time means the rolling window is always
-  // anchored to the current request — no caching of "rolling 12mo"
-  // values that go stale across requests.
-  //
-  // Calendar-year subtraction (setUTCFullYear), not millisecond
-  // arithmetic. 365*24*60*60*1000 underweights leap years by a day
-  // — a watch on Feb 29, 2024 evaluated on Feb 28, 2025 would fall
-  // outside a 365-day window even though it's "within the last
-  // year" by every human definition. setUTCFullYear handles the
-  // Feb-29 edge case by clamping to Feb 28 in non-leap years.
-  const twelveMoCutoffMs =
-    filters.watchedWindow === "12mo" ? computeTwelveMoCutoffMs() : null;
+  // Work out the "Past 12 months" window's first day once, outside
+  // the loop, so every film is measured against the same day. It's a
+  // calendar date on the owner's Los Angeles calendar (see
+  // twelveMonthWindowStart), computed per request so it never goes stale.
+  const twelveMoStart =
+    filters.watchedWindow === "12mo" ? twelveMonthWindowStart() : null;
 
   const result: AppliedFilm[] = [];
 
@@ -1015,7 +1082,7 @@ export function applyFilters(
 
     // ── Per-review filters ──────────────────────────────────
     if (hasPerReviewFilter) {
-      const qualifying = findQualifyingReview(film, filters, twelveMoCutoffMs);
+      const qualifying = findQualifyingReview(film, filters, twelveMoStart);
       if (!qualifying) continue;
       result.push({
         film,
@@ -1023,9 +1090,10 @@ export function applyFilters(
         cardRating: qualifying.rating,
         // When a per-review filter is active, the card AND the grid
         // position both reflect the qualifying review — so a 4★
-        // rewatch from 2024 lands where a 2024-reviewed film should
-        // land, not where the original watch (different year) would.
-        positionDate: qualifying.reviewDate,
+        // rewatch from 2024 lands among the other 2024 watches, not
+        // where the original watch (different year) would. The grid
+        // sorts on this date (see sortApplied).
+        positionDate: qualifying.watchedDate,
         perReviewFilterActive: true,
       });
     } else {
@@ -1054,10 +1122,10 @@ export function applyFilters(
 function findQualifyingReview(
   film: Film,
   filters: FilmFilters,
-  twelveMoCutoffMs: number | null,
+  twelveMoStart: string | null,
 ): Review | null {
   for (const review of film.reviews) {
-    if (reviewPassesPerReviewFilters(review, filters, twelveMoCutoffMs)) return review;
+    if (reviewPassesPerReviewFilters(review, filters, twelveMoStart)) return review;
   }
   return null;
 }
@@ -1076,8 +1144,11 @@ function findQualifyingReview(
 function reviewPassesPerReviewFilters(
   review: Review,
   filters: FilmFilters,
-  twelveMoCutoffMs: number | null,
+  twelveMoStart: string | null,
 ): boolean {
+  // Watch kind: first watches only, or rewatches only.
+  if (filters.watch === "first" && !isFirstWatch(review)) return false;
+  if (filters.watch === "rewatch" && isFirstWatch(review)) return false;
   // Rating filter: review's rating must be in the selected set.
   // Unrated reviews (rating === null) are filtered out when the
   // ratings filter is active — they have no rating to match.
@@ -1113,11 +1184,28 @@ function reviewPassesPerReviewFilters(
   // WatchedWindow filter (rolling 12 months from now, anchored to
   // watch date — when Malcolm actually saw the film, not when he
   // typed up the review).
-  if (twelveMoCutoffMs !== null) {
-    const watchedMs = new Date(review.watchedDate).getTime();
-    if (!Number.isFinite(watchedMs) || watchedMs < twelveMoCutoffMs) return false;
+  // Both are YYYY-MM-DD, so string order is date order.
+  if (twelveMoStart !== null) {
+    if (!review.watchedDate || review.watchedDate < twelveMoStart) return false;
   }
   return true;
+}
+
+/**
+ * Just the watched-date part of a filter set (?watchedYear= or
+ * ?watchedWindow=12mo), or {} when neither is active.
+ *
+ * The facet pages' ledes count “N films in 2026” with this, so the
+ * sentence names a slice of time and its number equals the grid under it
+ * when the date is the only thing narrowing that grid. Mirrors
+ * /television's watchedDateFilters.
+ */
+export function filmWatchedDateFilters(filters: FilmFilters): FilmFilters {
+  if (filters.watchedWindow === "12mo") return { watchedWindow: "12mo" };
+  if (filters.watchedYears && filters.watchedYears.length > 0) {
+    return { watchedYears: filters.watchedYears };
+  }
+  return {};
 }
 
 /**
@@ -1137,9 +1225,9 @@ function reviewPassesPerReviewFilters(
  */
 export function makeReviewFilter(filters?: FilmFilters): (review: Review) => boolean {
   if (!filters) return () => true;
-  const twelveMoCutoffMs =
-    filters.watchedWindow === "12mo" ? computeTwelveMoCutoffMs() : null;
-  return (review) => reviewPassesPerReviewFilters(review, filters, twelveMoCutoffMs);
+  const twelveMoStart =
+    filters.watchedWindow === "12mo" ? twelveMonthWindowStart() : null;
+  return (review) => reviewPassesPerReviewFilters(review, filters, twelveMoStart);
 }
 
 /**
@@ -1184,9 +1272,9 @@ function sortApplied(arr: AppliedFilm[], sort: FilmSort): AppliedFilm[] {
   return [...arr].sort((a, b) => {
     switch (sort) {
       case "latest-watched-desc":
-        return b.film.latestWatchedDate.localeCompare(a.film.latestWatchedDate);
+        return compareWatched(b, a);
       case "latest-watched-asc":
-        return a.film.latestWatchedDate.localeCompare(b.film.latestWatchedDate);
+        return compareWatched(a, b);
       case "first-review-desc":
         return b.film.firstReviewDate.localeCompare(a.film.firstReviewDate);
       case "first-review-asc":
@@ -1206,7 +1294,7 @@ function sortApplied(arr: AppliedFilm[], sort: FilmSort): AppliedFilm[] {
         const ratingCmp =
           (b.cardRating ?? -Infinity) - (a.cardRating ?? -Infinity);
         if (ratingCmp !== 0) return ratingCmp;
-        return b.film.latestWatchedDate.localeCompare(a.film.latestWatchedDate);
+        return compareWatched(b, a);
       }
       case "rating-asc": {
         // Unrated films sort to the bottom in asc order too — they
@@ -1217,10 +1305,34 @@ function sortApplied(arr: AppliedFilm[], sort: FilmSort): AppliedFilm[] {
         const ratingCmp =
           (a.cardRating ?? Infinity) - (b.cardRating ?? Infinity);
         if (ratingCmp !== 0) return ratingCmp;
-        return b.film.latestWatchedDate.localeCompare(a.film.latestWatchedDate);
+        return compareWatched(b, a);
       }
     }
   });
+}
+
+/**
+ * Oldest-watched-first comparison of two grid entries (negate the
+ * arguments for newest first).
+ *
+ * Which watch a card stands for depends on the filters. With no
+ * per-review filter it's the film's most recent watch. Under one (a
+ * year, the 12-month window, a rating, first watches or rewatches) it's
+ * the qualifying watch, so the 2024 first watch of a film rewatched in
+ * 2026 sits among 2024's films in a 2024 grid, where its card says it
+ * belongs. Ties on the watch day fall back to the day the review was
+ * written; a tie on both keeps the snapshot's order (the sort is stable).
+ */
+function compareWatched(a: AppliedFilm, b: AppliedFilm): number {
+  if (a.perReviewFilterActive || b.perReviewFilterActive) {
+    const ra = a.qualifyingReview;
+    const rb = b.qualifyingReview;
+    return (
+      a.positionDate.localeCompare(b.positionDate) ||
+      (ra?.reviewDate ?? "").localeCompare(rb?.reviewDate ?? "")
+    );
+  }
+  return a.film.latestWatchedDate.localeCompare(b.film.latestWatchedDate);
 }
 
 // ─── URL param parsing ────────────────────────────────────────────
@@ -1318,6 +1430,12 @@ export function parseFilmFilters(
 
   const base: Omit<FilmFilters, "watchedYears" | "watchedWindow"> = {};
   // Include side.
+  // ?watch=first|rewatch. Anything else (a typo, a tampered value) is
+  // no filter, like every other param here.
+  const watchRaw = asString(params.watch);
+  if (watchRaw && (WATCH_KINDS as readonly string[]).includes(watchRaw)) {
+    base.watch = watchRaw as WatchKind;
+  }
   if (ratings.length > 0) base.ratings = ratings;
   if (genreDim.include.length > 0) base.genres = genreDim.include;
   if (runtimeBuckets.length > 0) base.runtimeBuckets = runtimeBuckets;
@@ -1431,18 +1549,6 @@ function parseReleaseYear(raw: string | undefined): number | undefined {
   const maxBound = new Date().getUTCFullYear() + 5;
   if (n < RELEASE_YEAR_MIN_BOUND || n > maxBound) return undefined;
   return n;
-}
-
-/**
- * Compute the "12 months ago from now" cutoff via calendar-year
- * arithmetic so leap years don't shift the boundary by a day. UTC
- * throughout to keep the boundary deterministic regardless of
- * server timezone — same convention as formatWatchedDate.
- */
-function computeTwelveMoCutoffMs(): number {
-  const d = new Date();
-  d.setUTCFullYear(d.getUTCFullYear() - 1);
-  return d.getTime();
 }
 
 // ─── Pagination ──────────────────────────────────────────────────

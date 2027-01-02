@@ -18,6 +18,7 @@
 
 import { facetHit, type FacetGroup } from "./slug";
 import { parseDimension } from "./stats/filter-url";
+import { twelveMonthWindowStart } from "./current-year";
 import { modesForReview } from "./serializd-mode-counts.mjs";
 import { conglomerateOfNet, primaryNetwork } from "./stats/network-canon";
 import { creatorNames, isActingShow, tvActorNames } from "./stats/people";
@@ -1528,8 +1529,8 @@ export function applyCompletedCardFilters(
   // title) so this client-safe module stays free of the Fuse dep.
   matchIds?: Set<string> | null,
 ): CompletedCard[] {
-  const twelveMoCutoffMs =
-    filters.watchedWindow === "12mo" ? computeTwelveMoCutoffMs() : null;
+  const twelveMoStart =
+    filters.watchedWindow === "12mo" ? twelveMonthWindowStart() : null;
   // Skip the per-card enrichment work entirely on the default listing.
   const waveBActive = anyShowFacetActive(filters);
   const result: CompletedCard[] = [];
@@ -1669,10 +1670,12 @@ export function applyCompletedCardFilters(
       const year = Number.parseInt(card.review.watchedDate.slice(0, 4), 10);
       if (!filters.watchedYears.includes(year)) continue;
     }
-    if (twelveMoCutoffMs !== null) {
+    // The window is a run of calendar days on the owner's LA calendar,
+    // and watchedDate is already Pacific wall-clock time, so its first
+    // ten characters are the Pacific day: compare those as strings.
+    if (twelveMoStart !== null) {
       if (!hasDatedWatch(card.review)) continue;
-      const watchedMs = new Date(card.review.watchedDate).getTime();
-      if (!Number.isFinite(watchedMs) || watchedMs < twelveMoCutoffMs) continue;
+      if (card.review.watchedDate.slice(0, 10) < twelveMoStart) continue;
     }
     result.push(card);
   }
@@ -1765,8 +1768,8 @@ export function applyShowFilters(
   // Anchor the rolling-12mo cutoff to request time, not module-load
   // time — same calendar-year arithmetic as /films to dodge the
   // leap-year-edge bug that millisecond subtraction introduces.
-  const twelveMoCutoffMs =
-    filters.watchedWindow === "12mo" ? computeTwelveMoCutoffMs() : null;
+  const twelveMoStart =
+    filters.watchedWindow === "12mo" ? twelveMonthWindowStart() : null;
 
   const result: AppliedShow[] = [];
 
@@ -1867,7 +1870,7 @@ export function applyShowFilters(
 
     // ── Per-review filters ──────────────────────────────────
     if (hasPerReviewFilter) {
-      const qualifying = findQualifyingReview(show, filters, twelveMoCutoffMs);
+      const qualifying = findQualifyingReview(show, filters, twelveMoStart);
       if (!qualifying) continue;
       result.push({
         show,
@@ -1893,13 +1896,13 @@ export function applyShowFilters(
 function findQualifyingReview(
   show: Show,
   filters: ShowFilters,
-  twelveMoCutoffMs: number | null,
+  twelveMoStart: string | null,
 ): Review | null {
   // Reviews are pre-sorted reviewDate desc by the snapshot writer
   // (`show.reviews[0]` is newest), so the first match is the most
   // recent qualifying review by definition.
   for (const review of show.reviews) {
-    if (reviewPassesPerReviewFilters(review, filters, twelveMoCutoffMs)) return review;
+    if (reviewPassesPerReviewFilters(review, filters, twelveMoStart)) return review;
   }
   return null;
 }
@@ -1917,7 +1920,7 @@ function findQualifyingReview(
 function reviewPassesPerReviewFilters(
   review: Review,
   filters: ShowFilters,
-  twelveMoCutoffMs: number | null,
+  twelveMoStart: string | null,
 ): boolean {
   if (filters.ratings && filters.ratings.length > 0) {
     if (review.rating === null || !filters.ratings.includes(review.rating)) {
@@ -1938,10 +1941,10 @@ function reviewPassesPerReviewFilters(
     const year = Number.parseInt(review.watchedDate.slice(0, 4), 10);
     if (!filters.watchedYears.includes(year)) return false;
   }
-  if (twelveMoCutoffMs !== null) {
+  // Pacific calendar day vs. the window's first day, both YYYY-MM-DD.
+  if (twelveMoStart !== null) {
     if (!hasDatedWatch(review)) return false;
-    const watchedMs = new Date(review.watchedDate).getTime();
-    if (!Number.isFinite(watchedMs) || watchedMs < twelveMoCutoffMs) return false;
+    if (review.watchedDate.slice(0, 10) < twelveMoStart) return false;
   }
   return true;
 }
@@ -1956,9 +1959,9 @@ export function makeShowReviewFilter(
   filters?: ShowFilters,
 ): (review: Review) => boolean {
   if (!filters) return () => true;
-  const twelveMoCutoffMs =
-    filters.watchedWindow === "12mo" ? computeTwelveMoCutoffMs() : null;
-  return (review) => reviewPassesPerReviewFilters(review, filters, twelveMoCutoffMs);
+  const twelveMoStart =
+    filters.watchedWindow === "12mo" ? twelveMonthWindowStart() : null;
+  return (review) => reviewPassesPerReviewFilters(review, filters, twelveMoStart);
 }
 
 function positionDateForSort(show: Show, sort: ShowSort): string {
@@ -2171,12 +2174,6 @@ function parsePremiereYear(raw: string | undefined): number | undefined {
   const maxBound = new Date().getUTCFullYear() + 5;
   if (n < PREMIERE_YEAR_MIN_BOUND || n > maxBound) return undefined;
   return n;
-}
-
-function computeTwelveMoCutoffMs(): number {
-  const d = new Date();
-  d.setUTCFullYear(d.getUTCFullYear() - 1);
-  return d.getTime();
 }
 
 // ─── Pagination ──────────────────────────────────────────────────

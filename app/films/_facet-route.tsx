@@ -37,6 +37,7 @@ import { hybridMatchIds, combineMatchSets } from "@/lib/feeds/fuzzy-search";
 import {
   applyFilters,
   asString,
+  filmWatchedDateFilters,
   paginate,
   parseFilmFilters,
   parseFilmSort,
@@ -53,6 +54,7 @@ import {
   FILM_FACET_PIN_KEY,
   type FilmRouteFacet,
 } from "@/lib/feeds/facet-index";
+import { watchedRangePhrase } from "@/lib/feeds/watched-range";
 import { FilmsShell } from "./FilmsShell";
 
 const LETTERBOXD_PROFILE_URL =
@@ -76,6 +78,7 @@ type RouteArgs = { params: Promise<Params>; searchParams: SearchParams };
 // filter states are noindex,follow).
 const FILM_FILTER_PARAMS = [
   "rating",
+  "watch",
   "genre",
   "runtime",
   "watchedYear",
@@ -127,6 +130,42 @@ type Copy = {
   collectionName: string;
   collectionDesc: string;
 };
+
+/**
+ * The hero lede under a watched-date filter: the same sentence as the
+ * lifetime lede in buildCopy, with the count narrowed to the date range
+ * and the range named (“I've logged 12 films directed by X in 2026.”).
+ * `range` is a watchedRangePhrase (“in 2026”, “in 2025 and 2026”, “in
+ * the past 12 months”). Unlike the lifetime lede the count can be 1, so
+ * the noun follows it.
+ */
+function ledeFor(
+  facet: FilmRouteFacet,
+  name: string,
+  count: number,
+  range: string,
+): string {
+  const films = count === 1 ? "film" : "films";
+  const tail = " Open any card for the full review.";
+  switch (facet) {
+    case "directors":
+      return `I've logged ${count} ${films} directed by ${name} ${range}.${tail}`;
+    case "actors":
+      return `I've logged ${count} ${films} starring ${name} ${range}.${tail}`;
+    case "writers":
+      return `I've logged ${count} ${films} written by ${name} ${range}.${tail}`;
+    case "studios":
+      return `I've logged ${count} ${name} ${films} ${range}.${tail}`;
+    case "languages":
+      return `I've logged ${count} ${name}-language ${films} ${range}.${tail}`;
+    case "countries":
+      return `I've logged ${count} ${films} from ${name} ${range}.${tail}`;
+    case "decades":
+      // “…released in the 2010s in 2026” stacks two “in” phrases, so
+      // the range moves up beside the verb instead (as on /television).
+      return `I've logged ${count} ${films} ${range} that were released in the ${name}.${tail}`;
+  }
+}
 
 function buildCopy(facet: FilmRouteFacet, name: string, count: number): Copy {
   switch (facet) {
@@ -349,7 +388,28 @@ export async function FilmFacetPage(
   const nextHref =
     page < totalPages ? buildPageHref(basePath, slug, sp, page + 1) : null;
 
-  const copy = buildCopy(facet, name, count);
+  // Under a watched-date filter the lede counts what the filter covers:
+  // the facet's films with a review inside the range, rather than the
+  // lifetime count, which would describe a grid that isn't on the page.
+  // Only the date dimensions narrow it—the sentence names a slice of
+  // time, not every other active filter. Metadata keeps the lifetime
+  // copy (filtered pages are noindex anyway).
+  const baseCopy = buildCopy(facet, name, count);
+  const range = watchedRangePhrase(filters);
+  const copy = range
+    ? {
+        ...baseCopy,
+        lede: ledeFor(
+          facet,
+          name,
+          applyFilters(films, {
+            ...filmWatchedDateFilters(filters),
+            [pinKey]: [slug],
+          }).length,
+          range,
+        ),
+      }
+    : baseCopy;
   const detailUrl = `${SITE_URL}/films/${basePath}/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",

@@ -101,6 +101,7 @@ function activeFilmDims(filters: FilmFilters): ActiveDim[] {
     }
   }
   if (filters.ratings?.length) dims.push({ kind: "other" });
+  if (filters.watch) dims.push({ kind: "other" });
   if (filters.runtimeBuckets?.length) dims.push({ kind: "other" });
   if (filters.watchedYears?.length) dims.push({ kind: "other" });
   if (filters.watchedWindow !== undefined) dims.push({ kind: "other" });
@@ -441,9 +442,17 @@ export default async function FilmsPage({
             />
             {/* The "how to read the grid" note drops below the rail; the
                 overview landing now carries the scene-setting context. */}
+            {/* Under ?watch= the note says what the grid holds, because it
+                can be a film or two short of the same rating filter
+                without it: a first-watch grid leaves out rewatches and
+                films logged only as rewatches, and shows each film at
+                the rating it got that time. The chip below clears it. */}
             <HeroNote>
-              Open any card for the full review. And if you want a
-              recommendation, the filters are there for you.
+              {filters.watch === "first"
+                ? "Showing first watches only: each film at the rating I gave it the first time. Rewatches, and films I’ve only logged as rewatches, aren’t included."
+                : filters.watch === "rewatch"
+                  ? "Showing rewatches only: each film at the rating I gave it when I came back to it."
+                  : "Open any card for the full review. And if you want a recommendation, the filters are there for you."}
             </HeroNote>
           </Stack>
         </Section>
